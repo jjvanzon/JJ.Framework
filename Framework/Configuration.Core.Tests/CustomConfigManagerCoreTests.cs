@@ -1,7 +1,7 @@
 ﻿namespace JJ.Framework.Configuration.Core.Tests;
 
 [TestClass]
-public class CustomConfigManagerCoreTests
+public partial class CustomConfigManagerCoreTests
 {
     // GetSection
     
@@ -189,7 +189,10 @@ public class CustomConfigManagerCoreTests
             RefreshSection(_assembly);
         });
     }
+}
 
+public partial class CustomConfigManagerCoreTests
+{
     // From Text
         
     [TestMethod]
@@ -452,6 +455,10 @@ public class CustomConfigManagerCoreTests
         Throws(() => SetSection   <MyConfig>(filePath: " "  ), "no filePath"   );
         Throws(() => SetSection   <MyConfig>(filePath: GetTempFilePath()), "file not found");
     }
+}
+
+public partial class CustomConfigManagerCoreTests
+{
 
     // Config File Locations
 
