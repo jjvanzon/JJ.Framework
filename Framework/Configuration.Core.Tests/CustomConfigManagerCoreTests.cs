@@ -1,6 +1,7 @@
 ﻿namespace JJ.Framework.Configuration.Core.Tests;
 
 [TestClass]
+[DoNotParallelize]
 public class CustomConfigManagerCoreTests
 {
     private const int REPEATS = 3; // Subsequent loops hit cache
