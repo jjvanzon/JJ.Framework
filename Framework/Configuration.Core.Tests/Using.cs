@@ -10,6 +10,7 @@ global using static System.Reflection.Assembly;
 global using static JJ.Framework.IO.Legacy.StreamHelper;
 global using static JJ.Framework.Testing.Core.AssertCore;
 global using static JJ.Framework.Configuration.Core.CustomConfigManagerCore;
+global using static JJ.Framework.Configuration.Core.Tests.TestHelper;
 global using static JJ.Framework.Configuration.Core.Tests.Mappers.AudioFileFormatEnum;
 global using static JJ.Framework.Configuration.Core.Tests.Mappers.InterpolationTypeEnum;
 global using static JJ.Framework.Configuration.Core.Tests.Mappers.TimeOutActionEnum;
