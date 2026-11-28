@@ -4,23 +4,13 @@ public partial class CustomConfigManagerCoreTests
 {
     // Helpers
 
-    private void LoopInIsolation(Action action)
+    private void LoopInIsolation(Action action) => InIsolation(() =>
     {
-        lock (_noParallel)
+        for (int i = 0; i < REPEATS; i++)
         {
-            try
-            {
-                for (int i = 0; i < REPEATS; i++)
-                {
-                    action();
-                }
-            }
-            finally
-            {
-                RefreshAllSections();
-            }
+            action();
         }
-    }
+    });
 
     private void InIsolation(Action action)
     {

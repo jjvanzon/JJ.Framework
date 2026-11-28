@@ -168,4 +168,48 @@ public partial class CustomConfigManagerCoreTests
             }
         });
     }
+
+    //[TestMethod]
+    //public void Test_CustomConfigManagerCore_CustomConfigFileLocation()
+    //{
+    //    InIsolation(() =>
+    //    {
+    //        try
+    //        {
+    //            const string customConfigSubDir = "CustomConfigLocation";
+    //            string customConfigFilePath = Combine(customConfigSubDir, "myconfig.xml");
+    //
+    //            // Delete original config
+    //            var originalConfigFileName = GetConfigFileName();
+    //            //AreEqual("app.config", originalConfigFileName); // Throrough check, though circumstantial.
+    //            Delete(originalConfigFileName);
+    //
+    //            // Write custom config location
+    //            Directory.CreateDirectory(customConfigSubDir);
+    //
+    //            const string content = $"""
+    //                <config>
+    //                <{SECTION_NAME} audioLength="7.14" />
+    //                </config>
+    //                """;
+    //
+    //            WriteAllText(customConfigFilePath, content);
+    //
+    //            // Set custom config location
+    //            SupportedConfigFileNames.Add(customConfigFilePath);
+    //
+    //            // Get current config file name
+    //            AreEqual(customConfigFilePath, GetConfigFileName());
+    //
+    //            // Read new value
+    //            RefreshSection<MyConfig>();
+    //            var config = GetSection<MyConfig>();
+    //            AreEqual(7.14, config.AudioLength);
+    //        }
+    //        finally
+    //        {
+    //            // TODO: Restore state
+    //        }
+    //    });
+    //}
 }
