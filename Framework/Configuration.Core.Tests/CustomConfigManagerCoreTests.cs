@@ -2,7 +2,7 @@
 
 [TestClass]
 [DoNotParallelize]
-public class CustomConfigManagerCoreTests
+public partial class CustomConfigManagerCoreTests
 {
     private const int REPEATS = 3; // Subsequent loops hit cache
     private const string SECTION_NAME = "jj.framework.configuration.core.tests";
@@ -195,7 +195,10 @@ public class CustomConfigManagerCoreTests
             RefreshSection(_assembly);
         });
     }
+}
 
+public partial class CustomConfigManagerCoreTests
+{
     // From Text
         
     [TestMethod]
@@ -440,7 +443,10 @@ public class CustomConfigManagerCoreTests
             AreEqual(8.76, config.NoteLength);
         });
     }
+}
 
+public partial class CustomConfigManagerCoreTests
+{
     // Empty Cases
 
     [TestMethod]
@@ -458,7 +464,10 @@ public class CustomConfigManagerCoreTests
         Throws(() => SetSection   <MyConfig>(filePath: " "  ), "no filePath"   );
         Throws(() => SetSection   <MyConfig>(filePath: GetTempFilePath()), "file not found");
     }
+}
 
+public partial class CustomConfigManagerCoreTests
+{
     // Config File Locations
 
     [TestMethod]
@@ -625,7 +634,10 @@ public class CustomConfigManagerCoreTests
             }
         });
     }
+}
 
+public partial class CustomConfigManagerCoreTests
+{
     // Helpers
 
     private void LoopInIsolation(Action action)
