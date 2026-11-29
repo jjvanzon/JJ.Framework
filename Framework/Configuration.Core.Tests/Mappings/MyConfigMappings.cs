@@ -58,7 +58,7 @@ internal class MyConfig
     
     public ConfigToolingElement AzurePipelines { get; set; } = new();
     public ConfigToolingElement NCrunch { get; set; } = new();
-    //public RootLoggerXml Logging { get; set; } = new();
+    public RootLoggerXml Logging { get; set; } = new();
         
     // Misc
         
@@ -73,5 +73,5 @@ internal class ConfigToolingElement
     [XmlAttribute] public int? SamplingRate { get; set; }
     [XmlAttribute] public bool? ImpersonationMode { get; set; }
 
-    //public RootLoggerXml Logging { get; set; } = new();
+    public RootLoggerXml Logging { get; set; } = new();
 }

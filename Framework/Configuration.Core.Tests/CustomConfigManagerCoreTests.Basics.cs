@@ -247,4 +247,26 @@ public partial class CustomConfigManagerCoreTests
             AreEqual (expectedType, configRoot.ConfigSections[0].Type);
         });
     }
+
+    [TestMethod]
+    public void Test_CustomConfigManagerCore_EmbeddingConfigMappingsFromOtherProject()
+    {
+        InIsolation(() =>
+        {
+            var myConfig = GetSection<MyConfig>();
+            AssertMyConfig(myConfig);
+            
+            IsNotNull          (           myConfig.Logging);
+            AreEqual           ("Console", myConfig.Logging.Type);
+            NotNullOrWhiteSpace(           myConfig.Logging.Format);
+            IsNotNull          (           myConfig.NCrunch.Logging);
+            AreEqual           ("Console", myConfig.NCrunch.Logging.Type);
+            IsNotNull          (           myConfig.NCrunch.Logging.Format);
+            IsNotNull          (           myConfig.AzurePipelines.Logging);
+            AreEqual           ("Trace",   myConfig.AzurePipelines.Logging.Type);
+            IsNotNull          (           myConfig.AzurePipelines.Logging.Format);
+
+            ILogger logger = LoggerFactory.CreateLogger(myConfig.Logging);
+        });
+    }
 }
