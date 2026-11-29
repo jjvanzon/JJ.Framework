@@ -7,7 +7,7 @@ public partial class CustomConfigManagerCoreTests
     [TestMethod]
     public void Test_CustomConfigManagerCore_ConfigFileLocations()
     {
-        InIsolation(() =>
+        IsolatedWithConfigRestore(() =>
         {
             // No config file
             {
@@ -153,7 +153,7 @@ public partial class CustomConfigManagerCoreTests
     [TestMethod]
     public void Test_CustomConfigManagerCore_CustomConfigFileLocation()
     {
-        InIsolation(() =>
+        IsolatedWithConfigRestore(() =>
         {
             const string customSubDir = "CustomConfigLocation";
             string customFilePath = Path.Combine(customSubDir, "myconfig.xml");

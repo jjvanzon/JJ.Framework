@@ -4,9 +4,6 @@ using ConfigTuple = (string filePath, string content, bool exists);
 
 public partial class CustomConfigManagerCoreTests
 {
-    //private record ConfigInfo
-    //{
-    //}
     // Helpers
 
     /// <inheritdoc cref="_inisolation" />
@@ -14,30 +11,57 @@ public partial class CustomConfigManagerCoreTests
     {
         lock (_noParallel)
         {
-            // Remember original configs
-            var originalConfigs = GetConfigs();
-
             try
             {
                 action();
             }
             finally
             {
-                // Restore original configs
-                try
-                {
-                    // Delete (excess) configs
-                    DeleteConfigs();
-
-                    // Restore original configs
-                    RestoreConfigs(originalConfigs);
-                }
-                catch { /* Ignore */ } // ncrunch: no coverage
-
                 RefreshAllSections();
             }
         }
     }
+
+    /// <inheritdoc cref="_inisolation" />
+    private void IsolatedWithConfigRestore(Action action) => InIsolation(() =>
+    {
+        var originalConfigs = GetConfigs();
+
+        try
+        {
+            action();
+        }
+        finally
+        {
+            try
+            {
+                DeleteConfigs();
+                RestoreConfigs(originalConfigs);
+            }
+            catch { /* Ignore */ } // ncrunch: no coverage
+        }
+    });
+
+    /// <inheritdoc cref="_isolatedwithtempfile" />
+    private void IsolatedWithTempFile(Action<string> actionWithFilePath, [Caller] string testName = "") => InIsolation(() =>
+    {
+        string filePath = GetTempFilePath(testName);
+        try
+        {
+            actionWithFilePath(filePath);
+        }
+        finally
+        {
+            try
+            {
+                if (Exists(filePath)) 
+                {
+                    Delete(filePath);
+                }
+            }
+            catch { /* ignore */ } // ncrunch: no coverage
+        }
+    });
 
     private static List<ConfigTuple> GetConfigs()
     {
@@ -69,7 +93,7 @@ public partial class CustomConfigManagerCoreTests
             else
             {
                 if (Exists(filePath))
-                    Delete(filePath);
+                    Delete(filePath); // ncrunch: no coverage
             }
         }
     }
@@ -89,27 +113,6 @@ public partial class CustomConfigManagerCoreTests
         for (int i = 0; i < REPEATS; i++)
         {
             action();
-        }
-    });
-
-    /// <inheritdoc cref="_isolatedwithtempfile" />
-    private void IsolatedWithTempFile(Action<string> actionWithFilePath, [Caller] string testName = "") => InIsolation(() =>
-    {
-        string filePath = GetTempFilePath(testName);
-        try
-        {
-            actionWithFilePath(filePath);
-        }
-        finally
-        {
-            try
-            {
-                if (Exists(filePath)) 
-                {
-                    Delete(filePath);
-                }
-            }
-            catch { /* ignore */ } // ncrunch: no coverage
         }
     });
 
