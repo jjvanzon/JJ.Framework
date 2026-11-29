@@ -9,7 +9,7 @@ namespace JJ.Framework.Configuration.Core.Tests.docs;
 // These are structs, so their syntax colorings are unobtrusive.
 
 /// <summary>
-/// Saves and restores the currently used config file
+/// Saves and restores the current config files
 /// and refreshes the config sections / flushes the config cache afterwards.
 /// </summary>
 public struct _inisolation;

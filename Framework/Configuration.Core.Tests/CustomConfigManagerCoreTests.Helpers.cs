@@ -1,7 +1,12 @@
 ﻿namespace JJ.Framework.Configuration.Core.Tests;
 
+using ConfigTuple = (string filePath, string content, bool exists);
+
 public partial class CustomConfigManagerCoreTests
 {
+    //private record ConfigInfo
+    //{
+    //}
     // Helpers
 
     /// <inheritdoc cref="_inisolation" />
@@ -9,10 +14,8 @@ public partial class CustomConfigManagerCoreTests
     {
         lock (_noParallel)
         {
-            // Remember current config
-            var orgFilePath = GetConfigFileName();
-            var orgContent = ReadAllText(orgFilePath);
-            NotNullOrWhiteSpace(orgContent);
+            // Remember original configs
+            var originalConfigs = GetConfigs();
 
             try
             {
@@ -20,16 +23,14 @@ public partial class CustomConfigManagerCoreTests
             }
             finally
             {
-                // Restore original config
+                // Restore original configs
                 try
                 {
-                    //foreach (string supportedFilePath in SupportedConfigFileNames.ToArray())
-                    //{
-                    //    if (Exists(supportedFilePath))
-                    //        Delete(supportedFilePath);
-                    //}
+                    // Delete (excess) configs
+                    DeleteConfigs();
 
-                    WriteAllText(orgFilePath, orgContent);
+                    // Restore original configs
+                    RestoreConfigs(originalConfigs);
                 }
                 catch { /* Ignore */ } // ncrunch: no coverage
 
@@ -37,7 +38,51 @@ public partial class CustomConfigManagerCoreTests
             }
         }
     }
+
+    private static List<ConfigTuple> GetConfigs()
+    {
+        var configs = new List<ConfigTuple>();
+
+        foreach (string filePath in SupportedConfigFileNames.ToArray())
+        {
+            bool exists = Exists(filePath);
+            string content = "";
+            if (exists)
+            {
+                content = ReadAllText(filePath);
+            }
+
+            configs.Add((filePath, content, exists));
+        }
+
+        return configs;
+    }
     
+    private static void RestoreConfigs(List<ConfigTuple> originalConfigs)
+    {
+        foreach ((string filePath, string content, bool existed) in originalConfigs)
+        {
+            if (existed)
+            {
+                WriteAllText(filePath, content);
+            }
+            else
+            {
+                if (Exists(filePath))
+                    Delete(filePath);
+            }
+        }
+    }
+
+    private static void DeleteConfigs()
+    {
+        foreach (string supportedFilePath in SupportedConfigFileNames.ToArray())
+        {
+            if (Exists(supportedFilePath))
+                Delete(supportedFilePath);
+        }
+    }
+
     /// <inheritdoc cref="_loopinisolation" />
     private void LoopInIsolation(Action action) => InIsolation(() =>
     {
