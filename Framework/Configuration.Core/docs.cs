@@ -46,11 +46,11 @@ public struct _getconfigfilename;
 /// </para>
 /// 
 /// <para>
-/// Config sections optional. (You can simply map any XML.)<br/>
-/// Or you can use config sections with:
+/// Config sections optional; You can simply map any XML.<br/>
+/// Use config sections with:
 /// </para>
 /// <list type="bullet">
-///   <item><c>sectionName</c> or</item>
+///   <item><c>sectionName</c> (maps to any element name)</item>
 ///   <item><c>Assembly</c> name in lower case<br/>
 ///     <c>"MyAssembly.MyNamespace"</c> => <c>"myassembly.mynamespace"</c></item>
 ///   <item><c>TConfig</c>'s assembly name<br/>

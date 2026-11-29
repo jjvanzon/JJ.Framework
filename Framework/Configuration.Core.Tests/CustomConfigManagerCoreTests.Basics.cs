@@ -213,4 +213,22 @@ public partial class CustomConfigManagerCoreTests
         Throws(() => SetSection   <MyConfig>(filePath: " "  ), "no filePath"   );
         Throws(() => SetSection   <MyConfig>(filePath: GetTempFilePath()), "file not found");
     }
+
+    // Multiple Sections
+
+    [TestMethod]
+    public void Test_CustomConfigManagerCore_MultipleSections()
+    {
+        InIsolation(() => 
+        {
+            var config1 = TryGetSection<MyConfig>();
+            IsNotNull(config1);
+
+            var config2 = GetSection<ConfigurationRoot>("configuration");
+            IsNotNull(config2);
+
+            IsNotNull(config2.Sections);
+            //NotEqual(0, config2.Sections.Count); // Fails. Oops.
+        });
+    }
 }

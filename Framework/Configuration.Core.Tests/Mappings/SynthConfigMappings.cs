@@ -1,4 +1,4 @@
-﻿namespace JJ.Framework.Configuration.Core.Tests.Mappers;
+﻿namespace JJ.Framework.Configuration.Core.Tests.Mappings;
 
 // ReSharper disable UnusedMember.Global
 

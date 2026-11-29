@@ -120,8 +120,15 @@ internal static class ConfigLoader
         XmlElement docElement = doc.DocumentElement.NotNull();
         XmlElement? sectionElement = XmlHelper.TryGetElement(docElement, sectionName); // TODO: Nested sections. How does that work?
 
+        if (sectionElement == null)
+        {
+            // Accept reading out the root, if the name matches.
+            if (docElement.Name == sectionName) sectionElement = docElement;
+        }
+
         if (sectionElement == null) 
         {
+            // We tried...
             return null;
         }
 

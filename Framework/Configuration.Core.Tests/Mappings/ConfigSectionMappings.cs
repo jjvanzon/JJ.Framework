@@ -1,4 +1,4 @@
-﻿namespace JJ.Framework.Configuration.Core.Tests.Mappers;
+﻿namespace JJ.Framework.Configuration.Core.Tests.Mappings;
 
 internal class ConfigurationRoot
 {
@@ -9,5 +9,9 @@ internal class ConfigurationRoot
 
 internal class ConfigSectionElement
 {
-    
+    [XmlAttribute]
+    public string Name { get; set; } = "";
+
+    [XmlAttribute]
+    public string Type { get; set; } = "";
 }
