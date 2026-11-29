@@ -1,6 +1,6 @@
 ﻿namespace JJ.Framework.Configuration.Core.Tests;
 
-using ConfigTuple = (string filePath, string content, bool exists);
+//using ConfigTuple = (string filePath, string content, bool exists);
 
 public partial class CustomConfigManagerCoreTests
 {
@@ -39,9 +39,9 @@ public partial class CustomConfigManagerCoreTests
         }
     }
 
-    private static List<ConfigTuple> GetConfigs()
+    private static List<(string filePath, string content, bool exists)> GetConfigs()
     {
-        var configs = new List<ConfigTuple>();
+        var configs = new List<(string filePath, string content, bool exists)>();
 
         foreach (string filePath in SupportedConfigFileNames.ToArray())
         {
@@ -58,7 +58,7 @@ public partial class CustomConfigManagerCoreTests
         return configs;
     }
     
-    private static void RestoreConfigs(List<ConfigTuple> originalConfigs)
+    private static void RestoreConfigs(List<(string filePath, string content, bool exists)> originalConfigs)
     {
         foreach ((string filePath, string content, bool existed) in originalConfigs)
         {
