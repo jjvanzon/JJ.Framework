@@ -12,7 +12,7 @@ public partial class CustomConfigManagerCoreTests
         {
             // No config file
             {
-                Delete(GetConfigFileName());
+                Delete(GetConfigFilePath());
                 Delete("app.config");
                 Delete("web.config");
                 Delete("testhost.dll.config");
@@ -33,7 +33,7 @@ public partial class CustomConfigManagerCoreTests
                   </configuration>
                   """;
                 WriteAllText(fileName, content);
-                AreEqual(fileName, GetConfigFileName());
+                AreEqual(fileName, GetConfigFilePath());
 
                 // Assert
                 var config = GetSection<MyConfig>();
@@ -42,7 +42,7 @@ public partial class CustomConfigManagerCoreTests
 
                 // Delete file
                 Delete(fileName);
-                IsNullOrWhiteSpace(TryGetConfigFileName());
+                IsNullOrWhiteSpace(TryGetConfigFilePath());
             }
 
             // web.config
@@ -55,7 +55,7 @@ public partial class CustomConfigManagerCoreTests
                   </configuration>
                   """;
                 WriteAllText(fileName, content);
-                AreEqual(fileName, GetConfigFileName());
+                AreEqual(fileName, GetConfigFilePath());
 
                 // State cached
                 var config = GetSection<MyConfig>();
@@ -69,7 +69,7 @@ public partial class CustomConfigManagerCoreTests
 
                 // Delete File
                 Delete(fileName);
-                IsNullOrWhiteSpace(TryGetConfigFileName());
+                IsNullOrWhiteSpace(TryGetConfigFilePath());
             }
 
             // testhost.dll.config
@@ -82,7 +82,7 @@ public partial class CustomConfigManagerCoreTests
                   </configuration>
                   """;
                 WriteAllText(fileName, content);
-                AreEqual(fileName, GetConfigFileName());
+                AreEqual(fileName, GetConfigFilePath());
 
                 // Assert
                 RefreshSection<MyConfig>();
@@ -92,7 +92,7 @@ public partial class CustomConfigManagerCoreTests
 
                 // Delete File
                 Delete(fileName);
-                IsNullOrWhiteSpace(TryGetConfigFileName());
+                IsNullOrWhiteSpace(TryGetConfigFilePath());
             }
 
             // nCrunch.TaskRunner.DotNetCore.20.x64.dll.config
@@ -105,7 +105,7 @@ public partial class CustomConfigManagerCoreTests
                   </configuration>
                   """;
                 WriteAllText(fileName, content);
-                AreEqual(fileName, GetConfigFileName());
+                AreEqual(fileName, GetConfigFilePath());
 
                 // Assert
                 RefreshSection<MyConfig>();
@@ -115,7 +115,7 @@ public partial class CustomConfigManagerCoreTests
 
                 // Delete File
                 Delete(fileName);
-                IsNullOrWhiteSpace(TryGetConfigFileName());
+                IsNullOrWhiteSpace(TryGetConfigFilePath());
             }
 
             #if !NETFRAMEWORK
@@ -134,7 +134,7 @@ public partial class CustomConfigManagerCoreTests
                   </configuration>
                   """;
                 WriteAllText(fileName, content);
-                AreEqual(fileName, GetConfigFileName());
+                AreEqual(fileName, GetConfigFilePath());
 
                 // Assert
                 RefreshSection<MyConfig>();
@@ -144,7 +144,7 @@ public partial class CustomConfigManagerCoreTests
 
                 // Delete File
                 Delete(fileName);
-                IsNullOrWhiteSpace(TryGetConfigFileName());
+                IsNullOrWhiteSpace(TryGetConfigFilePath());
             }
             #endif
         });
@@ -164,24 +164,24 @@ public partial class CustomConfigManagerCoreTests
               """;
     
             // Delete original configs
-            foreach (var filePath in SupportedConfigFileNames)
+            foreach (var filePath in SupportedConfigFilePaths)
             {
                 if (Exists(filePath))
                     Delete(filePath);
             }
     
             // Set custom location
-            SupportedConfigFileNames.Add(customFilePath);
+            SupportedConfigFilePaths.Add(customFilePath);
 
             // Hit property setter for coverage
-            SupportedConfigFileNames = [ .. SupportedConfigFileNames];
+            SupportedConfigFilePaths = [ .. SupportedConfigFilePaths];
     
             // Write custom config location
             Directory.CreateDirectory(customSubDir);
             WriteAllText(customFilePath, customContent);
     
             // Assert current config file name
-            AreEqual(customFilePath, GetConfigFileName());
+            AreEqual(customFilePath, GetConfigFilePath());
     
             // Read new value
             RefreshSection<MyConfig>();

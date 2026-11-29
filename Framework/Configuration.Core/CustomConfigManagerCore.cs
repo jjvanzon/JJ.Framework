@@ -14,18 +14,18 @@ public static class CustomConfigManagerCore
     private static readonly Lock _lock = new();
 
     #region Resolve Config File
-    /// <inheritdoc cref="_supportedconfigfilenames" />
-    public static IList<string> SupportedConfigFileNames
+    /// <inheritdoc cref="_supportedconfigfilepaths" />
+    public static IList<string> SupportedConfigFilePaths
     { 
-        get => ConfigFileResolver.SupportedConfigFileNames; 
-        set => ConfigFileResolver.SupportedConfigFileNames = value;
+        get => ConfigFileResolver.SupportedConfigFilePaths; 
+        set => ConfigFileResolver.SupportedConfigFilePaths = value;
     }
 
-    /// <inheritdoc cref="_trygetconfigfilename"/>
-    public static string? TryGetConfigFileName() => ConfigFileResolver.TryGetConfigFileName();
+    /// <inheritdoc cref="_trygetconfigfilepath"/>
+    public static string? TryGetConfigFilePath() => ConfigFileResolver.TryGetConfigFilePath();
     
-    /// <inheritdoc cref="_getconfigfilename"/>
-    public static string GetConfigFileName() => ConfigFileResolver.GetConfigFileName();
+    /// <inheritdoc cref="_getconfigfilepath"/>
+    public static string GetConfigFilePath() => ConfigFileResolver.GetConfigFilePath();
     #endregion
 
     #region Get

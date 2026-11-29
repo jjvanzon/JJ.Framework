@@ -21,7 +21,7 @@ public struct _customconfigmanagercore;
 
 /// <summary>
 /// <para>
-/// Returns the config file name (in the <c>CurrentDirectory</c>)
+/// Returns the config file name/path (in the <c>CurrentDirectory</c>)
 /// from which <c>GetSection</c> will automatically read
 /// (unless cached or overridden by <c>SetSection</c>.)
 /// </para>
@@ -31,7 +31,7 @@ public struct _customconfigmanagercore;
 /// The <c>Get</c> variant will throw an exception if no file was found.
 /// </para>
 /// </summary>
-public struct _getconfigfilename;
+public struct _getconfigfilepath;
 
 /// <summary>
 /// <para>
@@ -112,7 +112,7 @@ public struct _refreshsection;
 /// Configs are read from files automatically unless you provide 
 /// a config object explicitly using <c>SetSection</c>.
 /// You can directly provide a config object that is hashed under its type and (optional) section name.
-/// You can also provide string, byte[] or Stream data or a file name to explicitly say where the config's coming from.
+/// You can also provide string, byte[] or Stream data or a file name or path (related to <c>CurrentDirectory</c>) to explicitly say where the config's coming from.
 /// </summary>
 /// <inheritdoc cref="_parameters" />
 public struct _setsection;
@@ -121,11 +121,11 @@ public struct _setsection;
 /// Gets or sets the config file names / paths (related to the CurrentDirectory).
 /// Beware this is global state and can affect the whole configuration system.
 /// </summary>
-public struct _supportedconfigfilenames;
+public struct _supportedconfigfilepaths;
 
 /// <remarks>The <c>TryGetSection</c> variant returns null in case no config section was found.</remarks>
 /// <inheritdoc cref="_getsection" />
 public struct _trygetsection;
 
-/// <inheritdoc cref="_getconfigfilename"/>
-public struct _trygetconfigfilename;
+/// <inheritdoc cref="_getconfigfilepath"/>
+public struct _trygetconfigfilepath;

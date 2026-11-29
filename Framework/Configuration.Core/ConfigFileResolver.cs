@@ -2,14 +2,14 @@
 
 internal static class ConfigFileResolver
 {
-    /// <inheritdoc cref="_supportedconfigfilenames" />
-    public static IList<string> SupportedConfigFileNames 
+    /// <inheritdoc cref="_supportedconfigfilepaths" />
+    public static IList<string> SupportedConfigFilePaths 
     { 
         get; 
         set => field = value.NotNull(); 
-    } = InitSupportedConfigFileNames();
+    } = InitSupportedConfigFilePaths();
 
-    private static List<string> InitSupportedConfigFileNames()
+    private static List<string> InitSupportedConfigFilePaths()
     {
         return new[]
         {
@@ -21,10 +21,10 @@ internal static class ConfigFileResolver
         }.Where(FilledIn).ToList()!;
     }
 
-    /// <inheritdoc cref="_getconfigfilename"/>
-    public static string GetConfigFileName()
+    /// <inheritdoc cref="_getconfigfilepath"/>
+    public static string GetConfigFilePath()
     {
-        string? fileName = TryGetConfigFileName();
+        string? fileName = TryGetConfigFilePath();
         if (Has(fileName))
         {
             return fileName;
@@ -32,14 +32,14 @@ internal static class ConfigFileResolver
 
         throw new Exception(
             $"No config file found with expected file names " +
-            $"{FormatSupportedFileNames()} " +
+            $"{FormatSupportedFilePaths()} " +
             $"in folder: {CurrentDirectory}");
     }
 
-    /// <inheritdoc cref="_trygetconfigfilename"/>
-    public static string? TryGetConfigFileName()
+    /// <inheritdoc cref="_trygetconfigfilepath"/>
+    public static string? TryGetConfigFilePath()
     {
-        foreach (string fileName in SupportedConfigFileNames.ToArray())
+        foreach (string fileName in SupportedConfigFilePaths.ToArray())
         {
             if (Exists(fileName))
                 return fileName;
@@ -52,7 +52,7 @@ internal static class ConfigFileResolver
     {
         return new Exception(
             $"Config section '{sectionName}' not found in any config with expected file names " +
-            $"{FormatSupportedFileNames()} " +
+            $"{FormatSupportedFilePaths()} " +
             $"in folder: {CurrentDirectory}");
     }
 
@@ -70,6 +70,6 @@ internal static class ConfigFileResolver
         // ncrunch: no coverage end
     }
 
-    private static string FormatSupportedFileNames() 
-        => Join(", ", SupportedConfigFileNames.ToArray().Select(x => "'" + x + "'" ));
+    private static string FormatSupportedFilePaths() 
+        => Join(", ", SupportedConfigFilePaths.ToArray().Select(x => "'" + x + "'" ));
 }

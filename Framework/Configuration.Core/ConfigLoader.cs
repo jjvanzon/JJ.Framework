@@ -10,7 +10,7 @@ internal static class ConfigLoader
     public static TConfig LoadConfig<[Dyn(AllProps)]TConfig>(string sectionName) 
         where TConfig : class, new()
     {
-        string fileName = ConfigFileResolver.GetConfigFileName();
+        string fileName = ConfigFileResolver.GetConfigFilePath();
         return LoadConfig<TConfig>(sectionName, filePath: fileName);
     }
 
@@ -18,7 +18,7 @@ internal static class ConfigLoader
     public static TConfig? TryLoadConfig<[Dyn(AllProps)]TConfig>(string sectionName) 
         where TConfig : class, new()
     {
-        string? fileName = ConfigFileResolver.TryGetConfigFileName();
+        string? fileName = ConfigFileResolver.TryGetConfigFilePath();
         return TryLoadConfig<TConfig>(sectionName, filePath: fileName);
     }
 

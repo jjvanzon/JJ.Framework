@@ -69,7 +69,7 @@ public partial class CustomConfigManagerCoreTests
     {
         var configs = new List<(string filePath, string content, bool exists)>();
 
-        foreach (string filePath in SupportedConfigFileNames.ToArray())
+        foreach (string filePath in SupportedConfigFilePaths.ToArray())
         {
             bool exists = Exists(filePath);
             string content = "";
@@ -102,7 +102,7 @@ public partial class CustomConfigManagerCoreTests
 
     private static void DeleteConfigs()
     {
-        foreach (string supportedFilePath in SupportedConfigFileNames.ToArray())
+        foreach (string supportedFilePath in SupportedConfigFilePaths.ToArray())
         {
             if (Exists(supportedFilePath))
                 Delete(supportedFilePath);
