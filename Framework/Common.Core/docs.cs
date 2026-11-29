@@ -1,12 +1,12 @@
-﻿// ReSharper disable InconsistentNaming
+﻿#pragma warning disable IDE1006 // Naming rule violation
+// ReSharper disable InconsistentNaming
 // ReSharper disable IdentifierTypo
 // ReSharper disable UnusedType.Global
 // ReSharper disable CheckNamespace
-#pragma warning disable IDE1006 // Naming rule violation
-
-// These are structs, so their syntax colorings are unobtrusive.
 
 namespace JJ.Framework.Common.Core.docs;
+
+// These are structs, so their syntax colorings are unobtrusive.
 
 /// <summary>
 /// Compensates for missing null-tolerant version in ConfigurationHelper.

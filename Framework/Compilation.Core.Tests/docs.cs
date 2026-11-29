@@ -1,9 +1,10 @@
-﻿namespace JJ.Framework.Compilation.Core.Tests.docs;
-
-#pragma warning disable IDE1006 // Naming
+﻿#pragma warning disable IDE1006 // Naming
 // ReSharper disable CheckNamespace
 // ReSharper disable UnusedType.Global
 // ReSharper disable IdentifierTypo
+
+namespace JJ.Framework.Compilation.Core.Tests.docs;
+
 // These are structs, so their syntax colorings are unobtrusive.
 
 /// <summary> 

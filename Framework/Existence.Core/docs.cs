@@ -1,13 +1,12 @@
 ﻿#pragma warning disable IDE1006 // Prefix _
-
 // ReSharper disable InconsistentNaming
 // ReSharper disable IdentifierTypo
 // ReSharper disable UnusedType.Global
 // ReSharper disable CheckNamespace
 
-// These are structs, so their syntax colorings are unobtrusive.
-
 namespace JJ.Framework.Existence.Core.docs;
+
+// These are structs, so their syntax colorings are unobtrusive.
 
 /// <summary>
 /// Pick the first <b>non-nully</b> (non-empty) value from a list of fallbacks.

@@ -187,7 +187,7 @@ public partial class CustomConfigManagerCoreTests
     [TestMethod]
     public void Test_CustomConfigManagerCore_FromFilePath()
     {
-        InIsolation(filePath =>
+        IsolatedWithTempFile(filePath =>
         {
             WriteAllText(
                 filePath,
@@ -208,7 +208,7 @@ public partial class CustomConfigManagerCoreTests
     [TestMethod]
     public void Test_CustomConfigManagerCore_FromFilePath_WithSectionName()
     {
-        InIsolation(filePath =>
+        IsolatedWithTempFile(filePath =>
         {
             WriteAllText(
                 filePath,
@@ -229,7 +229,7 @@ public partial class CustomConfigManagerCoreTests
     [TestMethod]
     public void Test_CustomConfigManagerCore_FromFilePath_WithAssembly()
     {
-        InIsolation(filePath =>
+        IsolatedWithTempFile(filePath =>
         {
             WriteAllText(
                 filePath,

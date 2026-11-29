@@ -4,6 +4,41 @@ public partial class CustomConfigManagerCoreTests
 {
     // Helpers
 
+    /// <inheritdoc cref="_inisolation" />
+    private void InIsolation(Action action)
+    {
+        lock (_noParallel)
+        {
+            // Remember current config
+            var orgFilePath = GetConfigFileName();
+            var orgContent = ReadAllText(orgFilePath);
+            NotNullOrWhiteSpace(orgContent);
+
+            try
+            {
+                action();
+            }
+            finally
+            {
+                // Restore original config
+                try
+                {
+                    //foreach (string supportedFilePath in SupportedConfigFileNames.ToArray())
+                    //{
+                    //    if (Exists(supportedFilePath))
+                    //        Delete(supportedFilePath);
+                    //}
+
+                    WriteAllText(orgFilePath, orgContent);
+                }
+                catch { /* Ignore */ } // ncrunch: no coverage
+
+                RefreshAllSections();
+            }
+        }
+    }
+    
+    /// <inheritdoc cref="_loopinisolation" />
     private void LoopInIsolation(Action action) => InIsolation(() =>
     {
         for (int i = 0; i < REPEATS; i++)
@@ -12,56 +47,38 @@ public partial class CustomConfigManagerCoreTests
         }
     });
 
-    private void InIsolation(Action action)
+    /// <inheritdoc cref="_isolatedwithtempfile" />
+    private void IsolatedWithTempFile(Action<string> actionWithFilePath, [Caller] string testName = "") => InIsolation(() =>
     {
-        lock (_noParallel)
+        string filePath = GetTempFilePath(testName);
+        try
         {
-            try
-            {
-                action();
-            }
-            finally
-            {
-                RefreshAllSections();
-            }
+            actionWithFilePath(filePath);
         }
-    }
-
-    private void InIsolation(Action<string> actionWithFilePath, [Caller] string testName = "")
-    {
-        lock (_noParallel)
+        finally
         {
-            string filePath = GetTempFilePath(testName);
             try
             {
-                actionWithFilePath(filePath);
-            }
-            finally
-            {
-                RefreshAllSections();
-                try
+                if (Exists(filePath)) 
                 {
-                    if (File.Exists(filePath)) 
-                    {
-                        Delete(filePath);
-                    }
+                    Delete(filePath);
                 }
-                catch { /* ignore */ } // ncrunch: no coverage
             }
+            catch { /* ignore */ } // ncrunch: no coverage
         }
-    }
+    });
 
     private static string GetTempFilePath([Caller] string testName = "")
     {
         string subFolderName = typeof(CustomConfigManagerCore).Namespace + ".TestRuns";
-        string folderPath = Combine(GetTempPath(), subFolderName, testName);
+        string folderPath = Path.Combine(Path.GetTempPath(), subFolderName, testName);
 
         if (!Directory.Exists(folderPath)) 
             Directory.CreateDirectory(folderPath); // ncrunch: no coverage
 
-        string fileName = GetRandomFileName().Replace(".", "") + ".xml";
+        string fileName = Path.GetRandomFileName().Replace(".", "") + ".xml";
 
-        return Combine(folderPath, fileName);
+        return Path.Combine(folderPath, fileName);
     }
 
     private void AssertSection(MyConfig? config)
