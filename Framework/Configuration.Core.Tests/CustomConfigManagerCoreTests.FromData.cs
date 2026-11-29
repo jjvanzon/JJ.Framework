@@ -11,9 +11,9 @@ public partial class CustomConfigManagerCoreTests
         { 
             SetSection<MyConfig>(xml:
               $"""
-              <config>
+              <configuration>
                 <{SECTION_NAME} noteLength="1.23" />
-              </config>
+              </configuration>
               """);
 
             var config = GetSection<MyConfig>();
@@ -29,9 +29,9 @@ public partial class CustomConfigManagerCoreTests
         { 
             SetSection<MyConfig>("theconfig", xml:
               """
-              <config>
+              <configuration>
                 <theconfig noteLength="2.34" />
-              </config>
+              </configuration>
               """);
 
             var config = GetSection<MyConfig>("theconfig");
@@ -47,9 +47,9 @@ public partial class CustomConfigManagerCoreTests
         { 
             SetSection<MyConfig>(_assembly, xml:
               $"""
-              <config>
+              <configuration>
                 <{SECTION_NAME} noteLength="3.45" />
-              </config>
+              </configuration>
               """);
 
             var config = GetSection<MyConfig>(_assembly);
@@ -67,9 +67,9 @@ public partial class CustomConfigManagerCoreTests
         {
             byte[] bytes = StringToBytes(
               $"""
-              <config>
+              <configuration>
                 <{SECTION_NAME} noteLength="4.56" />
-              </config>
+              </configuration>
               """);
 
             SetSection<MyConfig>(bytes);
@@ -87,9 +87,9 @@ public partial class CustomConfigManagerCoreTests
         {
             byte[] bytes = StringToBytes(
               """
-              <config>
+              <configuration>
                 <theconfig noteLength="5.67" />
-              </config>
+              </configuration>
               """);
 
             SetSection<MyConfig>("theconfig", bytes);
@@ -107,9 +107,9 @@ public partial class CustomConfigManagerCoreTests
         {
             byte[] bytes = StringToBytes(
               $"""
-              <config>
+              <configuration>
                 <{SECTION_NAME} noteLength="6.78" />
-              </config>
+              </configuration>
               """);
 
             SetSection<MyConfig>(_assembly, bytes);
@@ -129,9 +129,9 @@ public partial class CustomConfigManagerCoreTests
         {
             Stream stream = StringToStream(
               $"""
-              <config>
+              <configuration>
                 <{SECTION_NAME} noteLength="7.89" />
-              </config>
+              </configuration>
               """);
 
             SetSection<MyConfig>(stream);
@@ -149,9 +149,9 @@ public partial class CustomConfigManagerCoreTests
         {
             Stream stream = StringToStream(
               """
-              <config>
+              <configuration>
                 <theconfig noteLength="8.90" />
-              </config>
+              </configuration>
               """);
 
             SetSection<MyConfig>("theconfig", stream);
@@ -169,9 +169,9 @@ public partial class CustomConfigManagerCoreTests
         {
             Stream stream = StringToStream(
               $"""
-              <config>
+              <configuration>
                 <{SECTION_NAME} noteLength="9.01" />
-              </config>
+              </configuration>
               """);
 
             SetSection<MyConfig>(_assembly, stream);
@@ -192,9 +192,9 @@ public partial class CustomConfigManagerCoreTests
             WriteAllText(
                 filePath,
                 $"""
-                <config>
+                <configuration>
                   <{SECTION_NAME} noteLength="0.12" />
-                </config>
+                </configuration>
                 """);
 
             SetSection<MyConfig>(filePath: filePath);
@@ -213,9 +213,9 @@ public partial class CustomConfigManagerCoreTests
             WriteAllText(
                 filePath,
                 """
-                <config>
+                <configuration>
                   <theconfig noteLength="9.87" />
-                </config>
+                </configuration>
                 """);
 
             SetSection<MyConfig>("theconfig", filePath: filePath);
@@ -234,9 +234,9 @@ public partial class CustomConfigManagerCoreTests
             WriteAllText(
                 filePath,
                 $"""
-                <config>
+                <configuration>
                   <{SECTION_NAME} noteLength="8.76" />
-                </config>
+                </configuration>
                 """);
 
             SetSection<MyConfig>(_assembly, filePath: filePath);

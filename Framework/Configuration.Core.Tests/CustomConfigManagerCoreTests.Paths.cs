@@ -28,9 +28,9 @@ public partial class CustomConfigManagerCoreTests
                 // Create File
                 const string fileName = "app.config";
                 const string content = $"""
-                  <config>
+                  <configuration>
                     <{SECTION_NAME} audioLength="3.14" />
-                  </config>
+                  </configuration>
                   """;
                 WriteAllText(fileName, content);
                 AreEqual(fileName, GetConfigFileName());
@@ -50,9 +50,9 @@ public partial class CustomConfigManagerCoreTests
                 // Create File
                 const string fileName = "web.config";
                 const string content = $"""
-                  <config>
+                  <configuration>
                     <{SECTION_NAME} audioLength="4.14" />
-                  </config>
+                  </configuration>
                   """;
                 WriteAllText(fileName, content);
                 AreEqual(fileName, GetConfigFileName());
@@ -77,9 +77,9 @@ public partial class CustomConfigManagerCoreTests
                 // Create File
                 const string fileName = "testhost.dll.config";
                 const string content = $"""
-                  <config>
+                  <configuration>
                     <{SECTION_NAME} audioLength="5.14" />
-                  </config>
+                  </configuration>
                   """;
                 WriteAllText(fileName, content);
                 AreEqual(fileName, GetConfigFileName());
@@ -100,9 +100,9 @@ public partial class CustomConfigManagerCoreTests
                 // Create File
                 const string fileName = "nCrunch.TaskRunner.DotNetCore.20.x64.dll.config";
                 const string content = $"""
-                  <config>
+                  <configuration>
                     <{SECTION_NAME} audioLength="6.14" />
-                  </config>
+                  </configuration>
                   """;
                 WriteAllText(fileName, content);
                 AreEqual(fileName, GetConfigFileName());
@@ -129,9 +129,9 @@ public partial class CustomConfigManagerCoreTests
                 NotNullOrWhiteSpace(entryAssemblyName);
                 string fileName = entryAssemblyName + ".dll.config";
                 const string content = $"""
-                  <config>
+                  <configuration>
                     <{SECTION_NAME} audioLength="6.14" />
-                  </config>
+                  </configuration>
                   """;
                 WriteAllText(fileName, content);
                 AreEqual(fileName, GetConfigFileName());
@@ -158,9 +158,9 @@ public partial class CustomConfigManagerCoreTests
             const string customSubDir = "CustomConfigLocation";
             string customFilePath = Path.Combine(customSubDir, "myconfig.xml");
             const string customContent = $"""
-              <config>
+              <configuration>
                 <{SECTION_NAME} audioLength="7.14" />
-              </config>
+              </configuration>
               """;
     
             // Delete original configs
