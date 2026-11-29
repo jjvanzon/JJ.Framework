@@ -17,7 +17,7 @@ public partial class CustomConfigManagerCoreTests
         LoopInIsolation(() =>
         {
             var config = GetSection<MyConfig>();
-            AssertSection(config);
+            AssertMyConfig(config);
         });
     }
 
@@ -27,7 +27,7 @@ public partial class CustomConfigManagerCoreTests
         LoopInIsolation(() =>
         {
             var config = GetSection<MyConfig>(SECTION_NAME);
-            AssertSection(config);
+            AssertMyConfig(config);
         });
     }
 
@@ -38,7 +38,7 @@ public partial class CustomConfigManagerCoreTests
         {
             
             var config = GetSection<MyConfig>(_assembly);
-            AssertSection(config);
+            AssertMyConfig(config);
         });
     }
     
@@ -80,7 +80,7 @@ public partial class CustomConfigManagerCoreTests
         LoopInIsolation(() =>
         {
             var config = TryGetSection<MyConfig>();
-            AssertSection(config);
+            AssertMyConfig(config);
         });
     }
 
@@ -90,7 +90,7 @@ public partial class CustomConfigManagerCoreTests
         LoopInIsolation(() =>
         {
             var config = TryGetSection<MyConfig>(SECTION_NAME);
-            AssertSection(config);
+            AssertMyConfig(config);
         });
     }
 
@@ -100,7 +100,7 @@ public partial class CustomConfigManagerCoreTests
         LoopInIsolation(() =>
         {
             var config = TryGetSection<MyConfig>(_assembly);
-            AssertSection(config);
+            AssertMyConfig(config);
         });
     }
 
@@ -232,8 +232,8 @@ public partial class CustomConfigManagerCoreTests
             myConfig = GetSection<MyConfig>();
             configRoot = GetSection<ConfigurationRoot>("configuration");
 
-            // Assert my section
-            AssertSection(myConfig);
+            // Assert MyConfig
+            AssertMyConfig(myConfig);
 
             // Assert ConfigSections section
             const string expectedName = "jj.framework.configuration.core.tests";

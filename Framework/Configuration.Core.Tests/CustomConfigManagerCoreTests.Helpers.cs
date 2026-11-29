@@ -131,7 +131,7 @@ public partial class CustomConfigManagerCoreTests
         return Path.Combine(folderPath, fileName);
     }
 
-    private void AssertSection(MyConfig? config)
+    private void AssertMyConfig(MyConfig? config)
     {
         IsNotNull(          config);
                             
