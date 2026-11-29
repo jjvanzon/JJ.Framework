@@ -189,6 +189,15 @@
       <Value>Framework\JJ.Framework.IO.Tests\JJ.Framework.IO.Legacy.Tests.csproj:net10.0</Value>
       <Value>Framework\JJ.Framework.IO.Tests\JJ.Framework.IO.Legacy.Tests.csproj:net461</Value>
       <Value>Framework\JJ.Framework.IO.Tests\JJ.Framework.IO.Legacy.Tests.csproj:net5.0</Value>
+      <Value>Framework\Configuration.Legacy.Tests.Dummy\JJ.Framework.Configuration.Legacy.Tests.Dummy.csproj:net10.0</Value>
+      <Value>Framework\Configuration.Legacy.Tests.Dummy\JJ.Framework.Configuration.Legacy.Tests.Dummy.csproj:net461</Value>
+      <Value>Framework\Configuration.Legacy.Tests.Dummy\JJ.Framework.Configuration.Legacy.Tests.Dummy.csproj:net462</Value>
+      <Value>Framework\Configuration.Legacy.Tests.Dummy\JJ.Framework.Configuration.Legacy.Tests.Dummy.csproj:net48</Value>
+      <Value>Framework\Configuration.Legacy.Tests.Dummy\JJ.Framework.Configuration.Legacy.Tests.Dummy.csproj:net5.0</Value>
+      <Value>Framework\Configuration.Legacy.Tests.Dummy\JJ.Framework.Configuration.Legacy.Tests.Dummy.csproj:net6.0</Value>
+      <Value>Framework\Configuration.Legacy.Tests.Dummy\JJ.Framework.Configuration.Legacy.Tests.Dummy.csproj:net7.0</Value>
+      <Value>Framework\Configuration.Legacy.Tests.Dummy\JJ.Framework.Configuration.Legacy.Tests.Dummy.csproj:net8.0</Value>
+      <Value>Framework\Configuration.Legacy.Tests.Dummy\JJ.Framework.Configuration.Legacy.Tests.Dummy.csproj:net9.0</Value>
     </MetricsExclusionList>
     <NCrunchCacheStoragePath>%LocalAppData%\NCrunch</NCrunchCacheStoragePath>
     <PreloadReferencedAssemblies>True</PreloadReferencedAssemblies>

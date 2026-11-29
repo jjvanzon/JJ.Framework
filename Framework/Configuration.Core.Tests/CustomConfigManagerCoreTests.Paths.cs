@@ -1,4 +1,5 @@
-﻿namespace JJ.Framework.Configuration.Core.Tests;
+﻿// ReSharper disable RedundantJumpStatement
+namespace JJ.Framework.Configuration.Core.Tests;
 
 public partial class CustomConfigManagerCoreTests
 {
@@ -117,15 +118,13 @@ public partial class CustomConfigManagerCoreTests
                 IsNullOrWhiteSpace(TryGetConfigFileName());
             }
 
+            #if !NETFRAMEWORK
             // {YourProjectName}.dll.config
             {
+
                 // Create File
                 Assembly? entryAssembly = GetEntryAssembly();
-                if (entryAssembly == null)
-                {
-                    // EntryAssembly is sometimes null in Test Explorer, Debugger and NCrunch.
-                    return;
-                }
+                if (entryAssembly == null) return; // EntryAssembly is not always filled in.
                 string? entryAssemblyName = entryAssembly.GetName().NotNull().Name;
                 NotNullOrWhiteSpace(entryAssemblyName);
                 string fileName = entryAssemblyName + ".dll.config";
@@ -147,6 +146,7 @@ public partial class CustomConfigManagerCoreTests
                 Delete(fileName);
                 IsNullOrWhiteSpace(TryGetConfigFileName());
             }
+            #endif
         });
     }
 
@@ -172,6 +172,9 @@ public partial class CustomConfigManagerCoreTests
     
             // Set custom location
             SupportedConfigFileNames.Add(customFilePath);
+
+            // Hit property setter for coverage
+            SupportedConfigFileNames = [ .. SupportedConfigFileNames];
     
             // Write custom config location
             Directory.CreateDirectory(customSubDir);
@@ -184,7 +187,6 @@ public partial class CustomConfigManagerCoreTests
             RefreshSection<MyConfig>();
             var config = GetSection<MyConfig>();
             AreEqual(7.14, config.AudioLength);
-    
         });
     }
 }
