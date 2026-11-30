@@ -22,7 +22,7 @@ public class CopyConfigTargetsTestsEx : IDisposable
 
     private const string _dummyCsprojFileName    = "JJ.Framework.Configuration.Tests.Dummy.csproj";
     private const string _assemblyConfigFileName = "JJ.Framework.Configuration.Tests.Dummy.dll.config";
-    private const string _targetsFileName        = "JJ.Framework.Configuration.Legacy.targets";
+    private const string _targetsFileName        = "JJ.Framework.Configuration.Core.MSBuild.targets";
     private const string _dummyCsFileName        = "DummyTests.cs";
     private const string _testhostConfigFileName = "testhost.dll.config";
     private const string _ncrunchConfigFileName  = "nCrunch.TaskRunner.DotNetCore.20.x64.dll.config";
@@ -58,7 +58,7 @@ public class CopyConfigTargetsTestsEx : IDisposable
     {
         _tempSolutionDir              = Path.Combine(Path.GetTempPath(), _tempSubDir, Path.GetRandomFileName().Replace(".", ""));
         _tempProjDir                  = Path.Combine(_tempSolutionDir, _tempProjSubDir);
-        _targetsDir                   = Path.GetFullPath(Path.Combine(_tempProjDir, "..", "JJ.Framework.Configuration", "build"));
+        _targetsDir                   = Path.GetFullPath(Path.Combine(_tempProjDir, "..", "Configuration.Core.MSBuild", "build"));
         _csprojFilePath               = Path.Combine(_tempProjDir, _dummyCsprojFileName);
         _targetsFilePath              = Path.Combine(_targetsDir, _targetsFileName);
         _dummyCsFilePath              = Path.Combine(_tempProjDir, _dummyCsFileName);

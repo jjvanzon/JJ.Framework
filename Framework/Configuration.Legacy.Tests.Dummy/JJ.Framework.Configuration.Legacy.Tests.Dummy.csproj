@@ -16,6 +16,6 @@
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.3" />
   </ItemGroup>
 
-  <!-- Simulate what NuGet consumers get automatically via the build/convention. -->
-  <Import Project="..\JJ.Framework.Configuration\build\JJ.Framework.Configuration.Legacy.targets" />
+  <!-- Import targets directly, to simulate what NuGet consumers get automatically via the nuget package's build/ folder. -->
+  <Import Project="..\Configuration.Core.MSBuild\build\JJ.Framework.Configuration.Core.MSBuild.targets" />
 </Project>

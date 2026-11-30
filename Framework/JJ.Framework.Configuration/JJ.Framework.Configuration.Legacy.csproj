@@ -31,6 +31,10 @@
   <!-- Ship the .targets file inside the NuGet package's build/ folder so it is
        auto-imported by every project that installs JJ.Framework.Configuration.Legacy. -->
   <ItemGroup>
-    <None Include="build\JJ.Framework.Configuration.Legacy.targets" Pack="True" PackagePath="build\" />
+    <Content 
+      Include="..\Configuration.Core.MSBuild\build\JJ.Framework.Configuration.Core.MSBuild.targets" 
+      Link="build\JJ.Framework.Configuration.Legacy.targets"
+      PackagePath="build\JJ.Framework.Configuration.Legacy.targets" 
+      Pack="True"  />
   </ItemGroup>
 </Project>
