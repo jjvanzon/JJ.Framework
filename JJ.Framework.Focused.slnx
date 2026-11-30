@@ -38,6 +38,7 @@
     <File Path="README.MD" />
     <File Path="RELEASE-NOTES.MD" />
   </Folder>
+  <Project Path="Framework/Configuration.Core.MSBuild.Package.TestBase/JJ.Framework.Configuration.Core.MSBuild.Package.TestBase.csproj" />
   <Project Path="Framework/Configuration.Core.MSBuild.TestBase/JJ.Framework.Configuration.Core.MSBuild.TestBase.csproj" />
   <Project Path="Framework/Configuration.Core.MSBuild/JJ.Framework.Configuration.Core.MSBuild.csproj" />
   <Project Path="Framework/Configuration.Core.Tests/JJ.Framework.Configuration.Core.Tests.csproj" />
