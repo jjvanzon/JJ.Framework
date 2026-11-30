@@ -26,6 +26,10 @@
     <Compile Remove="..\JJ.Framework.Configuration.Tests\obj\**" />
     <Compile Remove="..\JJ.Framework.Configuration.Tests\bin\**" />
   </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Configuration.Core.MSBuild.Package.TestBase\JJ.Framework.Configuration.Core.MSBuild.Package.TestBase.csproj" />
+  </ItemGroup>
   
   <ItemGroup>
     <PackageReference Include="MSTest" Version="3.7.3" />
@@ -39,8 +43,5 @@
   <!--<ItemGroup Condition="'$(TargetFramework)'!='net461'">-->
   <ItemGroup>
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.3" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Configuration.Core.MSBuild.TestBase\JJ.Framework.Configuration.Core.MSBuild.TestBase.csproj" />
   </ItemGroup>
 </Project>
