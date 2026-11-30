@@ -5,4 +5,4 @@ Content project for sharing MSBuild scripting, so it can be shipped by both JJ.F
 
 Referencing this project or installing it as a package does nothing.
 
-The script file is directly linked to by multiple client projects.
+The script file in this folder is directly linked to by multiple client projects.

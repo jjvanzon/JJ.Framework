@@ -145,6 +145,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Xml.Legacy.Pac
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Xml.Legacy.Package.Tests", "Framework\Xml.Legacy.Package.Tests\JJ.Framework.Xml.Legacy.Package.Tests.csproj", "{8BED0675-05F0-ADF1-9B43-7E3E75944A9B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Core.MSBuild.TestBase", "Framework\Configuration.Core.MSBuild.TestBase\JJ.Framework.Configuration.Core.MSBuild.TestBase.csproj", "{14C8D2BD-F044-77A2-0A94-B6DBB9E07B3A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -863,6 +865,18 @@ Global
 		{8BED0675-05F0-ADF1-9B43-7E3E75944A9B}.Release|x64.Build.0 = Release|Any CPU
 		{8BED0675-05F0-ADF1-9B43-7E3E75944A9B}.Release|x86.ActiveCfg = Release|Any CPU
 		{8BED0675-05F0-ADF1-9B43-7E3E75944A9B}.Release|x86.Build.0 = Release|Any CPU
+		{14C8D2BD-F044-77A2-0A94-B6DBB9E07B3A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{14C8D2BD-F044-77A2-0A94-B6DBB9E07B3A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{14C8D2BD-F044-77A2-0A94-B6DBB9E07B3A}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{14C8D2BD-F044-77A2-0A94-B6DBB9E07B3A}.Debug|x64.Build.0 = Debug|Any CPU
+		{14C8D2BD-F044-77A2-0A94-B6DBB9E07B3A}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{14C8D2BD-F044-77A2-0A94-B6DBB9E07B3A}.Debug|x86.Build.0 = Debug|Any CPU
+		{14C8D2BD-F044-77A2-0A94-B6DBB9E07B3A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{14C8D2BD-F044-77A2-0A94-B6DBB9E07B3A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{14C8D2BD-F044-77A2-0A94-B6DBB9E07B3A}.Release|x64.ActiveCfg = Release|Any CPU
+		{14C8D2BD-F044-77A2-0A94-B6DBB9E07B3A}.Release|x64.Build.0 = Release|Any CPU
+		{14C8D2BD-F044-77A2-0A94-B6DBB9E07B3A}.Release|x86.ActiveCfg = Release|Any CPU
+		{14C8D2BD-F044-77A2-0A94-B6DBB9E07B3A}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -872,6 +886,8 @@ Global
 	EndGlobalSection
 	GlobalSection(SharedMSBuildProjectFiles) = preSolution
 		Framework\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems*{1409a34d-82f1-560f-4734-9df8ba3dac9b}*SharedItemsImports = 5
+		Framework\PlatformCompatibility.Core.SharedProject\JJ.Framework.PlatformCompatibility.Core.SharedProject.projitems*{14c8d2bd-f044-77a2-0a94-b6dbb9e07b3a}*SharedItemsImports = 5
+		Framework\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems*{14c8d2bd-f044-77a2-0a94-b6dbb9e07b3a}*SharedItemsImports = 5
 		Framework\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems*{1beb8e62-fcb0-4b88-b142-23e720d5bacc}*SharedItemsImports = 13
 		Framework\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems*{1e6accbd-a3a9-a65d-fab1-45f4d9e24fa4}*SharedItemsImports = 5
 		Framework\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems*{22f6c264-3569-55f3-48d3-89fc8dff67e7}*SharedItemsImports = 5

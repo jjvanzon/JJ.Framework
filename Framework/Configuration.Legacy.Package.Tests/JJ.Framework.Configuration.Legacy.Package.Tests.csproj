@@ -40,4 +40,7 @@
   <ItemGroup>
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.3" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Configuration.Core.MSBuild.TestBase\JJ.Framework.Configuration.Core.MSBuild.TestBase.csproj" />
+  </ItemGroup>
 </Project>

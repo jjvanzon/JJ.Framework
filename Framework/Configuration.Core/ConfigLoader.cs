@@ -1,4 +1,5 @@
-﻿// ReSharper disable MethodOverloadWithOptionalParameter
+﻿#pragma warning disable IDE0060 // Unused parameter ovl1 / ovl2
+// // ReSharper disable MethodOverloadWithOptionalParameter
 // ReSharper disable UnusedParameter.Local
 // ReSharper disable UnusedParameter.Global
 
@@ -33,7 +34,7 @@ internal static class ConfigLoader
 
         if (!Exists(filePath))
         {
-            throw new Exception("File not found.");
+            throw new Exception("File not found at: " + filePath);
         }
 
         XmlDocument doc = new();
