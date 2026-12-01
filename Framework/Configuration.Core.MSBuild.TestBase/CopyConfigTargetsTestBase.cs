@@ -137,7 +137,7 @@ public class CopyConfigTargetsTestBase : IDisposable
         }
     }
 
-    void IDisposable.Dispose()
+    public void Dispose()
     {
         Cleanup();
         GC.SuppressFinalize(this);
