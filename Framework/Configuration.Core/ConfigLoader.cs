@@ -1,5 +1,7 @@
-﻿#pragma warning disable IDE0060 // Unused parameter ovl1 / ovl2
-// // ReSharper disable MethodOverloadWithOptionalParameter
+﻿using static JJ.Framework.Configuration.Core.ConfigFileResolver;
+
+#pragma warning disable IDE0060 // Unused parameter ovl1 / ovl2
+// ReSharper disable MethodOverloadWithOptionalParameter
 // ReSharper disable UnusedParameter.Local
 // ReSharper disable UnusedParameter.Global
 
@@ -11,15 +13,20 @@ internal static class ConfigLoader
     public static TConfig LoadConfig<[Dyn(AllProps)]TConfig>(string sectionName) 
         where TConfig : class, new()
     {
-        string fileName = ConfigFileResolver.GetConfigFilePath();
-        return LoadConfig<TConfig>(sectionName, filePath: fileName);
+        string fileName = GetConfigFilePath();
+        TConfig? config = TryLoadConfig<TConfig>(sectionName, filePath: fileName);
+        if (config == null)
+        {
+            throw NewNotFoundException(sectionName);
+        }
+        return config;
     }
 
     [TrimWarn(TrimWarning), AotWarn(AotWarning)]
     public static TConfig? TryLoadConfig<[Dyn(AllProps)]TConfig>(string sectionName) 
         where TConfig : class, new()
     {
-        string? fileName = ConfigFileResolver.TryGetConfigFilePath();
+        string? fileName = TryGetConfigFilePath();
         return TryLoadConfig<TConfig>(sectionName, filePath: fileName);
     }
 
@@ -42,7 +49,13 @@ internal static class ConfigLoader
         {
             doc.Load(stream);
         }
-        return LoadConfig<TConfig>(sectionName, doc);
+
+        TConfig? config = TryLoadConfig<TConfig>(sectionName, doc);
+        if (config == null)
+        {
+            throw NewNotFoundException(sectionName, $"file: '{filePath}'");
+        }
+        return config;
     }
 
     [TrimWarn(TrimWarning), AotWarn(AotWarning)]
@@ -67,10 +80,22 @@ internal static class ConfigLoader
     public static TConfig LoadConfig<[Dyn(AllProps)]TConfig>(string sectionName, Stream stream)
         where TConfig : class, new()
     {
+        TConfig? config = TryLoadConfig<TConfig>(sectionName, stream);
+        if (config == null)
+        {
+            throw NewNotFoundException(sectionName, nameof(Stream));
+        }
+        return config;
+    }
+
+    [TrimWarn(TrimWarning), AotWarn(AotWarning)]
+    private static TConfig? TryLoadConfig<[Dyn(AllProps)]TConfig>(string sectionName, Stream stream)
+        where TConfig : class, new()
+    {
         XmlDocument doc = new();
         doc.Load(stream);
 
-        return LoadConfig<TConfig>(sectionName, doc);
+        return TryLoadConfig<TConfig>(sectionName, doc);
     }
 
     [TrimWarn(TrimWarning), AotWarn(AotWarning)]
@@ -84,7 +109,13 @@ internal static class ConfigLoader
 
         Stream stream = BytesToStream(bytes);
 
-        return LoadConfig<TConfig>(sectionName, stream);
+        TConfig? config = TryLoadConfig<TConfig>(sectionName, stream);
+        if (config == null)
+        {
+            throw NewNotFoundException(sectionName, nameof(bytes));
+        }
+
+        return config;
     }
 
     [TrimWarn(TrimWarning), AotWarn(AotWarning)]
@@ -99,7 +130,13 @@ internal static class ConfigLoader
         XmlDocument doc = new();
         doc.LoadXml(xml);
 
-        return LoadConfig<TConfig>(sectionName, doc);
+        TConfig? config = TryLoadConfig<TConfig>(sectionName, doc);
+        if (config == null)
+        {
+            throw NewNotFoundException(sectionName, "text");
+        }
+
+        return config;
     }
     
     [TrimWarn(TrimWarning), AotWarn(AotWarning)]
@@ -109,7 +146,7 @@ internal static class ConfigLoader
         var config = TryLoadConfig<TConfig>(sectionName, doc);
         if (config == null)
         {
-            throw ConfigFileResolver.CreateNotFoundException(sectionName);
+            throw NewNotFoundException(sectionName);
         }
         return config;
     }

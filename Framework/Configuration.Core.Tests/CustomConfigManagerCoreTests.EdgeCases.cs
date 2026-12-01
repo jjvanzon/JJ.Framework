@@ -1,4 +1,5 @@
-﻿namespace JJ.Framework.Configuration.Core.Tests;
+﻿// ReSharper disable UseSymbolAlias
+namespace JJ.Framework.Configuration.Core.Tests;
 
 public partial class CustomConfigManagerCoreTests
 {
@@ -18,6 +19,36 @@ public partial class CustomConfigManagerCoreTests
         Throws(() => SetSection   <MyConfig>(filePath: ""   ), "no filePath"   );
         Throws(() => SetSection   <MyConfig>(filePath: " "  ), "no filePath"   );
         Throws(() => SetSection   <MyConfig>(filePath: GetTempFilePath()), "file not found");
+    }
+
+    // Section Not Found
+
+    [TestMethod]
+    public void Test_CustomConfigManagerCore_SectionNotFound()
+    {
+        IsolatedWithTempFile(tempFilePath =>
+        {
+            // Data
+            const string xml = "<root><my.section/></root>";
+            byte[] bytes = StringToBytes(xml);
+            Stream stream = BytesToStream(bytes);
+            WriteAllText(tempFilePath, xml);
+
+            // Correct Cases
+            SetSection<object>("my.section", xml: xml              );
+            SetSection<object>("my.section", bytes                 );
+            SetSection<object>("my.section", stream                );
+            SetSection<object>("my.section", filePath: tempFilePath);
+
+            stream.Position = 0;
+
+            // Failure Messages
+            Throws(() => SetSection<object>("the.section", xml: xml              ), "Config section 'the.section' not found in text");
+            Throws(() => SetSection<object>("the.section", bytes                 ), "Config section 'the.section' not found in bytes");
+            Throws(() => SetSection<object>("the.section", stream                ), "Config section 'the.section' not found in Stream");
+            Throws(() => SetSection<object>("the.section", filePath: tempFilePath), "Config section 'the.section' not found in file", tempFilePath);
+            Throws(() => GetSection<object>("the.section"                        ), "Config section 'the.section' not found in any of the files", "in folder");
+        });
     }
 
     // Multiple Sections

@@ -48,10 +48,15 @@ internal static class ConfigFileResolver
         return null;
     }
 
-    public static Exception CreateNotFoundException(string sectionName)
+    public static Exception NewNotFoundException(string sectionName, string source)
+    {
+        return new Exception($"Config section '{sectionName}' not found in {source}.");
+    }
+
+    public static Exception NewNotFoundException(string sectionName)
     {
         return new Exception(
-            $"Config section '{sectionName}' not found in any config with expected file names " +
+            $"Config section '{sectionName}' not found in any of the files " +
             $"{FormatSupportedFilePaths()} " +
             $"in folder: {CurrentDirectory}");
     }
