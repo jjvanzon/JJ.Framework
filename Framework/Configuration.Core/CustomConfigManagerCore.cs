@@ -17,15 +17,15 @@ public static class CustomConfigManagerCore
     /// <inheritdoc cref="_supportedconfigfilepaths" />
     public static IList<string> SupportedConfigFilePaths
     { 
-        get => ConfigFileResolver.SupportedConfigFilePaths; 
-        set => ConfigFileResolver.SupportedConfigFilePaths = value;
+        get => ConfigResolver.SupportedConfigFilePaths; 
+        set => ConfigResolver.SupportedConfigFilePaths = value;
     }
 
     /// <inheritdoc cref="_trygetconfigfilepath"/>
-    public static string? TryGetConfigFilePath() => ConfigFileResolver.TryGetConfigFilePath();
+    public static string? TryGetConfigFilePath() => ConfigResolver.TryGetConfigFilePath();
     
     /// <inheritdoc cref="_getconfigfilepath"/>
-    public static string GetConfigFilePath() => ConfigFileResolver.GetConfigFilePath();
+    public static string GetConfigFilePath() => ConfigResolver.GetConfigFilePath();
     #endregion
 
     #region Get

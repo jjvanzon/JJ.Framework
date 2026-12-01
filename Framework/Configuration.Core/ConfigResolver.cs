@@ -1,6 +1,6 @@
 ﻿namespace JJ.Framework.Configuration.Core;
 
-internal static class ConfigFileResolver
+internal static class ConfigResolver
 {
     /// <inheritdoc cref="_supportedconfigfilepaths" />
     public static IList<string> SupportedConfigFilePaths 
