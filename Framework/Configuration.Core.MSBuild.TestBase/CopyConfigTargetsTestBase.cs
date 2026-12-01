@@ -16,13 +16,6 @@ public class CopyConfigTargetsTestBase : IDisposable
 {
     private const int BuildTimeOutSec = 240;
 
-    // The base namespace JJ.Framework.Configuration.Tests needs to be used
-    // (without ".Legacy" in it).
-    // Legacy code expects it
-    // for config section resolution 
-    // which trickles down to resource names, 
-    // and csproj and dll config file names.
-
     private readonly string _dummyCsprojFileName;
     private readonly string _assemblyConfigFileName;
     private const    string _targetsFileName        = "JJ.Framework.Configuration.Core.MSBuild.targets";
