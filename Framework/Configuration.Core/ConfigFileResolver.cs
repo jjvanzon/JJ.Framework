@@ -56,7 +56,7 @@ internal static class ConfigFileResolver
     public static Exception NewNotFoundException(string sectionName)
     {
         return new Exception(
-            $"Config section '{sectionName}' not found in any of the files " +
+            $"Config section '{sectionName}' not found in any of the files: " +
             $"{FormatSupportedFilePaths()} " +
             $"in folder: {CurrentDirectory}");
     }
@@ -76,5 +76,27 @@ internal static class ConfigFileResolver
     }
 
     private static string FormatSupportedFilePaths() 
-        => Join(", ", SupportedConfigFilePaths.ToArray().Select(x => "'" + x + "'" ));
+        => Join(", ", SupportedConfigFilePaths.ToArray().Select(FormatSupportedFilePath));
+
+    private static string FormatSupportedFilePath(string filePath)
+    {
+        bool exists = false;
+        bool error = false;
+        try
+        {
+            exists = Exists(filePath);
+        }
+        // ncrunch: no coverage start
+        catch
+        {
+            error = true;
+        }
+        // ncrunch: no coverage end
+
+        string existsPart = exists ? "exists" : "missing";
+        string errorPart  = error  ? "error"  : "";
+        var flags = new [] { existsPart, errorPart }.Where(FilledIn);
+
+        return $"{filePath} ({Join(", ", flags)})";
+    }
 }

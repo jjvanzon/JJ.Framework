@@ -47,7 +47,7 @@ public partial class CustomConfigManagerCoreTests
             Throws(() => SetSection<object>("the.section", bytes                 ), "Config section 'the.section' not found in bytes");
             Throws(() => SetSection<object>("the.section", stream                ), "Config section 'the.section' not found in Stream");
             Throws(() => SetSection<object>("the.section", filePath: tempFilePath), "Config section 'the.section' not found in file", tempFilePath);
-            Throws(() => GetSection<object>("the.section"                        ), "Config section 'the.section' not found in any of the files", "in folder");
+            Throws(() => GetSection<object>("the.section"                        ), "Config section 'the.section' not found in any of the files", "in folder", "(exists)");
         });
     }
 
@@ -103,6 +103,7 @@ public partial class CustomConfigManagerCoreTests
             IsNotNull          (           myConfig.AzurePipelines.Logging.Format);
 
             ILogger logger = LoggerFactory.CreateLogger(myConfig.Logging);
+            IsNotNull(logger);
         });
     }
 }
