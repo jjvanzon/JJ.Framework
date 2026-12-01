@@ -41,5 +41,4 @@
 
   <!-- Import targets directly, to simulate what NuGet consumers get automatically via the nuget package's build/ folder. -->
   <Import Project="..\Configuration.Core.MSBuild\build\JJ.Framework.Configuration.Core.MSBuild.targets" />
-  
 </Project>
