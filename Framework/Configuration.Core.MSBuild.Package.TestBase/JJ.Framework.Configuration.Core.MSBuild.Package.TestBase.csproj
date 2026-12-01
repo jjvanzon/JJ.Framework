@@ -12,9 +12,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="JJ.Framework.PlatformCompatibility.Core" Version="5.4.7745" />
-    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7745" />
-    <PackageReference Include="JJ.Framework.Compilation.Core" Version="5.4.7745-preview" />
+    <PackageReference Include="JJ.Framework.PlatformCompatibility.Core" Version="5.4.7754" />
+    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7754" />
+    <PackageReference Include="JJ.Framework.Compilation.Core" Version="5.4.7754-preview" />
   </ItemGroup>
  
   <Import Project="..\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems" Label="Shared" />

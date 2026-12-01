@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net9.0;net8.0;net7.0;net6.0;net5.0;net461</TargetFrameworks> <!-- NCrunch wide range for Package.Tests. -->
+    <Version>5.4.0</Version>
+  </PropertyGroup>
+
+  <!-- Embed Dummy Project Files for Tests -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\Configuration.Core.Package.Tests.Dummy\*.cs" Link="TestResources\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Configuration.Core.Package.Tests.Dummy\*.config" Link="TestResources\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Configuration.Core.Package.Tests.Dummy\JJ.Framework.Configuration.Core.Package.Tests.Dummy.csproj" Link="TestResources\%(Filename)%(Extension)" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <Compile Include="..\Configuration.Core.Tests\**\*.cs" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Remove="..\Configuration.Core.Tests\obj\**" />
+    <Compile Remove="..\Configuration.Core.Tests\bin\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Configuration.Core.MSBuild.Package.TestBase\JJ.Framework.Configuration.Core.MSBuild.Package.TestBase.csproj" />
+    <ProjectReference Include="..\Configuration.Core.Package.Tests.Dummy\JJ.Framework.Configuration.Core.Package.Tests.Dummy.csproj" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <PackageReference Include="MSTest" Version="3.7.3" />
+    <PackageReference Include="JJ.Framework.PlatformCompatibility.Core" Version="5.4.7754" />
+    <PackageReference Include="JJ.Framework.Configuration.Core" Version="5.4.7754" />
+    <PackageReference Include="JJ.Framework.Testing.Legacy" Version="0.262.7754" />
+    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7754" />
+    <PackageReference Include="JJ.Framework.Compilation.Core" Version="5.4.7754-preview" />
+    <PackageReference Include="JJ.Framework.Logging.Core" Version="5.4.7754" />
+  </ItemGroup>
+
+  <Import Project="..\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems" Label="Shared" />
+
+</Project>

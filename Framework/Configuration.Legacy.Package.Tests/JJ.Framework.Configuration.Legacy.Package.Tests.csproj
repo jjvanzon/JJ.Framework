@@ -6,15 +6,9 @@
 
   <!-- Embed Dummy Project Files for Tests -->
   <ItemGroup>
-    <EmbeddedResource 
-      Include="..\Configuration.Legacy.Package.Tests.Dummy\*.cs" 
-      Link="TestResources\%(Filename)%(Extension)" />
-    <EmbeddedResource 
-      Include="..\Configuration.Legacy.Package.Tests.Dummy\*.config" 
-      Link="TestResources\%(Filename)%(Extension)" />
-    <EmbeddedResource
-      Include="..\Configuration.Legacy.Package.Tests.Dummy\JJ.Framework.Configuration.Legacy.Package.Tests.Dummy.csproj" 
-      Link="TestResources\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Configuration.Legacy.Package.Tests.Dummy\*.cs" Link="TestResources\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Configuration.Legacy.Package.Tests.Dummy\*.config" Link="TestResources\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Configuration.Legacy.Package.Tests.Dummy\JJ.Framework.Configuration.Legacy.Package.Tests.Dummy.csproj" Link="TestResources\%(Filename)%(Extension)" />
   </ItemGroup>
   
   <ItemGroup>
@@ -30,10 +24,10 @@
   
   <ItemGroup>
     <PackageReference Include="MSTest" Version="3.7.3" />
-    <PackageReference Include="JJ.Framework.Configuration.Legacy" Version="0.262.7745" />
-    <PackageReference Include="JJ.Framework.Testing.Legacy" Version="0.262.7745" />
-    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7745" />
-    <PackageReference Include="JJ.Framework.Compilation.Core" Version="5.4.7745-preview" />
+    <PackageReference Include="JJ.Framework.Configuration.Legacy" Version="0.262.7754" />
+    <PackageReference Include="JJ.Framework.Testing.Legacy" Version="0.262.7754" />
+    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7754" />
+    <PackageReference Include="JJ.Framework.Compilation.Core" Version="5.4.7754-preview" />
   </ItemGroup>
   
   <!-- Awkwardly Include Microsoft's ConfigurationManager package. -->

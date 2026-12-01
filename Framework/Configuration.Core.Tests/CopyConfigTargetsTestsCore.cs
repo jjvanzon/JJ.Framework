@@ -1,8 +1,3 @@
-// Not global; excluded in .Net48 tests
-using JJ.Framework.Configuration.Core.MSBuild.TestBase;
-using JJ.Framework.Configuration.Core.Tests.Dummy;
-using JJ.Framework.Reflection.Core;
-
 namespace JJ.Framework.Configuration.Core.Tests;
 
 [TestClass]

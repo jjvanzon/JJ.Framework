@@ -12,7 +12,6 @@ global using JJ.Framework.Configuration.Legacy.Package.Tests.Dummy;
 global using static System.IO.File;
 global using static System.Reflection.Assembly;
 
-
 // Compensate for missing namespaces in certain project variants.
 namespace JJ.Framework.Configuration.Core.MSBuild.TestBase { }
 namespace JJ.Framework.Configuration.Legacy.Tests.Dummy { }
