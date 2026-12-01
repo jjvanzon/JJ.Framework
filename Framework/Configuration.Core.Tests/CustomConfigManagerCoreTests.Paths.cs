@@ -27,9 +27,9 @@ public partial class CustomConfigManagerCoreTests
             {
                 // Create File
                 const string fileName = "app.config";
-                const string content = $"""
+                string content = $"""
                   <configuration>
-                    <{SECTION_NAME} audioLength="3.14" />
+                    <{_sectionName} audioLength="3.14" />
                   </configuration>
                   """;
                 WriteAllText(fileName, content);
@@ -49,9 +49,9 @@ public partial class CustomConfigManagerCoreTests
             {
                 // Create File
                 const string fileName = "web.config";
-                const string content = $"""
+                string content = $"""
                   <configuration>
-                    <{SECTION_NAME} audioLength="4.14" />
+                    <{_sectionName} audioLength="4.14" />
                   </configuration>
                   """;
                 WriteAllText(fileName, content);
@@ -76,9 +76,9 @@ public partial class CustomConfigManagerCoreTests
             {
                 // Create File
                 const string fileName = "testhost.dll.config";
-                const string content = $"""
+                string content = $"""
                   <configuration>
-                    <{SECTION_NAME} audioLength="5.14" />
+                    <{_sectionName} audioLength="5.14" />
                   </configuration>
                   """;
                 WriteAllText(fileName, content);
@@ -99,9 +99,9 @@ public partial class CustomConfigManagerCoreTests
             {
                 // Create File
                 const string fileName = "nCrunch.TaskRunner.DotNetCore.20.x64.dll.config";
-                const string content = $"""
+                string content = $"""
                   <configuration>
-                    <{SECTION_NAME} audioLength="6.14" />
+                    <{_sectionName} audioLength="6.14" />
                   </configuration>
                   """;
                 WriteAllText(fileName, content);
@@ -128,9 +128,9 @@ public partial class CustomConfigManagerCoreTests
                 string? entryAssemblyName = entryAssembly.GetName().NotNull().Name;
                 NotNullOrWhiteSpace(entryAssemblyName);
                 string fileName = entryAssemblyName + ".dll.config";
-                const string content = $"""
+                string content = $"""
                   <configuration>
-                    <{SECTION_NAME} audioLength="6.14" />
+                    <{_sectionName} audioLength="6.14" />
                   </configuration>
                   """;
                 WriteAllText(fileName, content);
@@ -157,9 +157,9 @@ public partial class CustomConfigManagerCoreTests
         {
             const string customSubDir = "CustomConfigLocation";
             string customFilePath = Path.Combine(customSubDir, "myconfig.xml");
-            const string customContent = $"""
+            string customContent = $"""
               <configuration>
-                <{SECTION_NAME} audioLength="7.14" />
+                <{_sectionName} audioLength="7.14" />
               </configuration>
               """;
     

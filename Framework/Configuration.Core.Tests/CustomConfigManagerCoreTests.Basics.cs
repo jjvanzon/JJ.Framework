@@ -1,12 +1,13 @@
-﻿namespace JJ.Framework.Configuration.Core.Tests;
+﻿// ReSharper disable InvocationIsCultureSensitive
+namespace JJ.Framework.Configuration.Core.Tests;
 
 [TestClass]
 [DoNotParallelize]
 public partial class CustomConfigManagerCoreTests
 {
     private const int REPEATS = 3; // Subsequent loops hit cache
-    private const string SECTION_NAME = "jj.framework.configuration.core.tests";
     private static readonly Assembly _assembly = typeof(MyConfig).Assembly;
+    private static readonly string _sectionName = _assembly.GetAssemblyName().ToLower();
     private static readonly Lock _noParallel = new();
 
     // GetSection
@@ -26,7 +27,7 @@ public partial class CustomConfigManagerCoreTests
     {
         LoopInIsolation(() =>
         {
-            var config = GetSection<MyConfig>(SECTION_NAME);
+            var config = GetSection<MyConfig>(_sectionName);
             AssertMyConfig(config);
         });
     }
@@ -89,7 +90,7 @@ public partial class CustomConfigManagerCoreTests
     {
         LoopInIsolation(() =>
         {
-            var config = TryGetSection<MyConfig>(SECTION_NAME);
+            var config = TryGetSection<MyConfig>(_sectionName);
             AssertMyConfig(config);
         });
     }

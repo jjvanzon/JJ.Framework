@@ -12,7 +12,7 @@ public partial class CustomConfigManagerCoreTests
             SetSection<MyConfig>(xml:
               $"""
               <configuration>
-                <{SECTION_NAME} noteLength="1.23" />
+                <{_sectionName} noteLength="1.23" />
               </configuration>
               """);
 
@@ -41,14 +41,14 @@ public partial class CustomConfigManagerCoreTests
     }
 
     [TestMethod]
-    public void Test_CustomConfigManagerCore_SetSection_WithAssembly()
+    public void Test_CustomConfigManagerCore_FromText_WithAssembly()
     {
         InIsolation(() =>
         { 
             SetSection<MyConfig>(_assembly, xml:
               $"""
               <configuration>
-                <{SECTION_NAME} noteLength="3.45" />
+                <{_sectionName} noteLength="3.45" />
               </configuration>
               """);
 
@@ -68,7 +68,7 @@ public partial class CustomConfigManagerCoreTests
             byte[] bytes = StringToBytes(
               $"""
               <configuration>
-                <{SECTION_NAME} noteLength="4.56" />
+                <{_sectionName} noteLength="4.56" />
               </configuration>
               """);
 
@@ -108,7 +108,7 @@ public partial class CustomConfigManagerCoreTests
             byte[] bytes = StringToBytes(
               $"""
               <configuration>
-                <{SECTION_NAME} noteLength="6.78" />
+                <{_sectionName} noteLength="6.78" />
               </configuration>
               """);
 
@@ -130,7 +130,7 @@ public partial class CustomConfigManagerCoreTests
             Stream stream = StringToStream(
               $"""
               <configuration>
-                <{SECTION_NAME} noteLength="7.89" />
+                <{_sectionName} noteLength="7.89" />
               </configuration>
               """);
 
@@ -170,7 +170,7 @@ public partial class CustomConfigManagerCoreTests
             Stream stream = StringToStream(
               $"""
               <configuration>
-                <{SECTION_NAME} noteLength="9.01" />
+                <{_sectionName} noteLength="9.01" />
               </configuration>
               """);
 
@@ -193,7 +193,7 @@ public partial class CustomConfigManagerCoreTests
                 filePath,
                 $"""
                 <configuration>
-                  <{SECTION_NAME} noteLength="0.12" />
+                  <{_sectionName} noteLength="0.12" />
                 </configuration>
                 """);
 
@@ -235,7 +235,7 @@ public partial class CustomConfigManagerCoreTests
                 filePath,
                 $"""
                 <configuration>
-                  <{SECTION_NAME} noteLength="8.76" />
+                  <{_sectionName} noteLength="8.76" />
                 </configuration>
                 """);
 
