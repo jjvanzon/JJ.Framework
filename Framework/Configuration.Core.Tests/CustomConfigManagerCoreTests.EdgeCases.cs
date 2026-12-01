@@ -73,14 +73,13 @@ public partial class CustomConfigManagerCoreTests
             AssertMyConfig(myConfig);
 
             // Assert ConfigSections section
-            const string expectedName = "jj.framework.configuration.core.tests";
             const string expectedType = "JJ.Framework.Configuration.Legacy.ConfigurationSectionHandler, JJ.Framework.Configuration.Legacy";
-
+           
             IsNotNull(              configRoot);
             IsNotNull(              configRoot.ConfigSections);
             NotEqual (0,            configRoot.ConfigSections.Count); // Fails. Oops.
             IsNotNull(              configRoot.ConfigSections[0]);
-            AreEqual (expectedName, configRoot.ConfigSections[0].Name);
+            AreEqual (_sectionName, configRoot.ConfigSections[0].Name);
             AreEqual (expectedType, configRoot.ConfigSections[0].Type);
         });
     }
