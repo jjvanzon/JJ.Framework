@@ -90,7 +90,7 @@ public class CopyConfigTargetsTestBase : IDisposable
             Dir = _tempProjDir,
             TimeOutSec = BuildTimeOutSec, 
             BuildConf = "Release",
-            //Verbosity = Minimal,
+            Verbosity = Normal,
             LogAction = Log
         };
 
@@ -161,7 +161,7 @@ public class CopyConfigTargetsTestBase : IDisposable
         AreEqual(_appConfigContent, ReadAllText(_destAssemblyConfigFilePath));
         AreEqual(_appConfigContent, ReadAllText(_destTestHostConfigFilePath));
         AreEqual(_appConfigContent, ReadAllText(_destNCrunchConfigFilePath));
-        //DotNetTest();
+        DotNetTest();
     }
 
     public virtual void JJ_CopyConfig_WhenWebConfig_CopiesConfigToOutput()
@@ -178,6 +178,7 @@ public class CopyConfigTargetsTestBase : IDisposable
         AreEqual(_webConfigContent, ReadAllText(_destAssemblyConfigFilePath));
         AreEqual(_webConfigContent, ReadAllText(_destTestHostConfigFilePath));
         AreEqual(_webConfigContent, ReadAllText(_destNCrunchConfigFilePath));
+        DotNetTest();
     }
 
     public virtual void JJ_CopyConfig_WhenAssemblyNameConfig_CopiesConfigToOutput()
@@ -194,6 +195,7 @@ public class CopyConfigTargetsTestBase : IDisposable
         AreEqual(_assemblyConfigContent, ReadAllText(_destAssemblyConfigFilePath));
         AreEqual(_assemblyConfigContent, ReadAllText(_destTestHostConfigFilePath));
         AreEqual(_assemblyConfigContent, ReadAllText(_destNCrunchConfigFilePath));
+        DotNetTest();
     }
 
     public virtual void JJ_CopyConfig_WhenTestHostConfig_CopiesConfigToOutput()
@@ -210,6 +212,7 @@ public class CopyConfigTargetsTestBase : IDisposable
         AreEqual(_testHostConfigContent, ReadAllText(_destAssemblyConfigFilePath));
         AreEqual(_testHostConfigContent, ReadAllText(_destTestHostConfigFilePath));
         AreEqual(_testHostConfigContent, ReadAllText(_destNCrunchConfigFilePath));
+        DotNetTest();
     }
 
     public virtual void JJ_CopyConfig_WhenNoConfig_DoesNotCopyConfig()
@@ -222,6 +225,7 @@ public class CopyConfigTargetsTestBase : IDisposable
         IsFalse(Exists(_destAssemblyConfigFilePath));
         IsFalse(Exists(_destTestHostConfigFilePath));
         IsFalse(Exists(_destNCrunchConfigFilePath));
+        //Throws(() => DotNetTest()); // Test fails because mossing config, but not always, because Core is not finished.
     }
 
     public virtual void JJ_CopyConfig_WhenAppConfigAndWebConfig_AppConfigWins()
@@ -239,6 +243,7 @@ public class CopyConfigTargetsTestBase : IDisposable
         AreEqual(_appConfigContent, ReadAllText(_destAssemblyConfigFilePath));
         AreEqual(_appConfigContent, ReadAllText(_destTestHostConfigFilePath));
         AreEqual(_appConfigContent, ReadAllText(_destNCrunchConfigFilePath));
+        DotNetTest();
     }
 
     public virtual void JJ_CopyConfig_WhenAppConfigAndTesthostConfig_AppConfigWins()
@@ -256,6 +261,7 @@ public class CopyConfigTargetsTestBase : IDisposable
         AreEqual(_appConfigContent, ReadAllText(_destAssemblyConfigFilePath));
         AreEqual(_appConfigContent, ReadAllText(_destTestHostConfigFilePath));
         AreEqual(_appConfigContent, ReadAllText(_destNCrunchConfigFilePath));
+        DotNetTest();
     }
 
     // Helpers
@@ -292,6 +298,6 @@ public class CopyConfigTargetsTestBase : IDisposable
 
     private void DotNetTest()
     {
-        DotNet.Exe("test", _options);
+        DotNet.Exe("test", _options with { Verbosity = Diagnostic });
     }
 }
