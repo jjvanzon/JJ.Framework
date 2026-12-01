@@ -23,9 +23,12 @@ public partial class CustomConfigManagerCoreTests
             }
         }
     }
+    /// <inheritdoc cref="_inisolation" />
+    private void IsolatedWithConfigRestore(Action action) 
+        => IsolatedWithConfigRestore_Conservative(action);
 
     /// <inheritdoc cref="_inisolation" />
-    private void IsolatedWithConfigRestore(Action action) => InIsolation(() =>
+    private void IsolatedWithConfigRestore_Thorough(Action action) => InIsolation(() =>
     {
         var originalConfigs = GetConfigs();
 
@@ -39,6 +42,26 @@ public partial class CustomConfigManagerCoreTests
             {
                 DeleteConfigs();
                 RestoreConfigs(originalConfigs);
+            }
+            catch { /* Ignore */ } // ncrunch: no coverage
+        }
+    });
+
+    /// <inheritdoc cref="_inisolation" />
+    private void IsolatedWithConfigRestore_Conservative(Action action) => InIsolation(() =>
+    {
+        var originalConfig = GetConfig();
+
+        try
+        {
+            action();
+        }
+        finally
+        {
+            try
+            {
+                DeleteConfigsExcept(originalConfig);
+                RestoreConfig(originalConfig);
             }
             catch { /* Ignore */ } // ncrunch: no coverage
         }
@@ -65,6 +88,18 @@ public partial class CustomConfigManagerCoreTests
         }
     });
 
+    private static (string filePath, string content, bool exists) GetConfig()
+    {
+        string filePath = GetConfigFilePath();
+        bool exists = Exists(filePath);
+        string content = "";
+        if (exists)
+        {
+            content = ReadAllText(filePath);
+        }
+        return (filePath, content, exists);
+    }
+
     private static List<(string filePath, string content, bool exists)> GetConfigs()
     {
         var configs = new List<(string filePath, string content, bool exists)>();
@@ -86,17 +121,24 @@ public partial class CustomConfigManagerCoreTests
     
     private static void RestoreConfigs(List<(string filePath, string content, bool exists)> originalConfigs)
     {
-        foreach ((string filePath, string content, bool existed) in originalConfigs)
+        foreach (var originalConfig in originalConfigs)
         {
-            if (existed)
-            {
-                WriteAllText(filePath, content);
-            }
-            else
-            {
-                if (Exists(filePath))
-                    Delete(filePath); // ncrunch: no coverage
-            }
+            RestoreConfig(originalConfig);
+        }
+    }
+
+    private static void RestoreConfig((string filePath, string content, bool exists) originalConfig)
+    {
+        var (filePath, content, existed) = originalConfig;
+
+        if (existed)
+        {
+            WriteAllText(filePath, content);
+        }
+        else
+        {
+            if (Exists(filePath))
+                Delete(filePath); // ncrunch: no coverage
         }
     }
 
@@ -104,6 +146,22 @@ public partial class CustomConfigManagerCoreTests
     {
         foreach (string supportedFilePath in SupportedConfigFilePaths.ToArray())
         {
+            if (Exists(supportedFilePath))
+                Delete(supportedFilePath);
+        }
+    }
+
+    private static void DeleteConfigsExcept((string filePath, string content, bool exists) exceptConfig)
+    {
+        string exceptFilePath = exceptConfig.exists ? exceptConfig.filePath : "";
+        
+        foreach (string supportedFilePath in SupportedConfigFilePaths.ToArray())
+        {
+            if (supportedFilePath == exceptFilePath)
+            {
+                continue;
+            }
+
             if (Exists(supportedFilePath))
                 Delete(supportedFilePath);
         }
