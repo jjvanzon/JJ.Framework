@@ -5,13 +5,14 @@ using static Assert;
 [TestClass]
 public class CustomConfigurationManagerExTests
 {
-    private const string SECTION_NAME = "jj.framework.configuration.tests";
-
     [TestMethod]
     public void CustomConfigurationManagerEx_TryGetSection_BySectionName_ReturnsSection()
     {
-        var section = CustomConfigurationManager.TryGetSection<TestConfiguration>(SECTION_NAME);
-        IsNotNull( section);
+        var section = 
+            CustomConfigurationManager.TryGetSection<TestConfiguration>("jj.framework.configuration.legacy.tests") ??
+            CustomConfigurationManager.TryGetSection<TestConfiguration>("jj.framework.configuration.legacy.package.tests") ??
+            CustomConfigurationManager.TryGetSection<TestConfiguration>("jj.framework.configuration.net48.tests");
+        IsNotNull(section);
         AreEqual(100, section.IntAttribute);
         AreEqual("stringAttribute_Value", section.StringAttribute);
     }

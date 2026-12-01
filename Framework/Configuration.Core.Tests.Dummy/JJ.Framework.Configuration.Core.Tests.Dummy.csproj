@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+     <!-- Can't reach Directory.Build.props in run-time compilations. -->
+    <TargetFrameworks>net10.0;net9.0;net8.0;net7.0;net6.0;net5.0;net48;net462;net461</TargetFrameworks>
+    <Version>5.4.0</Version>
+    <GenerateDocumentationFile>False</GenerateDocumentationFile>
+    <LangVersion>latest</LangVersion>
+    <SuppressTfmSupportBuildWarnings>True</SuppressTfmSupportBuildWarnings>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <PackageReference Include="MSTest" Version="3.7.3" />
+  </ItemGroup>
+
+  <!-- Import targets directly, to simulate what NuGet consumers get automatically via the nuget package's build/ folder. -->
+  <Import Project="..\Configuration.Core.MSBuild\build\JJ.Framework.Configuration.Core.MSBuild.targets" />
+</Project>

@@ -41,6 +41,7 @@
   <Project Path="Framework/Configuration.Core.MSBuild.Package.TestBase/JJ.Framework.Configuration.Core.MSBuild.Package.TestBase.csproj" />
   <Project Path="Framework/Configuration.Core.MSBuild.TestBase/JJ.Framework.Configuration.Core.MSBuild.TestBase.csproj" />
   <Project Path="Framework/Configuration.Core.MSBuild/JJ.Framework.Configuration.Core.MSBuild.csproj" />
+  <Project Path="Framework/Configuration.Core.Tests.Dummy/JJ.Framework.Configuration.Core.Tests.Dummy.csproj" />
   <Project Path="Framework/Configuration.Core.Tests/JJ.Framework.Configuration.Core.Tests.csproj" />
   <Project Path="Framework/Configuration.Core/JJ.Framework.Configuration.Core.csproj" />
   <Project Path="Framework/Configuration.Legacy.Package.Tests.Dummy/JJ.Framework.Configuration.Legacy.Package.Tests.Dummy.csproj" />

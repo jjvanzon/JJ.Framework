@@ -3,22 +3,18 @@
     <TargetFrameworks>net10.0;net9.0;net8.0;net7.0;net6.0;net5.0;net461</TargetFrameworks> <!-- NCrunch wide range for Package.Tests. -->
     <Version>0.262.0</Version>
   </PropertyGroup>
-  
-  <!-- Manage Legacy code namespace expectations -->
-  <PropertyGroup>
-    <!-- Legacy code expects this name for configuration section resolution. -->
-    <AssemblyName>JJ.Framework.Configuration.Tests</AssemblyName>
-    <!-- Then this is required for the EmbeddedResources to use that assembly name. -->
-    <RootNamespace>JJ.Framework.Configuration.Tests</RootNamespace>
-     <!-- Then squelch warning Namespace != Folder -->
-    <NoWarn>$(NoWarn);IDE0130</NoWarn>
-  </PropertyGroup>
 
   <!-- Embed Dummy Project Files for Tests -->
   <ItemGroup>
-    <EmbeddedResource Include="..\Configuration.Legacy.Tests.Dummy\*.cs" Link="TestResources\%(Filename)%(Extension)" />
-    <EmbeddedResource Include="..\Configuration.Legacy.Tests.Dummy\*.config" Link="TestResources\%(Filename)%(Extension)" />
-    <EmbeddedResource Include="..\Configuration.Legacy.Package.Tests.Dummy\JJ.Framework.Configuration.Legacy.Package.Tests.Dummy.csproj" Link="TestResources\JJ.Framework.Configuration.Tests.Dummy.csproj" />
+    <EmbeddedResource 
+      Include="..\Configuration.Legacy.Package.Tests.Dummy\*.cs" 
+      Link="TestResources\%(Filename)%(Extension)" />
+    <EmbeddedResource 
+      Include="..\Configuration.Legacy.Package.Tests.Dummy\*.config" 
+      Link="TestResources\%(Filename)%(Extension)" />
+    <EmbeddedResource
+      Include="..\Configuration.Legacy.Package.Tests.Dummy\JJ.Framework.Configuration.Legacy.Package.Tests.Dummy.csproj" 
+      Link="TestResources\%(Filename)%(Extension)" />
   </ItemGroup>
   
   <ItemGroup>
@@ -29,6 +25,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Configuration.Core.MSBuild.Package.TestBase\JJ.Framework.Configuration.Core.MSBuild.Package.TestBase.csproj" />
+    <ProjectReference Include="..\Configuration.Legacy.Package.Tests.Dummy\JJ.Framework.Configuration.Legacy.Package.Tests.Dummy.csproj" />
   </ItemGroup>
   
   <ItemGroup>

@@ -1,12 +1,9 @@
-// Not global; excluded in .Net48 tests
-using JJ.Framework.Configuration.Core.MSBuild.TestBase;
-
 namespace JJ.Framework.Configuration.Legacy.Tests;
 
 [TestClass]
 public class CopyConfigTargetsTestsEx
 {
-    private readonly CopyConfigTargetsTestBase _base = new();
+    private readonly CopyConfigTargetsTestBase _base = new(typeof(DummyTests).GetAssemblyName());
 
     [TestMethod]
     public void JJ_CopyConfig_WhenAppConfig_CopiesConfigToOutput()

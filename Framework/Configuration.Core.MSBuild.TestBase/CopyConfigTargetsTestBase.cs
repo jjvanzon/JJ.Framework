@@ -5,6 +5,7 @@
 using System.Reflection;
 using JJ.Framework.Compilation.Core;
 using JJ.Framework.Compilation.Core.Primitives;
+using JJ.Framework.Existence.Core;
 using static JJ.Framework.Testing.Core.AssertCore;
 using static JJ.Framework.Common.Legacy.EmbeddedResourceHelper;
 
@@ -22,15 +23,15 @@ public class CopyConfigTargetsTestBase : IDisposable
     // which trickles down to resource names, 
     // and csproj and dll config file names.
 
-    private const string _dummyCsprojFileName    = "JJ.Framework.Configuration.Tests.Dummy.csproj";
-    private const string _assemblyConfigFileName = "JJ.Framework.Configuration.Tests.Dummy.dll.config";
-    private const string _targetsFileName        = "JJ.Framework.Configuration.Core.MSBuild.targets";
-    private const string _dummyCsFileName        = "DummyTests.cs";
-    private const string _testhostConfigFileName = "testhost.dll.config";
-    private const string _ncrunchConfigFileName  = "nCrunch.TaskRunner.DotNetCore.20.x64.dll.config";
+    private readonly string _dummyCsprojFileName;
+    private readonly string _assemblyConfigFileName;
+    private const    string _targetsFileName        = "JJ.Framework.Configuration.Core.MSBuild.targets";
+    private const    string _dummyCsFileName        = "DummyTests.cs";
+    private const    string _testhostConfigFileName = "testhost.dll.config";
+    private const    string _ncrunchConfigFileName  = "nCrunch.TaskRunner.DotNetCore.20.x64.dll.config";
 
-    private const string _tempSubDir     = "JJ.Framework.Configuration.Legacy.TestRuns";
-    private const string _tempProjSubDir = "Configuration.Legacy.Tests.Dummy";
+    private const    string _tempSubDir     = "JJ.Framework.Configuration.Legacy.TestRuns";
+    private const    string _tempProjSubDir = "Configuration.Legacy.Tests.Dummy";
 
     private readonly string _csprojContent;
     private readonly string _dummyCsFileContent;
@@ -56,10 +57,14 @@ public class CopyConfigTargetsTestBase : IDisposable
     private readonly string _destTestHostConfigFilePath;
     private readonly string _destNCrunchConfigFilePath;
 
-    public CopyConfigTargetsTestBase()
+    public CopyConfigTargetsTestBase(string dummyProjectName)
     {
+        if (dummyProjectName.IsNully()) throw new Exception("No " + nameof(dummyProjectName));
+
+        _dummyCsprojFileName    = $"{dummyProjectName}.csproj";
+        _assemblyConfigFileName = $"{dummyProjectName}.dll.config";
+
         Assembly resourceAssembly = GetCallingAssembly();
-        //ThrowIfNull(resourceAssembly);
 
         _webConfigContent      = GetResource   (resourceAssembly, "web.config"           );
         _testHostConfigContent = GetResource   (resourceAssembly, "testhost.dll.config"  );
@@ -163,6 +168,7 @@ public class CopyConfigTargetsTestBase : IDisposable
         AreEqual(_appConfigContent, ReadAllText(_destAssemblyConfigFilePath));
         AreEqual(_appConfigContent, ReadAllText(_destTestHostConfigFilePath));
         AreEqual(_appConfigContent, ReadAllText(_destNCrunchConfigFilePath));
+        //DotNetTest();
     }
 
     public virtual void JJ_CopyConfig_WhenWebConfig_CopiesConfigToOutput()
@@ -289,5 +295,10 @@ public class CopyConfigTargetsTestBase : IDisposable
     {
         DotNet.Restore(_options);
         DotNet.MSBuild(_options);
+    }
+
+    private void DotNetTest()
+    {
+        DotNet.Exe("test", _options);
     }
 }
