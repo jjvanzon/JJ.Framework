@@ -8,6 +8,14 @@ internal static class StringSupport
     #endif
 
     //#if NETSTANDARD2_0
+    //#if NET48
+    //public static string TrimEnd(this string input)
+    //{
+    //    return input.TrimEnd(null);
+    //}
+    //#endif
+
+    //#if NET48
     //public static string TrimEnd(this string input)
     //{
     //    int i;
@@ -20,6 +28,14 @@ internal static class StringSupport
     //        }
     //    }
     //    return input.Substring(0, i + 1);
+    //}
+    //#endif
+
+    //#if NETSTANDARD2_0
+
+    //public static string[] Split(this string str, string sep, StringSplitOptions opt)
+    //{
+    //    return str.Split(sep)
     //}
     //#endif
 }

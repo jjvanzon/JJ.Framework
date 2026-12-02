@@ -15,11 +15,13 @@ namespace JJ.Framework.Common.Legacy
             return input.Split(new char[] { separator }, options);
         }
 
+        //#if NETFRAMEWORK || NETSTANDARD2_0
         /// <inheritdoc cref="_split" />
         public static string[] Split(this string input, string separator, StringSplitOptions options)
         {
             return input.Split(new string[] { separator }, options);
         }
+        //#endif
 
         /// <inheritdoc cref="_splitwithquotation" />
         public static string[] SplitWithQuotation(this string input, string separator, char quote)

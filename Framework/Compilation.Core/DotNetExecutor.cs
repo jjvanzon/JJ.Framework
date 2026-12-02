@@ -44,7 +44,9 @@ internal static class DotNetExecutor
         // .NET may flush async after WaitForExit(int); call the parameterless overload.
         process.WaitForExit();
 
-        var output = outputSB.ToString().TrimEnd();
+        // TODO: Replacing TrimEnd with Trrim helps NCrunch .NET 4.8 run. Don't know why yet.
+        //var output = outputSB.ToString().TrimEnd();
+        var output = outputSB.ToString().Trim();
         var error  = errorSB .ToString().Trim();       
         var result = new DotNetResult(opt, args, process.ExitCode, error, output, hasTimeOut);
 

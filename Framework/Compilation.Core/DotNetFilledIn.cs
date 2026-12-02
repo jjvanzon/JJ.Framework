@@ -10,7 +10,8 @@ internal static class DotNetFilledInUtil
     {
         if (!whole.FilledIn()) return false;
         if (!part.FilledIn()) return false;
-        return whole.Contains(part.Trim(), OrdinalIgnoreCase);
+        //return whole.Contains(part.Trim(), OrdinalIgnoreCase);
+        return whole.IndexOf(part.Trim(), OrdinalIgnoreCase) >= 0;
     }
 
     public static bool LeftIs(string? whole, string? part)
