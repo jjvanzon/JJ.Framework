@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
@@ -9,27 +9,27 @@
     <Import_RootNamespace>JJ.Framework.PlatformCompatibility.Core</Import_RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\CallerArgumentExpression.cs" Link="Shared\CallerArgumentExpression.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\docs.cs" Link="Shared\docs.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\DynamicallyAccessedMembers.cs" Link="Shared\DynamicallyAccessedMembers.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\DynamicallyAccessedMemberTypes.cs" Link="Shared\DynamicallyAccessedMemberTypes.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\DynamicallyAccessedMemberTypesSupport.cs" Link="Shared\DynamicallyAccessedMemberTypesSupport.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\ArgumentExceptionSupport.cs" Link="Shared\ArgumentExceptionSupport.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\ArgumentNullExceptionSupport.cs" Link="Shared\ArgumentNullExceptionSupport.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\DynamicDependency.cs" Link="Shared\DynamicDependency.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\HashCode.cs" Link="Shared\HashCode.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\IsExternalInit.cs" Link="Shared\IsExternalInit.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\Lock.cs" Link="Shared\Lock.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\NotNull.cs" Link="Shared\NotNull.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\NotNullWhen.cs" Link="Shared\NotNullWhen.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\NotNullIfNotNull.cs" Link="Shared\NotNullIfNotNull.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\OverloadResolutionPriority.cs" Link="Shared\OverloadResolutionPriority.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\ProcessSupport.cs" Link="Shared\OverloadResolutionPriority.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\CompilerFeatureRequired.cs" Link="Shared\CompilerFeatureRequired.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\RequiredMember.cs" Link="Shared\RequiredMember.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\RequiresDynamicCode.cs" Link="Shared\RequiresDynamicCode.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\RequiresUnreferencedCode.cs" Link="Shared\RequiresUnreferencedCode.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\UnconditionalSuppressMessage.cs" Link="Shared\UnconditionalSuppressMessage.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)..\PlatformCompatibility.Core\OperatingSystemSupport.cs" Link="Shared\OperatingSystemSupport.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\CallerArgumentExpression.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\docs.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\DynamicallyAccessedMembers.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\DynamicallyAccessedMemberTypes.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\DynamicallyAccessedMemberTypesSupport.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\ArgumentExceptionSupport.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\ArgumentNullExceptionSupport.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\DynamicDependency.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\HashCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\IsExternalInit.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\Lock.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\NotNull.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\NotNullWhen.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\NotNullIfNotNull.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\OverloadResolutionPriority.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\ProcessSupport.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\CompilerFeatureRequired.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\RequiredMember.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\RequiresDynamicCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\RequiresUnreferencedCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\UnconditionalSuppressMessage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\OperatingSystemSupport.cs" />
   </ItemGroup>
 </Project>
