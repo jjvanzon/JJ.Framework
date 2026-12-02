@@ -65,7 +65,6 @@ internal static class ConfigResolver
             $"in folder: {CurrentDirectory}");
     }
 
-
     /// <summary> {YourProjectName}.dll.config </summary>
     private static string? TryGetDllConfigFileName()
     {

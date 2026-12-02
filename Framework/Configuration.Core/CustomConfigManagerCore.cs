@@ -113,7 +113,7 @@ public static class CustomConfigManagerCore
     }
     #endregion
 
-    #region Set
+    #region Set Object
     /// <inheritdoc cref="_setsection" />
     public static void SetSection<TConfig>([NotNull] TConfig obj) 
         => SetSection(GetSectionName<TConfig>(), obj);
@@ -135,27 +135,27 @@ public static class CustomConfigManagerCore
     }
     #endregion
 
-    #region Set by Text or Bytes
+    #region SetSection from Data
     /// <inheritdoc cref="_setsection" />
     [TrimWarn(TrimWarning), AotWarn(AotWarning)]
-    public static void SetSection<[Dyn(AllProps)]TConfig>(string sectionName, string xml, NameOvl ovl1 = default)
+    public static void SetSection<[Dyn(AllProps)]TConfig>(string sectionName, string textOrFile)
         where TConfig : class, new()
     {
-        TConfig obj = ConfigLoader.LoadConfig<TConfig>(sectionName, xml: xml);
+        TConfig obj = ConfigLoader.LoadConfig<TConfig>(sectionName, textOrFile);
         SetSection(sectionName, obj);
     }
     
     /// <inheritdoc cref="_setsection" />
     [TrimWarn(TrimWarning), AotWarn(AotWarning)]
-    public static void SetSection<[Dyn(AllProps)]TConfig>(Assembly assembly, string xml, NameOvl ovl1 = default)
+    public static void SetSection<[Dyn(AllProps)]TConfig>(Assembly assembly, string textOrFile)
         where TConfig : class, new()
-        => SetSection<TConfig>(GetSectionName(assembly), xml: xml);
+        => SetSection<TConfig>(GetSectionName(assembly), textOrFile);
 
     /// <inheritdoc cref="_setsection" />
     [TrimWarn(TrimWarning), AotWarn(AotWarning)]
-    public static void SetSection<[Dyn(AllProps)]TConfig>(string xml, NameOvl ovl1 = default)
+    public static void SetSection<[Dyn(AllProps)]TConfig>(string textOrFile)
         where TConfig : class, new()
-        => SetSection<TConfig>(GetSectionName<TConfig>(), xml: xml);
+        => SetSection<TConfig>(GetSectionName<TConfig>(), textOrFile);
 
     /// <inheritdoc cref="_setsection" />
     [TrimWarn(TrimWarning), AotWarn(AotWarning)]
@@ -177,10 +177,7 @@ public static class CustomConfigManagerCore
     public static void SetSection<TConfig>(byte[] bytes)
         where TConfig : class, new()
         => SetSection<TConfig>(GetSectionName<TConfig>(), bytes);
-
-    #endregion
-
-    #region Set by File Or Stream
+    
     /// <inheritdoc cref="_setsection" />
     [TrimWarn(TrimWarning), AotWarn(AotWarning)]
     public static void SetSection<[Dyn(AllProps)]TConfig>(string sectionName, Stream stream)
@@ -201,27 +198,6 @@ public static class CustomConfigManagerCore
     public static void SetSection<[Dyn(AllProps)]TConfig>(Assembly assembly, Stream stream)
         where TConfig : class, new()
         => SetSection<TConfig>(GetSectionName(assembly), stream);
-
-    /// <inheritdoc cref="_setsection" />
-    [TrimWarn(TrimWarning), AotWarn(AotWarning)]
-    public static void SetSection<[Dyn(AllProps)]TConfig>(string sectionName, string filePath, NameOvl ovl1 = default, NameOvl ovl2 = default)
-        where TConfig : class, new()
-    {
-        TConfig obj = ConfigLoader.LoadConfig<TConfig>(sectionName, filePath: filePath);
-        SetSection(sectionName, obj);
-    }
-
-    /// <inheritdoc cref="_setsection" />
-    [TrimWarn(TrimWarning), AotWarn(AotWarning)]
-    public static void SetSection<[Dyn(AllProps)]TConfig>(string filePath, NameOvl ovl1 = default, NameOvl ovl2 = default)
-        where TConfig : class, new()
-        => SetSection<TConfig>(GetSectionName<TConfig>(), filePath: filePath);
-
-    /// <inheritdoc cref="_setsection" />
-    [TrimWarn(TrimWarning), AotWarn(AotWarning)]
-    public static void SetSection<[Dyn(AllProps)]TConfig>(Assembly assembly, string filePath, NameOvl ovl1 = default, NameOvl ovl2 = default)
-        where TConfig : class, new()
-        => SetSection<TConfig>(GetSectionName(assembly), filePath: filePath);
 
     #endregion
 
@@ -277,30 +253,5 @@ public static class CustomConfigManagerCore
 
         return name.ToLower(_culture);
     }
-    #endregion
-    
-    #region Enforce Argument Names
-
-    #pragma warning disable IDE0051
-    // ncrunch: no coverage start
-    // ReSharper disable UnusedTypeParameter
-    // ReSharper disable UnusedMember.Global
-    // ReSharper disable UnusedMember.Local
-    // ReSharper disable UnusedParameter.Global
-
-    private const string SPECIFY_XML_OR_FILE_PATH = "Specify argument name xml: or filePath: to disambiguate";
-
-    /// <inheritdoc cref="_setsection" />
-    [Obsolete(SPECIFY_XML_OR_FILE_PATH, true)]
-    public static void SetSection<TConfig>(string sectionName, string xmlOrFilePath) => throw new NotSupportedException(SPECIFY_XML_OR_FILE_PATH);
-
-    /// <inheritdoc cref="_setsection" />
-    [Obsolete(SPECIFY_XML_OR_FILE_PATH, true)]
-    public static void SetSection<TConfig>(Assembly assembly, string xmlOrFilePath) => throw new NotSupportedException(SPECIFY_XML_OR_FILE_PATH);
-
-    /// <inheritdoc cref="_setsection" />
-    [Obsolete(SPECIFY_XML_OR_FILE_PATH, true)]
-    public static void SetSection<TConfig>(string xmlOrFilePath) => throw new NotSupportedException(SPECIFY_XML_OR_FILE_PATH);
-
     #endregion
 }

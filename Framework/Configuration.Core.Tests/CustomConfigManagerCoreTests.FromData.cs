@@ -9,7 +9,7 @@ public partial class CustomConfigManagerCoreTests
     {
         InIsolation(() =>
         { 
-            SetSection<MyConfig>(xml:
+            SetSection<MyConfig>(
               $"""
               <configuration>
                 <{_sectionName} noteLength="1.23" />
@@ -27,7 +27,7 @@ public partial class CustomConfigManagerCoreTests
     {
         InIsolation(() =>
         { 
-            SetSection<MyConfig>("theconfig", xml:
+            SetSection<MyConfig>("theconfig", 
               """
               <configuration>
                 <theconfig noteLength="2.34" />
@@ -45,7 +45,7 @@ public partial class CustomConfigManagerCoreTests
     {
         InIsolation(() =>
         { 
-            SetSection<MyConfig>(_assembly, xml:
+            SetSection<MyConfig>(_assembly, 
               $"""
               <configuration>
                 <{_sectionName} noteLength="3.45" />
@@ -197,7 +197,7 @@ public partial class CustomConfigManagerCoreTests
                 </configuration>
                 """);
 
-            SetSection<MyConfig>(filePath: filePath);
+            SetSection<MyConfig>(filePath);
 
             var config = GetSection<MyConfig>();
 
@@ -218,7 +218,7 @@ public partial class CustomConfigManagerCoreTests
                 </configuration>
                 """);
 
-            SetSection<MyConfig>("theconfig", filePath: filePath);
+            SetSection<MyConfig>("theconfig", filePath);
 
             var config = GetSection<MyConfig>("theconfig");
 
@@ -239,7 +239,7 @@ public partial class CustomConfigManagerCoreTests
                 </configuration>
                 """);
 
-            SetSection<MyConfig>(_assembly, filePath: filePath);
+            SetSection<MyConfig>(_assembly, filePath);
 
             var config = GetSection<MyConfig>(_assembly);
 

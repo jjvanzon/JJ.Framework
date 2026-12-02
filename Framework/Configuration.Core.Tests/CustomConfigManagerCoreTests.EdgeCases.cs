@@ -8,17 +8,15 @@ public partial class CustomConfigManagerCoreTests
     [TestMethod]
     public void Test_CustomConfigManagerCore_Nullies()
     {
-        Throws(() => GetSection   <MyConfig>(sectionName: ""), "no sectionName");
-        Throws(() => TryGetSection<MyConfig>(sectionName: ""), "no sectionName");
-        Throws(() => SetSection   <MyConfig>(xml:      null!), "no xml"        );
-        Throws(() => SetSection   <MyConfig>(xml:      ""   ), "no xml"        );
-        Throws(() => SetSection   <MyConfig>(xml:      " "  ), "no xml"        );
-        Throws(() => SetSection   <MyConfig>(bytes:    null!), "no bytes"      );
-        Throws(() => SetSection   <MyConfig>(bytes:    [ ]  ), "no bytes"      );
-        Throws(() => SetSection   <MyConfig>(filePath: null!), "no filePath"   );
-        Throws(() => SetSection   <MyConfig>(filePath: ""   ), "no filePath"   );
-        Throws(() => SetSection   <MyConfig>(filePath: " "  ), "no filePath"   );
-        Throws(() => SetSection   <MyConfig>(filePath: GetTempFilePath()), "file not found");
+        string? @null = null;
+        Throws(() => GetSection   <MyConfig>(sectionName: ""  ), "no sectionName");
+        Throws(() => TryGetSection<MyConfig>(sectionName: ""  ), "no sectionName");
+        Throws(() => SetSection   <MyConfig>(textOrFile: null!), "no xml"        );
+        Throws(() => SetSection   <MyConfig>(""               ), "no xml"        );
+        Throws(() => SetSection   <MyConfig>(" "              ), "no xml"        );
+        Throws(() => SetSection   <MyConfig>(bytes: null!     ), "no bytes"      );
+        Throws(() => SetSection   <MyConfig>(bytes: [ ]       ), "no bytes"      );
+        Throws(() => SetSection   <MyConfig>(GetTempFilePath()), "file not found");
     }
 
     // Section Not Found
@@ -35,19 +33,19 @@ public partial class CustomConfigManagerCoreTests
             WriteAllText(tempFilePath, xml);
 
             // Correct Cases
-            SetSection<object>("my.section", xml: xml              );
-            SetSection<object>("my.section", bytes                 );
-            SetSection<object>("my.section", stream                );
-            SetSection<object>("my.section", filePath: tempFilePath);
+            SetSection<object>("my.section", xml         );
+            SetSection<object>("my.section", bytes       );
+            SetSection<object>("my.section", stream      );
+            SetSection<object>("my.section", tempFilePath);
 
             stream.Position = 0;
 
             // Failure Messages
-            Throws(() => SetSection<object>("the.section", xml: xml              ), "Config section 'the.section' not found in text");
-            Throws(() => SetSection<object>("the.section", bytes                 ), "Config section 'the.section' not found in bytes");
-            Throws(() => SetSection<object>("the.section", stream                ), "Config section 'the.section' not found in Stream");
-            Throws(() => SetSection<object>("the.section", filePath: tempFilePath), "Config section 'the.section' not found in file", tempFilePath);
-            Throws(() => GetSection<object>("the.section"                        ), "Config section 'the.section' not found in any of the files", "in folder", "(exists)");
+            Throws(() => SetSection<object>("the.section", xml         ), "Config section 'the.section' not found in text");
+            Throws(() => SetSection<object>("the.section", bytes       ), "Config section 'the.section' not found in bytes");
+            Throws(() => SetSection<object>("the.section", stream      ), "Config section 'the.section' not found in Stream");
+            Throws(() => SetSection<object>("the.section", tempFilePath), "Config section 'the.section' not found in file", tempFilePath);
+            Throws(() => GetSection<object>("the.section"              ), "Config section 'the.section' not found in any of the files", "in folder", "(exists)");
         });
     }
 

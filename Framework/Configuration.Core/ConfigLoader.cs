@@ -9,12 +9,14 @@ namespace JJ.Framework.Configuration.Core;
 
 internal static class ConfigLoader
 {
+    // From Auto-Resolved
+
     [TrimWarn(TrimWarning), AotWarn(AotWarning)]
     public static TConfig LoadConfig<[Dyn(AllProps)]TConfig>(string sectionName) 
         where TConfig : class, new()
     {
         string fileName = GetConfigFilePath();
-        TConfig? config = TryLoadConfig<TConfig>(sectionName, filePath: fileName);
+        TConfig? config = TryLoadConfigFromFile<TConfig>(sectionName, filePath: fileName);
         if (config == null)
         {
             throw NewNotFoundException(sectionName);
@@ -27,22 +29,36 @@ internal static class ConfigLoader
         where TConfig : class, new()
     {
         string? fileName = TryGetConfigFilePath();
-        return TryLoadConfig<TConfig>(sectionName, filePath: fileName);
+        return TryLoadConfigFromFile<TConfig>(sectionName, filePath: fileName);
     }
 
+    // From XML or FilePath
+
     [TrimWarn(TrimWarning), AotWarn(AotWarning)]
-    public static TConfig LoadConfig<[Dyn(AllProps)]TConfig>(string sectionName, string filePath, NameOvl ovl1 = default) 
+    public static TConfig LoadConfig<[Dyn(AllProps)]TConfig>(string sectionName, string textOrFile) 
+        where TConfig : class, new()
+    {
+        if (IsRaw(textOrFile))
+        {
+            return LoadConfigFromText<TConfig>(sectionName, textOrFile);
+        }
+        else
+        {
+            return LoadConfigFromFile<TConfig>(sectionName, textOrFile);
+        }
+    }
+
+    // From FilePath
+
+    [TrimWarn(TrimWarning), AotWarn(AotWarning)]
+    private static TConfig LoadConfigFromFile<[Dyn(AllProps)]TConfig>(string sectionName, string filePath) 
         where TConfig : class, new()
     {
         if (!Has(filePath))
-        {
-            throw new Exception($"No {nameof(filePath)} provided.");
-        }
+            throw new Exception($"No {nameof(filePath)} provided."); // ncrunch: no coverage
 
         if (!Exists(filePath))
-        {
             throw new Exception("File not found at: " + filePath);
-        }
 
         XmlDocument doc = new();
         using (var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read))
@@ -59,7 +75,7 @@ internal static class ConfigLoader
     }
 
     [TrimWarn(TrimWarning), AotWarn(AotWarning)]
-    private static TConfig? TryLoadConfig<[Dyn(AllProps)]TConfig>(string sectionName, string? filePath, NameOvl ovl1 = default) 
+    private static TConfig? TryLoadConfigFromFile<[Dyn(AllProps)]TConfig>(string sectionName, string? filePath) 
         where TConfig : class, new()
     {
         if (!Has(filePath)) 
@@ -75,6 +91,8 @@ internal static class ConfigLoader
         }
         return TryLoadConfig<TConfig>(sectionName, doc);
     }
+
+    // From Stream
 
     [TrimWarn(TrimWarning), AotWarn(AotWarning)]
     public static TConfig LoadConfig<[Dyn(AllProps)]TConfig>(string sectionName, Stream stream)
@@ -98,6 +116,8 @@ internal static class ConfigLoader
         return TryLoadConfig<TConfig>(sectionName, doc);
     }
 
+    // From Bytes
+
     [TrimWarn(TrimWarning), AotWarn(AotWarning)]
     public static TConfig LoadConfig<[Dyn(AllProps)]TConfig>(string sectionName, byte[] bytes)
         where TConfig : class, new()
@@ -118,8 +138,10 @@ internal static class ConfigLoader
         return config;
     }
 
+    // From Text
+
     [TrimWarn(TrimWarning), AotWarn(AotWarning)]
-    public static TConfig LoadConfig<[Dyn(AllProps)]TConfig>(string sectionName, string xml, NameOvl ovl1 = default, NameOvl ovl2 = default) 
+    private static TConfig LoadConfigFromText<[Dyn(AllProps)]TConfig>(string sectionName, string xml) 
         where TConfig : class, new()
     {
         if (!Has(xml))
@@ -138,6 +160,8 @@ internal static class ConfigLoader
 
         return config;
     }
+
+    // From XmlDocument
 
     [TrimWarn(TrimWarning), AotWarn(AotWarning)]
     private static TConfig? TryLoadConfig<[Dyn(AllProps)] TConfig>(string sectionName, XmlDocument doc)
@@ -163,21 +187,14 @@ internal static class ConfigLoader
         return config;
     }
 
-    #region Enforce Argument Names
+    // Helpers
 
-    #pragma warning disable IDE0051
-    // ncrunch: no coverage start
-    // ReSharper disable UnusedTypeParameter
-    // ReSharper disable UnusedMember.Global
-    // ReSharper disable UnusedMember.Local
-    // ReSharper disable UnusedParameter.Global
-    // ReSharper disable UnusedParameter.Local
-
-    [Obsolete(SPECIFY_XML_OR_FILE_PATH, true)]
-    private static TConfig LoadConfig<[Dyn(AllProps)]TConfig>(string sectionName, string xmlOrFilePath) => throw new NotSupportedException(SPECIFY_XML_OR_FILE_PATH);
-
-    [Obsolete(SPECIFY_XML_OR_FILE_PATH, true)]
-    private static TConfig TryLoadConfig<[Dyn(AllProps)]TConfig>(string sectionName, string xmlOrFilePath) => throw new NotSupportedException(SPECIFY_XML_OR_FILE_PATH);
-
-    #endregion
+    private static bool IsRaw(string xmlTextOrFilePath)
+    {
+        if (IsNullOrWhiteSpace(xmlTextOrFilePath)) 
+        {
+            return true;
+        }
+        return xmlTextOrFilePath.AsSpan().Trim()[0] == '<';
+    }
 }
