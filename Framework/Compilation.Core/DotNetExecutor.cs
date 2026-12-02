@@ -44,7 +44,8 @@ internal static class DotNetExecutor
         // .NET may flush async after WaitForExit(int); call the parameterless overload.
         process.WaitForExit();
 
-        var output = outputSB.ToString().TrimEnd();
+        //var output = outputSB.ToString().TrimEnd(); // net4x compatibility problems
+        var output = outputSB.ToString().Trim();
         var error  = errorSB .ToString().Trim();       
         var result = new DotNetResult(opt, args, process.ExitCode, error, output, hasTimeOut);
 

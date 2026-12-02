@@ -60,7 +60,7 @@ internal static class DotNetEnricher
     private static bool IsRebuild(string command, string args)
     {
         var rebuildArg = ReArg(command);
-        var isRebuild = Has(rebuildArg) && args.Contains(rebuildArg, OrdinalIgnoreCase);
+        var isRebuild = Has(rebuildArg) && args.IndexOf(rebuildArg, OrdinalIgnoreCase) != -1;
         return isRebuild;
     }
 
