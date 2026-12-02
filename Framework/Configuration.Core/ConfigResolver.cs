@@ -16,9 +16,13 @@ internal static class ConfigResolver
             TryGetDllConfigFileName(),
             "app.config",
             "web.config",
+            // These are equal to DllConfigFileName, 
+            // except in environments where GetEntryAssembly() returns null.
+            // Adding them here fixes .NET4x runs in NCrunch and VS Test Explorer.
+            // (For other cases call SupportedConfigFilePaths.Add).
             "testhost.dll.config",
             "nCrunch.TaskRunner.DotNetCore.20.x64.dll.config"
-        }.Where(FilledIn).ToList()!;
+        }.Where(FilledIn).Distinct().ToList()!;
     }
 
     /// <inheritdoc cref="_getconfigfilepath"/>
