@@ -29,6 +29,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Shared\RequiredMember.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Shared\RequiresDynamicCode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Shared\RequiresUnreferencedCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)shared\StringSupport.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Shared\UnconditionalSuppressMessage.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Shared\OperatingSystemSupport.cs" />
   </ItemGroup>

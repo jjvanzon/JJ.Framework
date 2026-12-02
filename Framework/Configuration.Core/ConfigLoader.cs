@@ -195,6 +195,8 @@ internal static class ConfigLoader
         {
             return true;
         }
-        return xmlTextOrFilePath.AsSpan().Trim()[0] == '<';
+        // Span use does not seem platform safe.
+        //return xmlTextOrFilePath.AsSpan().Trim()[0] == '<';
+        return xmlTextOrFilePath.Trim()[0] == '<';
     }
 }

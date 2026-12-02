@@ -8,7 +8,7 @@ public class DummyTests
     [TestMethod]
     public void DummyTest()
     {
-        // TODO: Do something with CustomConfigManagerCore instead.
+        // TODO: Implement when AppSettings<T> is supported in JJ.Framework.Configuration.Core.
         //string? name = System.Configuration.ConfigurationManager.AppSettings.Get("SourceFileName");
         //Assert.IsNotNull(name);
     }

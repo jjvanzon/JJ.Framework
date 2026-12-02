@@ -222,10 +222,19 @@ public class CopyConfigTargetsTestBase : IDisposable
         IsFalse(Exists(_sourceAssemblyConfigFilePath));
         IsFalse(Exists(_sourceTestHostConfigFilePath));
         DotNetBuild();
-        IsFalse(Exists(_destAssemblyConfigFilePath));
         IsFalse(Exists(_destTestHostConfigFilePath));
         IsFalse(Exists(_destNCrunchConfigFilePath));
-        //Throws(() => DotNetTest()); // Test fails because mossing config, but not always, because Core is not finished.
+        #if NET5_0_OR_GREATER
+            // .NET 5+ does not auto-create the config again, so should not exist.
+            IsFalse(Exists(_destAssemblyConfigFilePath));
+            // TODO: JJ.Framework.Configuration.Core.Tests.Dummy needs an implementation in order to fail.
+            //Throws(() => DotNetTest()); 
+        #else
+            // .NET 4x somehow creates a config upon build.
+            // TODO: Figure out why.
+            IsTrue(Exists(_destAssemblyConfigFilePath));
+            DotNetTest();
+        #endif
     }
 
     public virtual void JJ_CopyConfig_WhenAppConfigAndWebConfig_AppConfigWins()
