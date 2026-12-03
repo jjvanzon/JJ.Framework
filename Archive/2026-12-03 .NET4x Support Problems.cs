@@ -16,7 +16,7 @@
   </runtime>
 ```
 
-``cs
+```cs
           //var isRebuild = Has(rebuildArg) && args.IndexOf(rebuildArg, OrdinalIgnoreCase) != -1;
 
         // TODO: Apply comparison type
@@ -24,7 +24,7 @@
         //return input.IndexOf(comparisonType) != -1;
 ```
 
-```
+```cs
 
     //#if NETSTANDARD2_0
     //#if NET48
@@ -59,7 +59,13 @@
     //#endif
 ```
 
-```
+```cs
         //#if NETFRAMEWORK || NETSTANDARD2_0
         //#endif
+```
+
+CI filter removed from Test Task Group:
+
+```
+!**\net4*\**
 ```
