@@ -12,6 +12,6 @@
     <EmbeddedResource Include="TestResources\ComplicatedExample.xml" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="MSTest" Version="3.7.3" />
+    <PackageReference Include="MSTest" Version="3.6.4" />
   </ItemGroup>
 </Project>

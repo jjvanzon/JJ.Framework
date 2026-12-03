@@ -7,22 +7,14 @@
 
   <!-- Embed Dummy Project Files for Tests -->
   <ItemGroup>
-    <EmbeddedResource 
-      Include="..\Configuration.Core.Tests.Dummy\*.cs"
-      Link="TestResources\%(Filename)%(Extension)" />
-    <EmbeddedResource 
-      Include="..\Configuration.Core.Tests.Dummy\*.config" 
-      Link="TestResources\%(Filename)%(Extension)" />
-    <EmbeddedResource
-      Include="..\Configuration.Core.Tests.Dummy\JJ.Framework.Configuration.Core.Tests.Dummy.csproj" 
-      Link="TestResources\%(Filename)%(Extension)" />
-    <EmbeddedResource 
-      Include="..\Configuration.Core.MSBuild\build\JJ.Framework.Configuration.Core.MSBuild.targets" 
-      Link="TestResources\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Configuration.Core.Tests.Dummy\*.cs" Link="TestResources\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Configuration.Core.Tests.Dummy\*.config" Link="TestResources\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Configuration.Core.Tests.Dummy\JJ.Framework.Configuration.Core.Tests.Dummy.csproj" Link="TestResources\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Configuration.Core.MSBuild\build\JJ.Framework.Configuration.Core.MSBuild.targets" Link="TestResources\%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="MSTest" Version="3.7.3" />
+    <PackageReference Include="MSTest" Version="3.6.4" />
   </ItemGroup>
 
   <ItemGroup>
