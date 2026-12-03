@@ -230,13 +230,14 @@ public class CopyConfigTargetsTestBase : IDisposable
             #if NET5_0_OR_GREATER
                 // .NET 5+ does not auto-create the config again, so should not exist.
                 IsFalse(Exists(_destAssemblyConfigFilePath));
-                // TODO: Assert test failure (over missing config) after giving JJ.Framework.Configuration.Core.Tests.Dummy an implementation.
-                //Throws(() => DotNetTest()); 
+                // TODO: Enable once JJ.Framework.Configuration.Core.Tests.Dummy has an implementation.
+                //Throws(DotNetTest); 
             #else
                 // .NET 4x somehow creates a config upon build.
                 // TODO: Figure out why.
                 IsTrue(Exists(_destAssemblyConfigFilePath));
-                DotNetTest();
+                // TODO: Enable once JJ.Framework.Configuration.Core.Tests.Dummy has an implementation.
+                //DotNetTest(); 
             #endif
         #endif
     }

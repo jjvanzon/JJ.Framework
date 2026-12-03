@@ -1,11 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-     <!-- Can't reach Directory.Build.props in run-time compilations. -->
+    <!-- Can't reach Directory.Build.props in run-time compilations, so put some settings here. -->
     <TargetFrameworks>net10.0;net9.0;net8.0;net7.0;net6.0;net5.0;net48;net462;net461</TargetFrameworks>
     <Version>0.262.0</Version>
     <GenerateDocumentationFile>False</GenerateDocumentationFile>
     <LangVersion>latest</LangVersion>
     <SuppressTfmSupportBuildWarnings>True</SuppressTfmSupportBuildWarnings>
+    <NoWarn>$(NoWarn);CS8632</NoWarn> <!--Nullable annotation used without nullable option on.-->
   </PropertyGroup>
 
   <ItemGroup>
