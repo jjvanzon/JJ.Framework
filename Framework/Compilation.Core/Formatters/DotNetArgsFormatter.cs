@@ -58,21 +58,26 @@ internal static class DotNetArgsFormatter
         {
             return idVerDescriptor;
         }
+        // TODO: Ourcommented replacement line might help NCrunch .NET 4.8 run.
         if (args.Args.Has(args.ID))
         {
             idVerDescriptor = idVerDescriptor.Replace(args.ID, "").TrimStart();
+            //idVerDescriptor = idVerDescriptor.Replace(args.ID, "").Trim();
         }
         if (args.FullArgs.Has(args.ID))
         {
             idVerDescriptor = idVerDescriptor.Replace(args.ID, "").TrimStart();
+            //idVerDescriptor = idVerDescriptor.Replace(args.ID, "").Trim();
         }
         if (args.Args.Has(args.Ver))
         {
             idVerDescriptor = idVerDescriptor.Replace(args.Ver, "").TrimEnd();
+            //idVerDescriptor = idVerDescriptor.Replace(args.Ver, "").Trim();
         }
         if (args.FullArgs.Has(args.Ver))
         {
             idVerDescriptor = idVerDescriptor.Replace(args.Ver, "").TrimEnd();
+            //idVerDescriptor = idVerDescriptor.Replace(args.Ver, "").Trim();
         }
 
         return idVerDescriptor;
@@ -197,7 +202,8 @@ internal static class DotNetArgsFormatter
         args     = (args     ?? "").Trim();
         fullArgs = (fullArgs ?? "").Trim();
 
-        if (fullArgs.Contains(args, OrdinalIgnoreCase))
+        //if (fullArgs.Contains(args, OrdinalIgnoreCase))
+        if (fullArgs.IndexOf(args, OrdinalIgnoreCase) >= 0)
         {
             return fullArgs;
         }

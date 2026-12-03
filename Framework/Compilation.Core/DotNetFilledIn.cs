@@ -10,7 +10,9 @@ internal static class DotNetFilledInUtil
     {
         if (!whole.FilledIn()) return false;
         if (!part.FilledIn()) return false;
+        // TODO: Ourcommented replacement line might help NCrunch .NET 4.8 run.
         return whole.Contains(part.Trim(), OrdinalIgnoreCase);
+        //return whole.IndexOf(part.Trim(), OrdinalIgnoreCase) >= 0;
     }
 
     public static bool LeftIs(string? whole, string? part)
