@@ -24,17 +24,12 @@
   <ItemGroup>
     <!-- PrivateAssets="all" prevents leakage upstream
          conflicting with classic System.Configuration (.NET Framework / pre-.NET5 builds). -->
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.3" 
-                      PrivateAssets="all" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.0" PrivateAssets="all" />
   </ItemGroup>
   
   <!-- Ship the .targets file inside the NuGet package's build/ folder so it is
        auto-imported by every project that installs JJ.Framework.Configuration.Legacy. -->
   <ItemGroup>
-    <Content 
-      Include="..\Configuration.Core.MSBuild\build\JJ.Framework.Configuration.Core.MSBuild.targets" 
-      Link="build\JJ.Framework.Configuration.Legacy.targets"
-      PackagePath="build\JJ.Framework.Configuration.Legacy.targets" 
-      Pack="True"  />
+    <Content Include="..\Configuration.Core.MSBuild\build\JJ.Framework.Configuration.Core.MSBuild.targets" Link="build\JJ.Framework.Configuration.Legacy.targets" PackagePath="build\JJ.Framework.Configuration.Legacy.targets" Pack="True" />
   </ItemGroup>
 </Project>

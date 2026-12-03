@@ -6,20 +6,4 @@ internal static class StringSupport
         return input.IndexOf(value, comparisonType) != -1;
     }
     #endif
-
-    //#if NETSTANDARD2_0
-    //public static string TrimEnd(this string input)
-    //{
-    //    int i;
-    //    for (i = input.Length - 1; i <= 0; i--)
-    //    {
-    //        char chr = input[i];
-    //        if (!System.Char.IsWhiteSpace(chr))
-    //        {
-    //            break;
-    //        }
-    //    }
-    //    return input.Substring(0, i + 1);
-    //}
-    //#endif
 }
