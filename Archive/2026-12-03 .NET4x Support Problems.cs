@@ -63,9 +63,3 @@
         //#if NETFRAMEWORK || NETSTANDARD2_0
         //#endif
 ```
-
-CI filter removed from Test Task Group:
-
-```
-!**\net4*\**
-```
