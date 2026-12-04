@@ -52,7 +52,7 @@
   </PropertyGroup>
   
   <!-- Warnings Disabled for Legacy Code -->
-  <PropertyGroup Condition="$(IsLegacy) Or $(IsNet48)">
+  <PropertyGroup Condition="$(IsLegacy) Or $(IsNonSdk)">
     <NoWarn>$(NoWarn);IDE0063</NoWarn> <!--Use simple 'using' statement-->
     <NoWarn>$(NoWarn);IDE0034</NoWarn> <!--Simplify 'default' expression-->
     <NoWarn>$(NoWarn);IDE0057</NoWarn> <!--Use range operator-->
@@ -63,7 +63,7 @@
   </PropertyGroup>
 
   <!-- Warnings Disabled for Legacy Tests -->
-  <PropertyGroup Condition="($(IsLegacy) Or $(IsNet48)) And ($(IsTest) Or $(IsTrimTest))">
+  <PropertyGroup Condition="($(IsLegacy) Or $(IsNonSdk)) And ($(IsTest) Or $(IsTrimTest))">
     <NoWarn>$(NoWarn);IDE0130</NoWarn> <!--Namespace != Folder-->
   </PropertyGroup>
 </Project>

@@ -95,7 +95,7 @@ Here's our naming scheme to juggle both old and new:
 ```
 JJ.Framework.Configuration
 JJ.Framework.Configuration.Legacy
-JJ.Framework.Configuration.Net48
+JJ.Framework.Configuration.NonSdk
 JJ.Framework.Configuration.Core
 ```
 
@@ -103,7 +103,7 @@ JJ.Framework.Configuration.Core
   Code directly pulled from the `legacy` branch.
 - `.Legacy` (`JJ.Framework.Configuration.Legacy`):  
   The code now upgraded to `.NET 10` and `.NET Standard`.
-- `.Net48` (`JJ.Framework.Configuration.Net48`):  
+- `.NonSdk` (`JJ.Framework.Configuration.NonSdk`):  
   The same code, compiled as a non-SDK-style project for `.NET Framework 4.8`, so older systems aren't left behind, that have compatibility requirements.
 - `.Core` (`JJ.Framework.Configuration.Core`):  
   Brand-new development or extensions to .Legacy code. This way, we don't stifle innovation while we're working with legacy code.

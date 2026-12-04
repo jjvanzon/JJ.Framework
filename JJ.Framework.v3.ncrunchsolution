@@ -12,9 +12,9 @@
       <Value>Demos\JJ.Demos.GetNames.Tests\JJ.Demos.GetNames.Tests.csproj</Value>
       <Value>Demos\JJ.Demos.ReflectionCache\JJ.Demos.ReflectionCache.csproj</Value>
       <Value>Demos\JJ.Demos.ReflectionCache.Tests\JJ.Demos.ReflectionCache.Tests.csproj</Value>
-      <Value>Demos\JJ.Demos.ReturnActions.MvcPostData\JJ.Demos.ReturnActions.MvcPostData.Net48.csproj</Value>
-      <Value>Demos\JJ.Demos.ReturnActions.MvcUrlParameter\JJ.Demos.ReturnActions.MvcUrlParameter.Net48.csproj</Value>
-      <Value>Demos\JJ.Demos.ReturnActions\JJ.Demos.ReturnActions.Net48.csproj</Value>
+      <Value>Demos\JJ.Demos.ReturnActions.MvcPostData\JJ.Demos.ReturnActions.MvcPostData.NonSdk.csproj</Value>
+      <Value>Demos\JJ.Demos.ReturnActions.MvcUrlParameter\JJ.Demos.ReturnActions.MvcUrlParameter.NonSdk.csproj</Value>
+      <Value>Demos\JJ.Demos.ReturnActions\JJ.Demos.ReturnActions.NonSdk.csproj</Value>
       <Value>Framework\Build\JJ.Framework.Build.csproj</Value>
       <Value>Framework\Business.Core\JJ.Framework.Business.Core.csproj:net10.0</Value>
       <Value>Framework\Business.Core\JJ.Framework.Business.Core.csproj:net8.0</Value>
@@ -28,11 +28,11 @@
       <Value>External Components\SgmlReader\Source Code Adapted\sgmlreaderdll\SgmlReaderDll.csproj:net9.0</Value>
       <Value>External Components\SgmlReader\Source Code Adapted\sgmlreaderdll\SgmlReaderDll.csproj:netstandard2.0</Value>
       <Value>External Components\SgmlReader\Source Code Adapted\sgmlreaderdll\SgmlReaderDll.csproj:netstandard2.1</Value>
-      <Value>External Components\SgmlReader\Source Code Adapted\sgmlreaderdll.Net48\SgmlReaderDll.Net48.csproj</Value>
-      <Value>OneOff\JJ.OneOff.BeginCollectionItemTest\JJ.OneOff.BeginCollectionItemTest.Net48.csproj</Value>
+      <Value>External Components\SgmlReader\Source Code Adapted\sgmlreaderdll.NonSdk\SgmlReaderDll.NonSdk.csproj</Value>
+      <Value>OneOff\JJ.OneOff.BeginCollectionItemTest\JJ.OneOff.BeginCollectionItemTest.NonSdk.csproj</Value>
       <Value>OneOff\JJ.OneOff.ExpressionTranslatorPerformanceTests\JJ.OneOff.ExpressionTranslatorPerformanceTests.csproj</Value>
-      <Value>Framework\JJ.Framework.Web\JJ.Framework.Web.Net48.csproj</Value>
-      <Value>Framework\JJ.Framework.Web.Tests\JJ.Framework.Web.Net48.Tests.csproj</Value>
+      <Value>Framework\JJ.Framework.Web\JJ.Framework.Web.NonSdk.csproj</Value>
+      <Value>Framework\JJ.Framework.Web.Tests\JJ.Framework.Web.NonSdk.Tests.csproj</Value>
       <Value>Framework\Validation.Legacy.TrimTests\JJ.Framework.Validation.Legacy.TrimTests.csproj</Value>
       <Value>Framework\Validation.Legacy.Tests.Helpers\JJ.Framework.Validation.Legacy.Tests.Helpers.csproj:net10.0\..</Value>
       <Value>Framework\Common.Core.Tests.Helpers\JJ.Framework.Common.Core.Tests.Helpers.csproj:net10.0</Value>
@@ -42,8 +42,8 @@
       <Value>Framework\Common.Legacy.TrimTests\JJ.Framework.Common.Legacy.TrimTests.csproj</Value>
       <Value>Framework\Compilation.Core.TrimTests\JJ.Framework.Compilation.Core.TrimTests.csproj</Value>
       <Value>Framework\Business.Legacy.TrimTests\JJ.Framework.Business.Legacy.TrimTests.csproj</Value>
-      <Value>Framework\Configuration.Net48\JJ.Framework.Configuration.Net48.csproj</Value>
-      <Value>Framework\Configuration.Net48.Tests\JJ.Framework.Configuration.Net48.Tests.csproj</Value>
+      <Value>Framework\Configuration.NonSdk\JJ.Framework.Configuration.NonSdk.csproj</Value>
+      <Value>Framework\Configuration.NonSdk.Tests\JJ.Framework.Configuration.NonSdk.Tests.csproj</Value>
       <Value>Framework\Existence.Core.TrimTests\JJ.Framework.Existence.Core.TrimTests.csproj</Value>
       <Value>Framework\Existence.Core.TrimTests.Bool\JJ.Framework.Existence.Core.TrimTests.Bool.csproj</Value>
       <Value>Framework\Existence.Core.TrimTests.BoolToText\JJ.Framework.Existence.Core.TrimTests.BoolToText.csproj</Value>
@@ -103,12 +103,12 @@
       <Value>Framework\JJ.Framework.Persistence.Xml.Linq\JJ.Framework.Persistence.Legacy.Xml.Linq.csproj:net10.0</Value>
       <Value>Framework\JJ.Framework.Persistence.Xml.Linq\JJ.Framework.Persistence.Legacy.Xml.Linq.csproj:netstandard2.0</Value>
       <Value>Framework\JJ.Framework.Persistence.Xml.Linq\JJ.Framework.Persistence.Legacy.Xml.Linq.csproj:netstandard2.1</Value>
-      <Value>Framework\Persistence.Net48\JJ.Framework.Persistence.Net48.csproj</Value>
-      <Value>Framework\Persistence.Net48.EntityFramework5\JJ.Framework.Persistence.Net48.EntityFramework5.csproj</Value>
-      <Value>Framework\Persistence.Net48.Memory\JJ.Framework.Persistence.Net48.Memory.csproj</Value>
-      <Value>Framework\Persistence.Net48.NHibernate\JJ.Framework.Persistence.Net48.NHibernate.csproj</Value>
-      <Value>Framework\Persistence.Net48.SqlClient\JJ.Framework.Persistence.Net48.SqlClient.csproj</Value>
-      <Value>Framework\Persistence.Net48.Tests\JJ.Framework.Persistence.Net48.Tests.csproj</Value>
+      <Value>Framework\Persistence.NonSdk\JJ.Framework.Persistence.NonSdk.csproj</Value>
+      <Value>Framework\Persistence.NonSdk.EntityFramework5\JJ.Framework.Persistence.NonSdk.EntityFramework5.csproj</Value>
+      <Value>Framework\Persistence.NonSdk.Memory\JJ.Framework.Persistence.NonSdk.Memory.csproj</Value>
+      <Value>Framework\Persistence.NonSdk.NHibernate\JJ.Framework.Persistence.NonSdk.NHibernate.csproj</Value>
+      <Value>Framework\Persistence.NonSdk.SqlClient\JJ.Framework.Persistence.NonSdk.SqlClient.csproj</Value>
+      <Value>Framework\Persistence.NonSdk.Tests\JJ.Framework.Persistence.NonSdk.Tests.csproj</Value>
       <Value>Framework\PlatformCompatibility.Core.TrimTests\JJ.Framework.PlatformCompatibility.Core.TrimTests.csproj:net10.0</Value>
       <Value>Framework\PlatformCompatibility.Core.TrimTests\JJ.Framework.PlatformCompatibility.Core.TrimTests.csproj:net5.0</Value>
       <Value>Framework\PlatformCompatibility.Core.TrimTests\JJ.Framework.PlatformCompatibility.Core.TrimTests.csproj:net6.0</Value>
@@ -124,8 +124,8 @@
       <Value>Framework\JJ.Framework.Presentation.JavaScript\JJ.Framework.Presentation.JavaScript.Legacy.csproj:netstandard2.0</Value>
       <Value>Framework\JJ.Framework.Presentation.JavaScript\JJ.Framework.Presentation.JavaScript.Legacy.csproj:netstandard2.1</Value>
       <Value>Framework\JJ.Framework.Presentation\JJ.Framework.Presentation.Legacy.csproj:net10.0</Value>
-      <Value>Framework\JJ.Framework.Presentation.Mvc\JJ.Framework.Presentation.Mvc.Net48.csproj</Value>
-      <Value>Framework\JJ.Framework.Presentation.Mvc.Tests\JJ.Framework.Presentation.Mvc.Net48.Tests.csproj</Value>
+      <Value>Framework\JJ.Framework.Presentation.Mvc\JJ.Framework.Presentation.Mvc.NonSdk.csproj</Value>
+      <Value>Framework\JJ.Framework.Presentation.Mvc.Tests\JJ.Framework.Presentation.Mvc.NonSdk.Tests.csproj</Value>
       <Value>Framework\JJ.Framework.Presentation.WinForms\JJ.Framework.Presentation.WinForms.Legacy.csproj:net10.0-windows</Value>
       <Value>Framework\JJ.Framework.Presentation.WinForms\JJ.Framework.Presentation.WinForms.Legacy.csproj:net461</Value>
       <Value>Framework\JJ.Framework.Presentation.WinForms\JJ.Framework.Presentation.WinForms.Legacy.csproj:net5.0-windows</Value>
@@ -133,7 +133,7 @@
       <Value>Framework\JJ.Framework.Presentation.WinForms\JJ.Framework.Presentation.WinForms.Legacy.csproj:net7.0-windows</Value>
       <Value>Framework\JJ.Framework.Presentation.WinForms\JJ.Framework.Presentation.WinForms.Legacy.csproj:net8.0-windows</Value>
       <Value>Framework\JJ.Framework.Presentation.WinForms\JJ.Framework.Presentation.WinForms.Legacy.csproj:net9.0-windows</Value>
-      <Value>Framework\Presentation.WinForms.Net48\JJ.Framework.Presentation.WinForms.Net48.csproj</Value>
+      <Value>Framework\Presentation.WinForms.NonSdk\JJ.Framework.Presentation.WinForms.NonSdk.csproj</Value>
       <Value>Framework\JJ.Framework.Reflection\JJ.Framework.Reflection.Legacy.csproj:netstandard2.0\..</Value>
       <Value>Framework\JJ.Framework.Reflection\JJ.Framework.Reflection.Legacy.csproj:netstandard2.1\..</Value>
       <Value>Framework\JJ.Framework.Reflection.Tests\JJ.Framework.Reflection.Legacy.Tests.csproj:net461\..</Value>
@@ -142,10 +142,10 @@
       <Value>Framework\JJ.Framework.Security\JJ.Framework.Security.Legacy.csproj:net10.0</Value>
       <Value>Framework\JJ.Framework.Security\JJ.Framework.Security.Legacy.csproj:netstandard2.0</Value>
       <Value>Framework\JJ.Framework.Security\JJ.Framework.Security.Legacy.csproj:netstandard2.1</Value>
-      <Value>Framework\JJ.Framework.Soap\JJ.Framework.Soap.Net48.csproj</Value>
-      <Value>Framework\JJ.Framework.Soap.Tests\JJ.Framework.Soap.Net48.Tests.csproj</Value>
-      <Value>Framework\JJ.Framework.Soap.Tests.Server\JJ.Framework.Soap.Net48.Tests.Server.csproj</Value>
-      <Value>Framework\JJ.Framework.Soap.Tests.ServiceInterface\JJ.Framework.Soap.Net48.Tests.ServiceInterface.csproj</Value>
+      <Value>Framework\JJ.Framework.Soap\JJ.Framework.Soap.NonSdk.csproj</Value>
+      <Value>Framework\JJ.Framework.Soap.Tests\JJ.Framework.Soap.NonSdk.Tests.csproj</Value>
+      <Value>Framework\JJ.Framework.Soap.Tests.Server\JJ.Framework.Soap.NonSdk.Tests.Server.csproj</Value>
+      <Value>Framework\JJ.Framework.Soap.Tests.ServiceInterface\JJ.Framework.Soap.NonSdk.Tests.ServiceInterface.csproj</Value>
       <Value>Framework\JJ.Framework.Presentation.Resources\JJ.Framework.StringResources.Legacy.csproj:netstandard2.0\..</Value>
       <Value>Framework\JJ.Framework.Presentation.Resources\JJ.Framework.StringResources.Legacy.csproj:netstandard2.1\..</Value>
       <Value>Framework\StringResources.Legacy.Tests\JJ.Framework.StringResources.Legacy.Tests.csproj:net10.0\..</Value>

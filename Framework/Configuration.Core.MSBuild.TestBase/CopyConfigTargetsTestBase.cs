@@ -1,6 +1,6 @@
 // ReSharper disable PrivateFieldCanBeConvertedToLocalVariable
 
-// Keep these usings file-scoped (can't be used in .Net48 project; code file excluded there.
+// Keep these usings file-scoped (can't be used in .NonSdk project; code file excluded there.
 
 using System.Reflection;
 using JJ.Framework.Compilation.Core;

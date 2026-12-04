@@ -11,7 +11,7 @@ public class CustomConfigurationManagerExTests
         var section = 
             CustomConfigurationManager.TryGetSection<TestConfiguration>("jj.framework.configuration.legacy.tests") ??
             CustomConfigurationManager.TryGetSection<TestConfiguration>("jj.framework.configuration.legacy.package.tests") ??
-            CustomConfigurationManager.TryGetSection<TestConfiguration>("jj.framework.configuration.net48.tests");
+            CustomConfigurationManager.TryGetSection<TestConfiguration>("jj.framework.configuration.nonsdk.tests");
         IsNotNull(section);
         AreEqual(100, section.IntAttribute);
         AreEqual("stringAttribute_Value", section.StringAttribute);

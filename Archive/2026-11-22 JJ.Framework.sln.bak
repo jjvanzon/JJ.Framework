@@ -22,7 +22,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Persistence.Le
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Persistence.Legacy.Tests", "Framework\JJ.Framework.Persistence.Tests\JJ.Framework.Persistence.Legacy.Tests.csproj", "{30F1DFB1-BB06-42EA-AE91-56144B56DF45}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Presentation.Mvc.Net48", "Framework\JJ.Framework.Presentation.Mvc\JJ.Framework.Presentation.Mvc.Net48.csproj", "{FED3C829-D92A-4800-9462-A175CCAC4C70}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Presentation.Mvc.NonSdk", "Framework\JJ.Framework.Presentation.Mvc\JJ.Framework.Presentation.Mvc.NonSdk.csproj", "{FED3C829-D92A-4800-9462-A175CCAC4C70}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Testing.Legacy", "Framework\JJ.Framework.Testing\JJ.Framework.Testing.Legacy.csproj", "{369D4E9E-4EFF-4699-83B3-C4951EE0A3C3}"
 EndProject
@@ -38,7 +38,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Validation.Leg
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Mathematics.Legacy", "Framework\JJ.Framework.Mathematics\JJ.Framework.Mathematics.Legacy.csproj", "{810B90B9-F501-4B91-B019-2AD5AAD63304}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.OneOff.BeginCollectionItemTest.Net48", "OneOff\JJ.OneOff.BeginCollectionItemTest\JJ.OneOff.BeginCollectionItemTest.Net48.csproj", "{CC7D3740-2460-4806-B6E7-4F3670B06D1B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.OneOff.BeginCollectionItemTest.NonSdk", "OneOff\JJ.OneOff.BeginCollectionItemTest\JJ.OneOff.BeginCollectionItemTest.NonSdk.csproj", "{CC7D3740-2460-4806-B6E7-4F3670B06D1B}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Common.Legacy.Tests", "Framework\JJ.Framework.Common.Tests\JJ.Framework.Common.Legacy.Tests.csproj", "{FF1E5681-3980-429A-87E4-AE0B769595B4}"
 EndProject
@@ -78,15 +78,15 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Demos.ReflectionCache.Te
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Mathematics.Legacy.Tests", "Framework\JJ.Framework.Mathematics.Tests\JJ.Framework.Mathematics.Legacy.Tests.csproj", "{7AD57E8B-0EC3-443C-877C-E0F4E8DE30F4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Soap.Net48", "Framework\JJ.Framework.Soap\JJ.Framework.Soap.Net48.csproj", "{2B86213C-A758-4DB9-BD37-5E7D2F4D7C4D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Soap.NonSdk", "Framework\JJ.Framework.Soap\JJ.Framework.Soap.NonSdk.csproj", "{2B86213C-A758-4DB9-BD37-5E7D2F4D7C4D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Soap.Net48.Tests", "Framework\JJ.Framework.Soap.Tests\JJ.Framework.Soap.Net48.Tests.csproj", "{3B1E7DE6-17DD-4140-AD96-21DCF5F0CB25}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Soap.NonSdk.Tests", "Framework\JJ.Framework.Soap.Tests\JJ.Framework.Soap.NonSdk.Tests.csproj", "{3B1E7DE6-17DD-4140-AD96-21DCF5F0CB25}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Logging.Legacy.Tests", "Framework\JJ.Framework.Logging.Tests\JJ.Framework.Logging.Legacy.Tests.csproj", "{E93C6237-52BC-40F1-84C7-ACF9CF7AA287}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Soap.Net48.Tests.ServiceInterface", "Framework\JJ.Framework.Soap.Tests.ServiceInterface\JJ.Framework.Soap.Net48.Tests.ServiceInterface.csproj", "{9F0128B1-B662-474D-9B73-3FD8E9783B40}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Soap.NonSdk.Tests.ServiceInterface", "Framework\JJ.Framework.Soap.Tests.ServiceInterface\JJ.Framework.Soap.NonSdk.Tests.ServiceInterface.csproj", "{9F0128B1-B662-474D-9B73-3FD8E9783B40}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Soap.Net48.Tests.Server", "Framework\JJ.Framework.Soap.Tests.Server\JJ.Framework.Soap.Net48.Tests.Server.csproj", "{D3440F56-DBD9-4B17-84E5-532E1D6FFE24}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Soap.NonSdk.Tests.Server", "Framework\JJ.Framework.Soap.Tests.Server\JJ.Framework.Soap.NonSdk.Tests.Server.csproj", "{D3440F56-DBD9-4B17-84E5-532E1D6FFE24}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Logging.Legacy.Diagnostics", "Framework\JJ.Framework.Logging.Diagnostics\JJ.Framework.Logging.Legacy.Diagnostics.csproj", "{3673E148-26F4-4DDD-870D-ADC0486BE39C}"
 EndProject
@@ -96,13 +96,13 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Business.Legac
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Business.Legacy.Tests", "Framework\JJ.Framework.Business.Tests\JJ.Framework.Business.Legacy.Tests.csproj", "{A2657F2A-8508-4E21-BBD4-985E4FA45CF7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Web.Net48", "Framework\JJ.Framework.Web\JJ.Framework.Web.Net48.csproj", "{164520AA-2DB7-4405-9AE5-EB515527A33B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Web.NonSdk", "Framework\JJ.Framework.Web\JJ.Framework.Web.NonSdk.csproj", "{164520AA-2DB7-4405-9AE5-EB515527A33B}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Persistence.Legacy.SqlClient", "Framework\JJ.Framework.Persistence.SqlClient\JJ.Framework.Persistence.Legacy.SqlClient.csproj", "{CEB85F8E-D429-4510-95A5-47CC3069D412}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Presentation.Mvc.Net48.Tests", "Framework\JJ.Framework.Presentation.Mvc.Tests\JJ.Framework.Presentation.Mvc.Net48.Tests.csproj", "{2D46AA63-78C8-4905-BF83-D08A058CCBED}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Presentation.Mvc.NonSdk.Tests", "Framework\JJ.Framework.Presentation.Mvc.Tests\JJ.Framework.Presentation.Mvc.NonSdk.Tests.csproj", "{2D46AA63-78C8-4905-BF83-D08A058CCBED}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Web.Net48.Tests", "Framework\JJ.Framework.Web.Tests\JJ.Framework.Web.Net48.Tests.csproj", "{9362B86B-0351-4E76-BFFE-A9739B5F0522}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Web.NonSdk.Tests", "Framework\JJ.Framework.Web.Tests\JJ.Framework.Web.NonSdk.Tests.csproj", "{9362B86B-0351-4E76-BFFE-A9739B5F0522}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Collections.Legacy", "Framework\JJ.Framework.Collections\JJ.Framework.Collections.Legacy.csproj", "{32C2B71C-0192-4F3D-8F8D-990A5B61C307}"
 EndProject
@@ -126,33 +126,33 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Testing.Core.T
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Text.Core", "Framework\Text.Core\JJ.Framework.Text.Core.csproj", "{EE2D2EBE-A276-4F3F-8F0D-91B1E09CEA51}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Demos.ReturnActions.MvcUrlParameter.Net48", "Demos\JJ.Demos.ReturnActions.MvcUrlParameter\JJ.Demos.ReturnActions.MvcUrlParameter.Net48.csproj", "{E9EA697A-8049-4E6B-98DA-5EAA69E28A2A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Demos.ReturnActions.MvcUrlParameter.NonSdk", "Demos\JJ.Demos.ReturnActions.MvcUrlParameter\JJ.Demos.ReturnActions.MvcUrlParameter.NonSdk.csproj", "{E9EA697A-8049-4E6B-98DA-5EAA69E28A2A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Demos.ReturnActions.MvcPostData.Net48", "Demos\JJ.Demos.ReturnActions.MvcPostData\JJ.Demos.ReturnActions.MvcPostData.Net48.csproj", "{44A76522-BD9E-47D9-B424-57B9B0C1C9B8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Demos.ReturnActions.MvcPostData.NonSdk", "Demos\JJ.Demos.ReturnActions.MvcPostData\JJ.Demos.ReturnActions.MvcPostData.NonSdk.csproj", "{44A76522-BD9E-47D9-B424-57B9B0C1C9B8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Demos.ReturnActions.Net48", "Demos\JJ.Demos.ReturnActions\JJ.Demos.ReturnActions.Net48.csproj", "{757F8B06-8527-4DAA-A206-E26EB167CA13}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Demos.ReturnActions.NonSdk", "Demos\JJ.Demos.ReturnActions\JJ.Demos.ReturnActions.NonSdk.csproj", "{757F8B06-8527-4DAA-A206-E26EB167CA13}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Demos.GetNames.Tests", "Demos\JJ.Demos.GetNames.Tests\JJ.Demos.GetNames.Tests.csproj", "{E5320CB8-8AD2-A57C-361C-794337774067}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Persistence.Net48.Memory", "Framework\Persistence.Net48.Memory\JJ.Framework.Persistence.Net48.Memory.csproj", "{9E32DFBD-D6CB-4E80-862A-A2CB87B3C2D8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Persistence.NonSdk.Memory", "Framework\Persistence.NonSdk.Memory\JJ.Framework.Persistence.NonSdk.Memory.csproj", "{9E32DFBD-D6CB-4E80-862A-A2CB87B3C2D8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Persistence.Net48.NHibernate", "Framework\Persistence.Net48.NHibernate\JJ.Framework.Persistence.Net48.NHibernate.csproj", "{0714682C-E14A-4CEB-8B44-1D755050EDF3}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Persistence.NonSdk.NHibernate", "Framework\Persistence.NonSdk.NHibernate\JJ.Framework.Persistence.NonSdk.NHibernate.csproj", "{0714682C-E14A-4CEB-8B44-1D755050EDF3}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Persistence.Net48.SqlClient", "Framework\Persistence.Net48.SqlClient\JJ.Framework.Persistence.Net48.SqlClient.csproj", "{2351D739-C39F-4EB1-A3E8-69F195B1E1FD}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Persistence.NonSdk.SqlClient", "Framework\Persistence.NonSdk.SqlClient\JJ.Framework.Persistence.NonSdk.SqlClient.csproj", "{2351D739-C39F-4EB1-A3E8-69F195B1E1FD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Persistence.Net48.EntityFramework5", "Framework\Persistence.Net48.EntityFramework5\JJ.Framework.Persistence.Net48.EntityFramework5.csproj", "{09619AA6-8E88-4487-BF2C-942C414D69AE}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Persistence.NonSdk.EntityFramework5", "Framework\Persistence.NonSdk.EntityFramework5\JJ.Framework.Persistence.NonSdk.EntityFramework5.csproj", "{09619AA6-8E88-4487-BF2C-942C414D69AE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Persistence.Net48", "Framework\Persistence.Net48\JJ.Framework.Persistence.Net48.csproj", "{AE52E0EA-08BD-4E7C-9B79-98395653BACB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Persistence.NonSdk", "Framework\Persistence.NonSdk\JJ.Framework.Persistence.NonSdk.csproj", "{AE52E0EA-08BD-4E7C-9B79-98395653BACB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Net48", "Framework\Configuration.Net48\JJ.Framework.Configuration.Net48.csproj", "{37A1CDE4-C375-41A2-8268-664EDB2D02E4}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.NonSdk", "Framework\Configuration.NonSdk\JJ.Framework.Configuration.NonSdk.csproj", "{37A1CDE4-C375-41A2-8268-664EDB2D02E4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Persistence.Net48.Tests", "Framework\Persistence.Net48.Tests\JJ.Framework.Persistence.Net48.Tests.csproj", "{5CAC9957-8419-4C0A-A657-2FC67B8D2557}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Persistence.NonSdk.Tests", "Framework\Persistence.NonSdk.Tests\JJ.Framework.Persistence.NonSdk.Tests.csproj", "{5CAC9957-8419-4C0A-A657-2FC67B8D2557}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Net48.Tests", "Framework\Configuration.Net48.Tests\JJ.Framework.Configuration.Net48.Tests.csproj", "{DADE7E6F-A89E-4C35-A50B-8562F3FCA2B1}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.NonSdk.Tests", "Framework\Configuration.NonSdk.Tests\JJ.Framework.Configuration.NonSdk.Tests.csproj", "{DADE7E6F-A89E-4C35-A50B-8562F3FCA2B1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SgmlReaderDll.Net48", "External Components\SgmlReader\Source Code Adapted\sgmlreaderdll.Net48\SgmlReaderDll.Net48.csproj", "{F9192CF8-4CFE-4281-8A0E-167B09C571CB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SgmlReaderDll.NonSdk", "External Components\SgmlReader\Source Code Adapted\sgmlreaderdll.NonSdk\SgmlReaderDll.NonSdk.csproj", "{F9192CF8-4CFE-4281-8A0E-167B09C571CB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Presentation.WinForms.Net48", "Framework\Presentation.WinForms.Net48\JJ.Framework.Presentation.WinForms.Net48.csproj", "{19B190A5-0DA0-4803-BC78-AC34637703F8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Presentation.WinForms.NonSdk", "Framework\Presentation.WinForms.NonSdk\JJ.Framework.Presentation.WinForms.NonSdk.csproj", "{19B190A5-0DA0-4803-BC78-AC34637703F8}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
 	ProjectSection(SolutionItems) = preProject
