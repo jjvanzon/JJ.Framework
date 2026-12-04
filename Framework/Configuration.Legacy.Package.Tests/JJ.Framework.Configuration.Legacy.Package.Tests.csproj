@@ -31,8 +31,7 @@
   </ItemGroup>
   
   <!-- Awkwardly Include Microsoft's ConfigurationManager package. -->
-  <!--<ItemGroup Condition="'$(TargetFramework)'!='net461'">-->
   <ItemGroup>
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.3" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.0" />
   </ItemGroup>
 </Project>

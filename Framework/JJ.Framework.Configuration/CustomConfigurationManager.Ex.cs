@@ -70,19 +70,28 @@ namespace JJ.Framework.Configuration.Legacy
         /// <summary> Allow 'Not Found' Exception </summary>
         private static void AssertExceptionIsAllowed(Exception ex)
         {
-            const string allowedStart    = "Configuration section";
-            const string allowedEnd      = "not found.";
-            
-            string message               = ex                .Message ?? "";
-            string innerMessage          = ex.InnerException?.Message ?? "";
+            const string allowedStart     = "Configuration section";
+            const string allowedStart2    = "Unrecognized configuration section";
+            const string allowedEnd       = "not found.";
+                                          
+            string message                = ex                .Message ?? "";
+            string innerMessage           = ex.InnerException?.Message ?? "";
+                                          
+            bool   messageIsAllowed       = message     .StartsWith(allowedStart) && message     .EndsWith(allowedEnd);
+            bool   innerMessageIsAllowed  = innerMessage.StartsWith(allowedStart) && innerMessage.EndsWith(allowedEnd);
 
-            bool   messageIsAllowed      = message     .StartsWith(allowedStart) && message     .EndsWith(allowedEnd);
-            bool   innerMessageIsAllowed = innerMessage.StartsWith(allowedStart) && innerMessage.EndsWith(allowedEnd);
+            bool   messageIsAllowed2      = message     .StartsWith(allowedStart2);
+            bool   innerMessageIsAllowed2 = innerMessage.StartsWith(allowedStart2);
 
             if (messageIsAllowed) return;
             if (innerMessageIsAllowed) return;
 
-            throw new Exception($"Exception message only allowed to start with '{allowedStart}' and end with '{allowedEnd}'.", ex);
+            if (messageIsAllowed2) return;
+            if (innerMessageIsAllowed2) return;
+
+            throw new Exception(
+                $"Exception message only allowed to start with '{allowedStart}' and end with '{allowedEnd}' " +
+                $"OR start with '{allowedStart2}'.", ex);
         }
     }
 }

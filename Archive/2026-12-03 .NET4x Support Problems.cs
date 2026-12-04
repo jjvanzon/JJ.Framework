@@ -63,3 +63,25 @@
         //#if NETFRAMEWORK || NETSTANDARD2_0
         //#endif
 ```
+
+
+```cmd
+/Framework:.NETFramework,Version=v4.8 
+
+dotnet test JJ.Framework.slnx -v:normal --no-build -c:Release
+
+"C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\Extensions\TestPlatform\vstest.console.exe" "D:\AzurePipelines\Agent1\_work\1\s\Framework\Common.Core.Tests\bin\Release\net462\JJ.Framework.Common.Core.Tests.dll"
+```
+
+
+```xml
+
+    <!--<PackageReference Condition="'$(TargetFramework)'!='net461'" Include="System.Configuration.ConfigurationManager" Version="11.0.0" />-->
+
+  <!-- Awkwardly Include Microsoft's ConfigurationManager package. -->
+  <ItemGroup Condition="'$(TargetFramework)'!='net461'">
+    <!-- PrivateAssets="all" prevents leakage upstream
+         conflicting with classic System.Configuration (.NET Framework / pre-.NET5 builds). -->
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.0" PrivateAssets="all" />
+  </ItemGroup>
+```
