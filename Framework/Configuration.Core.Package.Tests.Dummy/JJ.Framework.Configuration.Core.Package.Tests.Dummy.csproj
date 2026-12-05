@@ -10,6 +10,6 @@
 
   <ItemGroup>
     <PackageReference Include="MSTest" Version="3.7.3" />
-    <PackageReference Include="JJ.Framework.Configuration.Core" Version="5.4.7778" />
+    <PackageReference Include="JJ.Framework.Configuration.Core" Version="5.4.7804" />
   </ItemGroup>
 </Project>

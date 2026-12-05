@@ -24,12 +24,12 @@
   
   <ItemGroup>
     <PackageReference Include="MSTest" Version="3.7.3" />
-    <PackageReference Include="JJ.Framework.PlatformCompatibility.Core" Version="5.4.7778" />
-    <PackageReference Include="JJ.Framework.Configuration.Core" Version="5.4.7778" />
-    <PackageReference Include="JJ.Framework.Testing.Legacy" Version="0.262.7778" />
-    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7778" />
-    <PackageReference Include="JJ.Framework.Compilation.Core" Version="5.4.7778-preview" />
-    <PackageReference Include="JJ.Framework.Logging.Core" Version="5.4.7778" />
+    <PackageReference Include="JJ.Framework.PlatformCompatibility.Core" Version="5.4.7804" />
+    <PackageReference Include="JJ.Framework.Configuration.Core" Version="5.4.7804" />
+    <PackageReference Include="JJ.Framework.Testing.Legacy" Version="0.262.7804" />
+    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7804" />
+    <PackageReference Include="JJ.Framework.Compilation.Core" Version="5.4.7804-preview" />
+    <PackageReference Include="JJ.Framework.Logging.Core" Version="5.4.7804" />
   </ItemGroup>
 
   <Import Project="..\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems" Label="Shared" />
