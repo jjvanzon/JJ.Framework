@@ -23,6 +23,7 @@
   
   <!-- Awkwardly Include Microsoft's ConfigurationManager package. -->
   <ItemGroup>
+    <Reference Condition="$(IsNet4x)" Include="System.Configuration" />
     <!-- PrivateAssets="all" prevents leakage upstream
          conflicting with classic System.Configuration (.NET Framework / pre-.NET5 builds). -->
     <PackageReference Condition="!$(IsNet4x)" Include="System.Configuration.ConfigurationManager" Version="11.0.0" PrivateAssets="all" />
