@@ -9,6 +9,10 @@
     <IsTest Condition="$(MSBuildProjectName.EndsWith('.TestBase'))">True</IsTest>
     <IsTest Condition="$(MSBuildProjectName.Contains('.TestBase.'))">True</IsTest>
     <IsTrimTest>$(MSBuildProjectName.Contains('TrimTests'))</IsTrimTest>
+    <IsNet4x>$(TargetFramework.StartsWith('net4'))</IsNet4x>
+    <IsNet461>$(TargetFramework.Equals('net461'))</IsNet461>
+    <IsNet462>$(TargetFramework.Equals('net462'))</IsNet462>
+    <IsNet48>$(TargetFramework.Equals('net48'))</IsNet48>
     <IsNet5>$(TargetFramework.Equals('net5.0'))</IsNet5>
     <IsNet6>$(TargetFramework.Equals('net6.0'))</IsNet6>
     <IsNet7>$(TargetFramework.Equals('net7.0'))</IsNet7>
