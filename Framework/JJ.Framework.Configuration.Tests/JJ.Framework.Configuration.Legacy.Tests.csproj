@@ -15,7 +15,7 @@
     
   <ItemGroup>
     <PackageReference Include="MSTest" Version="3.6.4" />
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.0" />
+    <PackageReference Condition="!$(IsNet4x)" Include="System.Configuration.ConfigurationManager" Version="11.0.0" />
   </ItemGroup>
 
   <!-- Embed Dummy Project Files for Tests -->

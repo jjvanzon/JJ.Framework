@@ -28,10 +28,6 @@
     <PackageReference Include="JJ.Framework.Testing.Legacy" Version="0.262.7778" />
     <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7778" />
     <PackageReference Include="JJ.Framework.Compilation.Core" Version="5.4.7778-preview" />
-  </ItemGroup>
-  
-  <!-- Awkwardly Include Microsoft's ConfigurationManager package. -->
-  <ItemGroup>
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.0" />
+    <PackageReference Condition="!$(IsNet4x)" Include="System.Configuration.ConfigurationManager" Version="11.0.0" />
   </ItemGroup>
 </Project>

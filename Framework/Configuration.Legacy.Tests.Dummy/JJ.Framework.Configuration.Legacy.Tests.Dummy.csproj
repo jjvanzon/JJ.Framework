@@ -7,11 +7,12 @@
     <LangVersion>latest</LangVersion>
     <SuppressTfmSupportBuildWarnings>True</SuppressTfmSupportBuildWarnings>
     <NoWarn>$(NoWarn);CS8632</NoWarn> <!--Nullable annotation used without nullable option on.-->
+    <IsNet4x>$(TargetFramework.StartsWith('net4'))</IsNet4x>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="MSTest" Version="3.6.4" />
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.0" Condition="'$(TargetFramework)'!='net461'" />
+    <PackageReference Condition="!$(IsNet4x)" Include="System.Configuration.ConfigurationManager" Version="11.0.0"/>
   </ItemGroup>
 
   <!-- Import targets directly, to simulate what NuGet consumers get automatically via the nuget package's build/ folder. -->
