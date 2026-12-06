@@ -85,3 +85,7 @@ dotnet test JJ.Framework.slnx -v:normal --no-build -c:Release
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.0" PrivateAssets="all" />
   </ItemGroup>
 ```
+
+
+PrivateAssets="all" 
+
