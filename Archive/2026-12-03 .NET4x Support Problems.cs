@@ -98,3 +98,12 @@ PrivateAssets="all"
                             //    "AppDomain.CurrentDomain?.SetupInformation?.ConfigurationFile = {1}", 
                             //    sectionName, configurationFile));
 ```
+
+
+JJ.Framework.Configuration.Legacy.Tests.csproj:
+
+```xml
+    <!--<Reference Condition="$(IsNet4x)" Include="System.Configuration" />-->
+    <!--<Reference Condition="$(IsNet461)" Include="System.Configuration" />-->
+    <!--<PackageReference Condition="!$(IsNet4x)" Include="System.Configuration.ConfigurationManager" Version="11.0.0" />-->
+```
