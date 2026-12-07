@@ -70,27 +70,28 @@ namespace JJ.Framework.Configuration.Legacy
         /// <summary> Allow 'Not Found' Exception </summary>
         private static void AssertExceptionIsAllowed(Exception ex)
         {
-            const string allowedStart     = "Configuration section";
-            const string allowedStart2    = "Unrecognized configuration section";
-            const string allowedEnd       = "not found.";
-                                          
-            string message                = ex                .Message ?? "";
-            string innerMessage           = ex.InnerException?.Message ?? "";
-                                          
-            bool   messageIsAllowed       = message     .StartsWith(allowedStart) && message     .EndsWith(allowedEnd);
-            bool   innerMessageIsAllowed  = innerMessage.StartsWith(allowedStart) && innerMessage.EndsWith(allowedEnd);
+            string message                 = ex                .Message ?? "";
+            string innerMessage            = ex.InnerException?.Message ?? "";
 
-            bool   messageIsAllowed2      = message     .StartsWith(allowedStart2);
-            bool   innerMessageIsAllowed2 = innerMessage.StartsWith(allowedStart2);
+            const string allowedStart1     = "Configuration section";
+            const string allowedContains1  = "not found.";
+                                          
+            bool   messageIsAllowed       = message     .StartsWith(allowedStart1) && message     .Contains(allowedContains1);
+            bool   innerMessageIsAllowed  = innerMessage.StartsWith(allowedStart1) && innerMessage.Contains(allowedContains1);
 
             if (messageIsAllowed) return;
             if (innerMessageIsAllowed) return;
+
+            const string allowedStart2     = "Unrecognized configuration section";
+
+            bool   messageIsAllowed2      = message     .StartsWith(allowedStart2);
+            bool   innerMessageIsAllowed2 = innerMessage.StartsWith(allowedStart2);
 
             if (messageIsAllowed2) return;
             if (innerMessageIsAllowed2) return;
 
             throw new Exception(
-                $"Exception message only allowed to start with '{allowedStart}' and end with '{allowedEnd}' " +
+                $"Exception message only allowed to start with '{allowedStart1}' and end with '{allowedContains1}' " +
                 $"OR start with '{allowedStart2}'.", ex);
         }
     }

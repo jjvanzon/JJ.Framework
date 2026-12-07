@@ -27,6 +27,7 @@
   <ItemGroup>
     <PackageReference Include="MSTest" Version="3.6.4" />
     <!--<Reference Condition="$(IsNet4x)" Include="System.Configuration" />-->
+    <!--<Reference Condition="$(IsNet461)" Include="System.Configuration" />-->
     <!--<PackageReference Condition="!$(IsNet4x)" Include="System.Configuration.ConfigurationManager" Version="11.0.0" />-->
   </ItemGroup>
 </Project>
