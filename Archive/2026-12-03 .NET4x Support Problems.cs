@@ -106,4 +106,7 @@ JJ.Framework.Configuration.Legacy.Tests.csproj:
     <!--<Reference Condition="$(IsNet4x)" Include="System.Configuration" />-->
     <!--<Reference Condition="$(IsNet461)" Include="System.Configuration" />-->
     <!--<PackageReference Condition="!$(IsNet4x)" Include="System.Configuration.ConfigurationManager" Version="11.0.0" />-->
+
+    <TargetFrameworks Condition="!$(IsNCrunch)">net10.0;net9.0;net8.0;net7.0;net6.0;net5.0;net48;net462</TargetFrameworks> <!-- System.Configuration + net461 + VSTest = disaster -->
+    <TargetFrameworks Condition="$(IsNCrunch)">net10.0;net5.0;net461</TargetFrameworks> <!-- NCrunch Tests 3 TFMs -->
 ```

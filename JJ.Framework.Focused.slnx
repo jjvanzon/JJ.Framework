@@ -20,6 +20,7 @@
   <Folder Name="/Solution Items/">
     <File Path=".github/copilot-instructions.md" />
     <File Path=".gitignore" />
+    <File Path=".runsettings" />
     <File Path="CONTRIBUTING.md" />
     <File Path="Directory.Build.targets" />
     <File Path="Framework/BuildNum.xml" />
@@ -35,6 +36,7 @@
     <File Path="README.MD" />
     <File Path="RELEASE-NOTES.MD" />
   </Folder>
+  <Project Path="Framework/Compilation.Core.Tests/JJ.Framework.Compilation.Core.Tests.csproj" />
   <Project Path="Framework/Compilation.Core/JJ.Framework.Compilation.Core.csproj" />
   <Project Path="Framework/Configuration.Core.MSBuild.Package.TestBase/JJ.Framework.Configuration.Core.MSBuild.Package.TestBase.csproj" />
   <Project Path="Framework/Configuration.Core.MSBuild.TestBase/JJ.Framework.Configuration.Core.MSBuild.TestBase.csproj" />
