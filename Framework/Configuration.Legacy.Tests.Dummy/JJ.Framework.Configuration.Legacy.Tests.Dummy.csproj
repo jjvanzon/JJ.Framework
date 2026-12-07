@@ -12,7 +12,7 @@
 
   <ItemGroup>
     <PackageReference Include="MSTest" Version="3.6.4" />
-    <PackageReference Condition="!$(IsNet4x)" Include="System.Configuration.ConfigurationManager" Version="11.0.0"/>
+    <PackageReference Condition="!$(IsNet4x)" Include="System.Configuration.ConfigurationManager" Version="6.0.2" />
   </ItemGroup>
 
   <!-- Import targets directly, to simulate what NuGet consumers get automatically via the nuget package's build/ folder. -->

@@ -25,11 +25,12 @@
   <!-- Awkwardly Include Microsoft's ConfigurationManager package. -->
   <ItemGroup>
     <!--<Reference Condition="$(IsNet461)" Include="System.Configuration" />-->
-    <Reference Condition="$(IsNet4x)" Include="System.Configuration" />
+    <!--<Reference Condition="$(IsNet4x)" Include="System.Configuration" />-->
     <!-- PrivateAssets="all" prevents leakage upstream
          conflicting with classic System.Configuration (.NET Framework / pre-.NET5 builds). -->
     <!--<PackageReference Condition="!$(IsNet4x)" Include="System.Configuration.ConfigurationManager" Version="11.0.0" PrivateAssets="all" />-->
-    <PackageReference Condition="!$(IsNet461)" Include="System.Configuration.ConfigurationManager" Version="11.0.0" />
+    <!--<PackageReference Condition="!$(IsNet461)" Include="System.Configuration.ConfigurationManager" Version="6.0.2" />-->
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="6.0.2" />
   </ItemGroup>
   
   <!-- Ship the .targets file inside the NuGet package's build/ folder so it is
