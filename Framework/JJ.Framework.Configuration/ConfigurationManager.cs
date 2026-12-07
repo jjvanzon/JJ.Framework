@@ -48,15 +48,11 @@ namespace JJ.Framework.Configuration.Legacy
                     XmlElement sourceXmlElement = (XmlElement)ConfigurationManager.GetSection(sectionName);
                     if (sourceXmlElement == null)
                     {
-                        #if NET461
-                            string configurationFile = AppDomain.CurrentDomain?.SetupInformation?.ConfigurationFile;
-                            throw new Exception(String.Format(
-                                "Configuration section '{0}' not found. " + 
-                                "AppDomain.CurrentDomain?.SetupInformation?.ConfigurationFile = {1}", 
-                                sectionName, configurationFile));
-                        #else
-                            throw new Exception(String.Format("Configuration section '{0}' not found.", sectionName));
+                        #if NETFRAMEWORK
+                        string configurationFile = AppDomain.CurrentDomain?.SetupInformation?.ConfigurationFile;
+                        System.Console.WriteLine("AppDomain.CurrentDomain?.SetupInformation?.ConfigurationFile = " + configurationFile);
                         #endif
+                        throw new Exception(String.Format("Configuration section '{0}' not found.", sectionName));
                     }
 
                     var converter = new XmlToObjectConverter<T>();

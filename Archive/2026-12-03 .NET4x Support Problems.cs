@@ -84,8 +84,17 @@ dotnet test JJ.Framework.slnx -v:normal --no-build -c:Release
          conflicting with classic System.Configuration (.NET Framework / pre-.NET5 builds). -->
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.0" PrivateAssets="all" />
   </ItemGroup>
-```
-
 
 PrivateAssets="all" 
+```
 
+```cs
+
+
+                        //#if NET461
+
+                            //throw new Exception(String.Format(
+                            //    "Configuration section '{0}' not found. " + 
+                            //    "AppDomain.CurrentDomain?.SetupInformation?.ConfigurationFile = {1}", 
+                            //    sectionName, configurationFile));
+```
