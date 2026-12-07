@@ -1,8 +1,10 @@
 ﻿// ReSharper disable EmptyNamespace
 // ReSharper disable RedundantUsingDirective.Global
 
+global using System.Reflection;
 global using System.Diagnostics;
 global using System.Text.RegularExpressions;
+global using System.Configuration;
 global using Microsoft.VisualStudio.TestTools.UnitTesting;
 global using JJ.Framework.Reflection.Core;
 global using JJ.Framework.Exceptions.Core;
