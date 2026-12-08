@@ -15,6 +15,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		.github\copilot-instructions.md = .github\copilot-instructions.md
 		Framework\Directory.Build.props = Framework\Directory.Build.props
 		Directory.Build.targets = Directory.Build.targets
+		Framework\Frameworks.xml = Framework\Frameworks.xml
 		JJ.Framework.Package.Tests.sln.DotSettings = JJ.Framework.Package.Tests.sln.DotSettings
 		JJ.Framework.Package.Tests.v3.ncrunchsolution = JJ.Framework.Package.Tests.v3.ncrunchsolution
 		LICENSE.TXT = LICENSE.TXT
@@ -23,7 +24,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		Framework\Publish.xml = Framework\Publish.xml
 		README.MD = README.MD
 		RunTrimTests.bat = RunTrimTests.bat
-		Framework\Frameworks.xml = Framework\Frameworks.xml
 		Framework\TrimTest.xml = Framework\TrimTest.xml
 		Framework\Vars.xml = Framework\Vars.xml
 		Framework\Warnings.xml = Framework\Warnings.xml
@@ -150,6 +150,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Core.Package.Tests.Dummy", "Framework\Configuration.Core.Package.Tests.Dummy\JJ.Framework.Configuration.Core.Package.Tests.Dummy.csproj", "{42DE9541-BC14-505C-FDF5-A76F60E05935}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Core.Package.Tests", "Framework\Configuration.Core.Package.Tests\JJ.Framework.Configuration.Core.Package.Tests.csproj", "{10F385EB-8F6B-5F5E-802E-75D176F2AE36}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Legacy.MSBuild.Package.TestBase", "Framework\Configuration.Legacy.MSBuild.Package.TestBase\JJ.Framework.Configuration.Legacy.MSBuild.Package.TestBase.csproj", "{01119B8F-11A8-4472-4EAF-6678E77B66E4}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -905,6 +907,18 @@ Global
 		{10F385EB-8F6B-5F5E-802E-75D176F2AE36}.Release|x64.Build.0 = Release|Any CPU
 		{10F385EB-8F6B-5F5E-802E-75D176F2AE36}.Release|x86.ActiveCfg = Release|Any CPU
 		{10F385EB-8F6B-5F5E-802E-75D176F2AE36}.Release|x86.Build.0 = Release|Any CPU
+		{01119B8F-11A8-4472-4EAF-6678E77B66E4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{01119B8F-11A8-4472-4EAF-6678E77B66E4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{01119B8F-11A8-4472-4EAF-6678E77B66E4}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{01119B8F-11A8-4472-4EAF-6678E77B66E4}.Debug|x64.Build.0 = Debug|Any CPU
+		{01119B8F-11A8-4472-4EAF-6678E77B66E4}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{01119B8F-11A8-4472-4EAF-6678E77B66E4}.Debug|x86.Build.0 = Debug|Any CPU
+		{01119B8F-11A8-4472-4EAF-6678E77B66E4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{01119B8F-11A8-4472-4EAF-6678E77B66E4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{01119B8F-11A8-4472-4EAF-6678E77B66E4}.Release|x64.ActiveCfg = Release|Any CPU
+		{01119B8F-11A8-4472-4EAF-6678E77B66E4}.Release|x64.Build.0 = Release|Any CPU
+		{01119B8F-11A8-4472-4EAF-6678E77B66E4}.Release|x86.ActiveCfg = Release|Any CPU
+		{01119B8F-11A8-4472-4EAF-6678E77B66E4}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -913,6 +927,7 @@ Global
 		SolutionGuid = {8B958E8C-E60A-4645-9565-A8B8F94E2F5A}
 	EndGlobalSection
 	GlobalSection(SharedMSBuildProjectFiles) = preSolution
+		Framework\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems*{01119b8f-11a8-4472-4eaf-6678e77b66e4}*SharedItemsImports = 5
 		Framework\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems*{0ba1ff93-2b28-d4be-b5bd-f60939ef9244}*SharedItemsImports = 5
 		Framework\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems*{10f385eb-8f6b-5f5e-802e-75d176f2ae36}*SharedItemsImports = 5
 		Framework\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems*{1409a34d-82f1-560f-4734-9df8ba3dac9b}*SharedItemsImports = 5
