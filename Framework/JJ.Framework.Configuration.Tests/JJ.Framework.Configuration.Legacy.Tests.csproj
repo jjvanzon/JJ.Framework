@@ -20,7 +20,7 @@
     <ProjectReference Include="..\Compilation.Core\JJ.Framework.Compilation.Core.csproj" />
     <ProjectReference Include="..\JJ.Framework.Testing\JJ.Framework.Testing.Legacy.csproj" />
     <ProjectReference Include="..\JJ.Framework.Configuration\JJ.Framework.Configuration.Legacy.csproj" />
-    <ProjectReference Include="..\Configuration.Core.MSBuild.TestBase\JJ.Framework.Configuration.Core.MSBuild.TestBase.csproj" />
+    <ProjectReference Include="..\Configuration.Legacy.MSBuild.TestBase\JJ.Framework.Configuration.Legacy.MSBuild.TestBase.csproj" />
     <ProjectReference Include="..\Configuration.Legacy.Tests.Dummy\JJ.Framework.Configuration.Legacy.Tests.Dummy.csproj" />
   </ItemGroup>
     
