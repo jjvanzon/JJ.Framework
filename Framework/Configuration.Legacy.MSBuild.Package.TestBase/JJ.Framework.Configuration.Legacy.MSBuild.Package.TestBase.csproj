@@ -4,7 +4,7 @@
     <TargetFrameworks Condition="$(IsNCrunch)">net10.0;net5.0;net461</TargetFrameworks> <!-- NCrunch Tests 3 TFMs -->
   </PropertyGroup>
   
-  <Import Project="FrameworksNonNCrunch.xml" />
+  <!--<Import Project="FrameworksNonNCrunch.xml" />-->
   
   <ItemGroup>
     <Compile Include="..\Configuration.Core.MSBuild.TestBase\**\*.cs" Link="%(RecursiveDir)%(Filename)%(Extension)" />
