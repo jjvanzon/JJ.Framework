@@ -1,5 +1,11 @@
 @echo off
 
+REM %~dp0 = this bat file's dir
+
+echo Calling StopNCrunch.cmd
+call "%~dp0StopNCrunch.cmd"
+timeout /t 2
+
 echo Clearing NCrunch caches (will only remove cache folders, not .ncrunchproject/.ncrunchsolution files)...
 
 rem Remove per-user/global NCrunch cache under Local AppData.
