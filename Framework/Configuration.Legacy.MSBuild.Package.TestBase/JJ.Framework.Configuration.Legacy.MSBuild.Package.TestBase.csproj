@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>5.4.0</Version>
+    <TargetFrameworks Condition="$(IsNCrunch)">net10.0;net9.0;net8.0;net7.0;net6.0;net5.0;net48;net462;net461</TargetFrameworks> <!-- NCrunch wide range for Package.Tests -->
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <Compile Include="..\Configuration.Core.MSBuild.TestBase\**\*.cs" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Remove="..\Configuration.Core.MSBuild.TestBase\obj\**" />
+    <Compile Remove="..\Configuration.Core.MSBuild.TestBase\bin\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="JJ.Framework.PlatformCompatibility.Core" Version="5.4.7811" />
+    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7811" />
+    <PackageReference Include="JJ.Framework.Compilation.Core" Version="5.4.7811-preview" />
+  </ItemGroup>
+ 
+  <Import Project="..\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems" Label="Shared" />
+</Project>
