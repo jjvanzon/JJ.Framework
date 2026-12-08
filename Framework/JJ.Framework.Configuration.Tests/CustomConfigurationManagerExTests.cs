@@ -5,6 +5,16 @@ using static Assert;
 [TestClass]
 public class CustomConfigurationManagerExTests
 {
+    #if NET461 && !NCRUNCH
+
+    [TestMethod]
+    public void CustomConfigurationManagerExTests_Net461_Excluded_FromVSTest()
+    {
+        Assert.Inconclusive("Excluded. System.Configuration + net461 + VSTest = disaster. (Will only read settings from testhost in program files.)");
+    }
+
+    #else
+
     [TestMethod]
     public void CustomConfigurationManagerEx_TryGetSection_BySectionName_ReturnsSection()
     {
@@ -23,4 +33,6 @@ public class CustomConfigurationManagerExTests
         var section = CustomConfigurationManager.TryGetSection<TestConfiguration>("nonexistent.section");
         IsNull(section);
     }
+
+    #endif
 }

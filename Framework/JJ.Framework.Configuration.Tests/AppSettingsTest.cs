@@ -10,20 +10,20 @@ namespace JJ.Framework.Configuration.Legacy.Tests
     [TestClass]
     public class AppSettingsTest
     {
-        #if !NET461 || NCRUNCH
+        #if NET461 && !NCRUNCH
 
         [TestMethod]
-        public void Test_AppSettings()
+        public void AppSettingsTest_Net461_Excluded_FromVSTest()
         {
-            int value = AppSettings<IMySettings>.Get(x => x.MySetting);
+            Assert.Inconclusive("Excluded. System.Configuration + net461 + VSTest = disaster. (Will only read settings from testhost in program files.)");
         }
 
         #else
 
         [TestMethod]
-        public void AppSettingsTest_Excluded()
+        public void Test_AppSettings()
         {
-            Assert.Inconclusive("Excluded. System.Configuration + net461 + VSTest = disaster.");
+            int value = AppSettings<IMySettings>.Get(x => x.MySetting);
         }
 
         #endif
