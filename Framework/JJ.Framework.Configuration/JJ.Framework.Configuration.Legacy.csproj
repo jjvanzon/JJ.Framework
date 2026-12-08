@@ -1,10 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Version>0.262.$(BuildNum)</Version>
-    <TargetFrameworks Condition="$(IsNCrunch)">net10.0;netstandard2.1;netstandard2.0</TargetFrameworks> <!-- NCrunch Libs 3 TFMs -->
+    <!--<TargetFrameworks Condition="$(IsNCrunch)">net10.0;netstandard2.1;netstandard2.0</TargetFrameworks>--> <!-- NCrunch Libs 3 TFMs -->
+    <TargetFrameworks Condition="$(IsNCrunch)">net10.0;net461;netstandard2.1;netstandard2.0</TargetFrameworks> <!-- Anchored to System.Configuration. NCrunch Libs 3 TFMs -->
   </PropertyGroup>
 
-  <!--<Import Project="FrameworksNonNCrunch.xml" />-->
+  <Import Project="FrameworksNonNCrunch.xml" />
   
   <PropertyGroup Condition="$(IsNet8) Or $(IsNet9) Or $(IsNet10)">
     <IsAotCompatible>True</IsAotCompatible>

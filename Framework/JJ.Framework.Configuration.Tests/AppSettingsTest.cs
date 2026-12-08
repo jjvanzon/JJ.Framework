@@ -10,10 +10,22 @@ namespace JJ.Framework.Configuration.Legacy.Tests
     [TestClass]
     public class AppSettingsTest
     {
+        #if !NET461 || NCRUNCH
+
         [TestMethod]
         public void Test_AppSettings()
         {
             int value = AppSettings<IMySettings>.Get(x => x.MySetting);
         }
+
+        #else
+
+        [TestMethod]
+        public void AppSettingsTest_Excluded()
+        {
+            Assert.Inconclusive("Excluded. System.Configuration + net461 + VSTest = disaster.");
+        }
+
+        #endif
     }
 }
