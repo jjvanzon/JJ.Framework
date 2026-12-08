@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <!-- Can't reach Directory.Build.props in run-time compilations, so put some settings here. -->
-    <TargetFrameworks>net10.0;net9.0;net8.0;net7.0;net6.0;net5.0;net48;net462</TargetFrameworks> <!-- System.Configuration + net461 + VSTest = disaster -->
     <Version>0.262.0</Version>
+    <TargetFrameworks>net10.0;net9.0;net8.0;net7.0;net6.0;net5.0;net48;net462</TargetFrameworks> <!-- System.Configuration + net461 + VSTest = disaster -->
     <GenerateDocumentationFile>False</GenerateDocumentationFile>
     <LangVersion>latest</LangVersion>
     <SuppressTfmSupportBuildWarnings>True</SuppressTfmSupportBuildWarnings>

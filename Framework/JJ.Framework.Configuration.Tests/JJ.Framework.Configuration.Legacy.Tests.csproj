@@ -1,10 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Version>0.262.0</Version>
-    <TargetFrameworks Condition="$(IsNCrunch)">net10.0;net5.0;net462</TargetFrameworks> <!-- NCrunch Tests 3 TFMs -->
-    <TargetFrameworks Condition="!$(IsNCrunch)">net10.0;net9.0;net8.0;net7.0;net6.0;net5.0;net48;net462</TargetFrameworks> <!-- System.Configuration + net461 + VSTest = disaster -->
+    <TargetFrameworks Condition="$(IsNCrunch)">net10.0;net5.0;net461</TargetFrameworks> <!-- NCrunch Tests 3 TFMs -->
   </PropertyGroup>
 
+  <Import Project="FrameworksNonNCrunch.xml" />
+  
   <!-- Embed Dummy Project Files for Tests -->
   <ItemGroup>
     <EmbeddedResource Include="..\Configuration.Legacy.Tests.Dummy\*.cs" Link="TestResources\%(Filename)%(Extension)" />
