@@ -1,6 +1,7 @@
 ﻿// ReSharper disable EmptyNamespace
 // ReSharper disable RedundantUsingDirective.Global
 
+global using System;
 global using System.Reflection;
 global using System.Diagnostics;
 global using System.Text.RegularExpressions;
@@ -13,6 +14,8 @@ global using JJ.Framework.Configuration.Legacy.Tests.Dummy;
 global using JJ.Framework.Configuration.Legacy.Package.Tests.Dummy;
 global using static System.IO.File;
 global using static System.Reflection.Assembly;
+global using static System.Environment;
+global using static System.IO.Path;
 
 // Compensate for missing namespaces in certain project variants.
 namespace JJ.Framework.Configuration.Core.MSBuild.TestBase { }
