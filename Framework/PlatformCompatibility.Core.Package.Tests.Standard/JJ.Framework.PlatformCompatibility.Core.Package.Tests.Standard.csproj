@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks Condition="$(IsNCrunch)">net10.0;net9.0;net8.0;net7.0;net6.0;net5.0;net48;net462;net461</TargetFrameworks> <!-- NCrunch wide range for PlatformCompatibility and Package.Tests -->
     <Version>5.4.$(BuildNum)</Version>
@@ -15,12 +15,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- .NET Framework supports netstandard2.0, not netstandard2.1. -->
-    <ProjectReference Include="..\PlatformCompatibility.Core.Package.TestBase.Standard\JJ.Framework.PlatformCompatibility.Core.Package.TestBase.Standard.csproj"
-                      SetTargetFramework="TargetFramework=netstandard2.0"
-                      Condition="'$(TargetFramework)' == 'net48' Or '$(TargetFramework)' == 'net462' Or '$(TargetFramework)' == 'net461'" />
-    <ProjectReference Include="..\PlatformCompatibility.Core.Package.TestBase.Standard\JJ.Framework.PlatformCompatibility.Core.Package.TestBase.Standard.csproj"
-                      Condition="'$(TargetFramework)' != 'net48' And '$(TargetFramework)' != 'net462' And '$(TargetFramework)' != 'net461'" />
+    <!-- Conditional reference, because NCrunch resolves wrong .NET Standard version for .NET 4.8 test run. -->
+    <ProjectReference Condition="!$(IsNCrunch) Or !$(IsNet48)" 
+                      Include="..\PlatformCompatibility.Core.Package.TestBase.Standard\JJ.Framework.PlatformCompatibility.Core.Package.TestBase.Standard.csproj" />
+    <ProjectReference Condition="$(IsNCrunch) And $(IsNet48)"
+                      Include="..\PlatformCompatibility.Core.Package.TestBase.Standard\JJ.Framework.PlatformCompatibility.Core.Package.TestBase.Standard.csproj"
+                      SetTargetFramework="TargetFramework=netstandard2.0" />
   </ItemGroup>
 
   <Import Project="..\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems" Label="Shared" />
