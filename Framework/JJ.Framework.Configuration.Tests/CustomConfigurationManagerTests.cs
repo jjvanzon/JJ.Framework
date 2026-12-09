@@ -11,19 +11,14 @@ namespace JJ.Framework.Configuration.Legacy.Tests
     public class CustomConfigurationManagerTests
     {
         #if NET461 && !NCRUNCH
+        
+        [TestMethod]
+        public void CustomConfigurationManagerTests_Net461_Excluded_FromVSTest()
+        {
+            Assert.Inconclusive("Excluded. System.Configuration + net461 + VSTest = disaster. (Will only read settings from testhost in program files.)");
+        }
 
-        //public CustomConfigurationManagerTests()
-        //{
-        //    CurrentDirectory = GetDirectoryName(GetExecutingAssembly().Location)!;
-        //}
-
-        //[TestMethod]
-        //public void CustomConfigurationManagerTests_Net461_Excluded_FromVSTest()
-        //{
-        //    Assert.Inconclusive("Excluded. System.Configuration + net461 + VSTest = disaster. (Will only read settings from testhost in program files.)");
-        //}
-
-        #endif
+        #else
 
         [TestMethod]
         public void Test_Configuration_Example()
@@ -151,6 +146,6 @@ namespace JJ.Framework.Configuration.Legacy.Tests
             int intAttribute_Value = configuration.IntAttribute;
         }
 
-        //#endif
+        #endif
     }
 }
