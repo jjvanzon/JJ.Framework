@@ -3,5 +3,7 @@
 	<RunConfiguration>
 		<!-- Use all available logical processors -->
 		<MaxCpuCount>0</MaxCpuCount>
+        <!-- Prevents recursive search for test adapter (first one found only may be for .NET5+ not .NET4x. -->
+        <TestAdapterPath>.\DummyTestAdapterDir</TestAdapterPath>
 	</RunConfiguration>
 </RunSettings>
