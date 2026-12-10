@@ -8,7 +8,7 @@ public class CustomConfigurationManagerExTests
     #if NET461 && !NCRUNCH
 
     [TestMethod]
-    public void CustomConfigurationManagerExTests_Net461_Excluded_FromVSTest()
+    public void HACK_CustomConfigurationManagerExTests_Net461_Excluded_FromVSTest()
     {
         Assert.Inconclusive("Excluded. System.Configuration + net461 + VSTest = disaster. (Will only read settings from testhost in program files.)");
     }

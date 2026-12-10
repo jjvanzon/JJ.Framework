@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Version>5.4.0</Version>
-    <!-- NCrunch net48 fails, trying to load netstandard reference assembly. -->
+    <!-- HACK: Exclude net48 from NCrunch, failing trying to load netstandard reference assembly. -->
     <TargetFrameworks Condition="$(IsNCrunch)">net10.0;net9.0;net8.0;net7.0;net6.0;net5.0;net462;net461</TargetFrameworks> <!-- NCrunch wide range for PlatformCompatibility -->
   </PropertyGroup>
 

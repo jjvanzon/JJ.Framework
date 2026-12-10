@@ -13,7 +13,7 @@ namespace JJ.Framework.Configuration.Legacy.Tests
         #if NET461 && !NCRUNCH
         
         [TestMethod]
-        public void CustomConfigurationManagerTests_Net461_Excluded_FromVSTest()
+        public void HACK_CustomConfigurationManagerTests_Net461_Excluded_FromVSTest()
         {
             Assert.Inconclusive("Excluded. System.Configuration + net461 + VSTest = disaster. (Will only read settings from testhost in program files.)");
         }
