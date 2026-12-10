@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>5.4.0</Version>
+    <TargetFrameworks>net10.0;net9.0;net8.0;net7.0;net6.0;net5.0</TargetFrameworks> <!-- Specific for PlatformCompatibility -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\PlatformCompatibility.Core.Tests\**\*.cs" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Remove="..\PlatformCompatibility.Core.Tests\obj\**" />
+    <Compile Remove="..\PlatformCompatibility.Core.Tests\bin\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" Version="3.6.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PlatformCompatibility.Core.TestBase.Standard21\JJ.Framework.PlatformCompatibility.Core.TestBase.Standard21.csproj" />
+  </ItemGroup>
+</Project>
+

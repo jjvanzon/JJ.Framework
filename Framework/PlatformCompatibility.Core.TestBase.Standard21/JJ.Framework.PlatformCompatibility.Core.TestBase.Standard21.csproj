@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>5.4.$(BuildNum)</Version>
+    <TargetFrameworks>netstandard2.1</TargetFrameworks> <!-- Specific for PlatformCompatibility -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\PlatformCompatibility.Core.TestBase\**\*.cs" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Remove="..\PlatformCompatibility.Core.TestBase\obj\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Testing.Core\JJ.Framework.Testing.Core.csproj" />
+    <ProjectReference Include="..\Common.Core\JJ.Framework.Common.Core.csproj" />
+  </ItemGroup>
+
+  <Import Project="..\PlatformCompatibility.Core.SharedProject\JJ.Framework.PlatformCompatibility.Core.SharedProject.projitems" Label="Shared" />
+  <Import Project="..\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems" Label="Shared" />
+</Project>
+
