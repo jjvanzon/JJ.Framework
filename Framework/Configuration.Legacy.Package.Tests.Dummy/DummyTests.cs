@@ -5,6 +5,16 @@ namespace JJ.Framework.Configuration.Legacy.Package.Tests.Dummy;
 [TestClass]
 public class DummyTests
 {
+    #if NET461 && !NCRUNCH
+
+    [TestMethod]
+    public void HACK_DummyTest_Net461_Excluded_FromVSTest()
+    {
+        Assert.Inconclusive("Excluded. System.Configuration + net461 + VSTest = disaster. (Will only read settings from testhost in program files.)");
+    }
+
+    #else
+
     [TestMethod]
     public void DummyTest()
     {
@@ -12,4 +22,5 @@ public class DummyTests
         Assert.IsNotNull(name);
     }
 
+    #endif
 }
