@@ -269,7 +269,18 @@ public class TestHelper : IDisposable
 
     // File
     
-    private string AppDir => AppContext.BaseDirectory;
+    private string AppDir 
+        // HACK:
+        // Under certain Target Frameworks 
+        // AppContext.BaseDirectory points to testhost Program Files
+        // instead of our test dll dir.
+        // When running VSTest under Azure Pipelines, it gives security errors.
+        // Use current assembly path there instead.
+        #if NET461
+            => Path.GetDirectoryName(GetExecutingAssembly().CodeBase).NotNull();
+        #else
+            => AppContext.BaseDirectory;
+        #endif
     
     /// <summary>
     /// Generate a file path (for log files) 
