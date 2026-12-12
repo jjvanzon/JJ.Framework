@@ -277,7 +277,7 @@ public class TestHelper : IDisposable
         // When running VSTest under Azure Pipelines, it gives security errors.
         // Use current assembly path there instead.
         #if NET461
-            => Path.GetDirectoryName(GetExecutingAssembly().CodeBase).NotNull();
+            => Path.GetDirectoryName(GetExecutingAssembly().Location).NotNull();
         #else
             => AppContext.BaseDirectory;
         #endif
