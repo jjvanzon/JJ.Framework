@@ -233,7 +233,7 @@ public class CopyConfigTargetsTestBase : IDisposable
 
         IsFalse(Exists(_destAssemblyConfigFilePath));
         // TODO: Enable once JJ.Framework.Configuration.Core.Tests.Dummy has an implementation.
-        //DotNetTest(); 
+        Throws(DotNetTest);
     }
 
     public virtual void JJ_CopyConfig_WhenAppConfigAndWebConfig_AppConfigWins()
