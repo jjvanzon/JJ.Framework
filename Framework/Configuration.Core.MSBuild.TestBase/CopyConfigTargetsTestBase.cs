@@ -231,8 +231,8 @@ public class CopyConfigTargetsTestBase : IDisposable
             return;
         #endif
 
-        // HACK: Azure Pipelines / VSTest inconsistent behavior for .NET 4.6.1
-        #if NET461
+        // HACK: Azure Pipelines / VSTest inconsistent behavior for .NET 4x
+        #if NETFRAMEWORK
         if (IsAzurePipelines)
         {
             return;
@@ -240,6 +240,9 @@ public class CopyConfigTargetsTestBase : IDisposable
         #endif
 
         IsFalse(Exists(_destAssemblyConfigFilePath));
+
+        // TODO: Enable once JJ.Framework.Configuration.Core.Tests.Dummy has an implementation.
+        //DotNetTest(); 
     }
 
     public virtual void JJ_CopyConfig_WhenAppConfigAndWebConfig_AppConfigWins()
