@@ -1,4 +1,6 @@
-﻿namespace JJ.Framework.Existence.Core.Tests;
+﻿using JJ.Framework.Exceptions.Core;
+
+namespace JJ.Framework.Existence.Core.Tests;
 
 /// <summary>
 /// Removed from Trimming Test; Heavily relies on Reflection.
@@ -19,8 +21,12 @@ public class Existence_CrossRefCollectionTypes_Tests
 
         var systemTypes = AppDomain.CurrentDomain
             .GetAssemblies()
-            .Where(a => a.GetName().Name!.StartsWith("System"))
-            .SelectMany(a => a.GetExportedTypes())
+            .Where(x => x.GetName().Name.NotNull().StartsWith("System"))
+            // Fixes "Microsoft.Bcl.AsyncInterfaces could not be loaded" bug.
+            #if NET461
+            .Where(x => x.GlobalAssemblyCache)
+            #endif
+            .SelectMany(x => x.GetExportedTypes())
             .ToArray();
         
         // ReSharper disable once CollectionNeverQueried.Local
