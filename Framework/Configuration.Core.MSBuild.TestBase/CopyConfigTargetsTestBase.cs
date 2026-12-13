@@ -226,12 +226,10 @@ public class CopyConfigTargetsTestBase : IDisposable
         IsFalse(Exists(_destTestHostConfigFilePath));
         IsFalse(Exists(_destNCrunchConfigFilePath));
 
-        // HACK: .NET 4x sometimes creates a config anyway.
-        #if NETFRAMEWORK
-            return;
+        #if !NETFRAMEWORK // .NET 4x sometimes creates a config anyway.
+            IsFalse(Exists(_destAssemblyConfigFilePath));
         #endif
-
-        IsFalse(Exists(_destAssemblyConfigFilePath));
+        
         // TODO: Enable once JJ.Framework.Configuration.Core.Tests.Dummy has an implementation.
         //Throws(DotNetTest);
     }
