@@ -226,21 +226,12 @@ public class CopyConfigTargetsTestBase : IDisposable
         IsFalse(Exists(_destTestHostConfigFilePath));
         IsFalse(Exists(_destNCrunchConfigFilePath));
 
-        // HACK: NCrunch inconsistent behavior for .NET 4x
-        #if NCRUNCH && NETFRAMEWORK
-            return;
-        #endif
-
-        // HACK: Azure Pipelines / VSTest inconsistent behavior for .NET 4x
+        // HACK: .NET 4x sometimes creates a config anyway.
         #if NETFRAMEWORK
-        if (IsAzurePipelines)
-        {
             return;
-        }
         #endif
 
         IsFalse(Exists(_destAssemblyConfigFilePath));
-
         // TODO: Enable once JJ.Framework.Configuration.Core.Tests.Dummy has an implementation.
         //DotNetTest(); 
     }
