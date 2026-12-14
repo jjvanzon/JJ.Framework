@@ -21,7 +21,7 @@ internal static class ProcessSupport
     /// <inheritdoc cref="_kill" />
     public static void Kill(this Process process, bool entireProcessTree)
     {
-        if (process == null) throw new Exception(nameof(process) + "is null.");
+        if (process == null) throw new Exception(nameof(process) + " is null.");
 
         if (!entireProcessTree)
         {
