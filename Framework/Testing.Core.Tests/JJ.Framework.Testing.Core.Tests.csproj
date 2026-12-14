@@ -4,7 +4,7 @@
     <Version>5.4.0</Version>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="MSTest" Version="3.6.4" />
+    <PackageReference Include="MSTest" Version="3.6.3" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\JJ.Framework.Common\JJ.Framework.Common.Legacy.csproj" />
