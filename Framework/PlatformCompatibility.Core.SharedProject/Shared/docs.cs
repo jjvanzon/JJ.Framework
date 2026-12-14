@@ -111,9 +111,9 @@ public struct _unconditionalsuppressmessage;
 
 /// <summary>
 /// Platform shim for <c>Process.Kill</c> 
-/// to support the <c>entireProcessTree</c> parameter
-/// Doesn't actually kill entire process tree, just the process itself.
-/// so code can compile for pre-.NET5 along with .NET5+ code.
+/// to support the <c>entireProcessTree</c> parameter.
+/// Only actually kills entire process tree on Windows. For other platforms it just ends the process itself.
+/// So code can compile for pre-.NET5 along with .NET5+ code.
 /// </summary>
 public struct _kill;
 

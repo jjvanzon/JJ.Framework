@@ -78,7 +78,7 @@ Release Notes
 
 - Fix `Lock` shim that was accidentally not thread-safe.
 - Add `NotNullIfNotNull` shim for nullable annotation support.
-- Shim for `ProcessSupport.Kill` with `entireProcessTree` arg (does not actually kill entire process tree, but prevents compiler errors).
+- Shim for `ProcessSupport.Kill` with `entireProcessTree` arg (only kills entire process tree on Windows. For other platforms it just prevents compiler errors).
 
 #### `2026-06-29` | `4.8` : __Fixes__
 
