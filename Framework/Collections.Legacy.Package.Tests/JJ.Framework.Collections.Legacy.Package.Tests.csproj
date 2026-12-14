@@ -7,7 +7,7 @@
   <ItemGroup>
     <PackageReference Include="JJ.Framework.Collections.Legacy" Version="0.262.7774" />
     <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7774" />
-    <PackageReference Include="MSTest" Version="3.7.3" />
+    <PackageReference Include="MSTest" Version="3.6.3" />
   </ItemGroup>
 
   <ItemGroup>

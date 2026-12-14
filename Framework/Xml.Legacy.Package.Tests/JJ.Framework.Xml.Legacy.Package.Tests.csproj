@@ -16,7 +16,7 @@
 
 
   <ItemGroup>
-    <PackageReference Include="MSTest" Version="3.7.3" />
+    <PackageReference Include="MSTest" Version="3.6.3" />
     <PackageReference Include="JJ.Framework.PlatformCompatibility.Core" Version="5.4.7774" />
     <PackageReference Include="JJ.Framework.IO.Legacy" Version="0.262.7774" />
     <PackageReference Include="JJ.Framework.Xml.Legacy" Version="0.262.7774" />
