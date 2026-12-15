@@ -1,0 +1,2 @@
+Empty dir used in .runsettings to prevent recursive search for test adapter.
+(First one found may only work for .NET5+ not .NET4x.)
