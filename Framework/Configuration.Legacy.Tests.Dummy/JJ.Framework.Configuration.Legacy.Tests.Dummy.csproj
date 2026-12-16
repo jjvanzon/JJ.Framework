@@ -7,7 +7,6 @@
     <LangVersion>latest</LangVersion>
     <SuppressTfmSupportBuildWarnings>True</SuppressTfmSupportBuildWarnings>
     <NoWarn>$(NoWarn);CS8632</NoWarn> <!--Nullable annotation used without nullable option on.-->
-    <IsNet4x>$(TargetFramework.StartsWith('net4'))</IsNet4x>
   </PropertyGroup>
 
   <ItemGroup>
