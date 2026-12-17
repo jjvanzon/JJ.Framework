@@ -1,4 +1,4 @@
-namespace JJ.Framework.Configuration.Core.Tests;
+namespace JJ.Framework.Configuration.Core.MSBuild.Tests;
 
 [TestClass]
 public class CopyConfigTargetsTestsCore : IDisposable

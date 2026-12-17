@@ -3,13 +3,6 @@
     <Version>0.262.0</Version>
     <TargetFrameworks Condition="$(IsNCrunch)">net10.0;net5.0;net461</TargetFrameworks> <!-- NCrunch Tests 3 TFMs -->
   </PropertyGroup>
-
-  <!-- Embed Dummy Project Files for Tests -->
-  <ItemGroup>
-    <EmbeddedResource Include="..\Configuration.Legacy.Package.Tests.Dummy\*.cs" Link="TestResources\%(Filename)%(Extension)" />
-    <EmbeddedResource Include="..\Configuration.Legacy.Package.Tests.Dummy\*.config" Link="TestResources\%(Filename)%(Extension)" />
-    <EmbeddedResource Include="..\Configuration.Legacy.Package.Tests.Dummy\JJ.Framework.Configuration.Legacy.Package.Tests.Dummy.csproj" Link="TestResources\%(Filename)%(Extension)" />
-  </ItemGroup>
   
   <ItemGroup>
     <Compile Include="..\JJ.Framework.Configuration.Tests\**\*.cs" Link="%(RecursiveDir)%(Filename)%(Extension)" />
