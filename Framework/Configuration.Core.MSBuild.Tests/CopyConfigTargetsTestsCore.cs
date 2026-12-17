@@ -3,7 +3,7 @@ namespace JJ.Framework.Configuration.Core.MSBuild.Tests;
 [TestClass]
 public class CopyConfigTargetsTestsCore : IDisposable
 {
-    private readonly CopyConfigTargetsTestBase _base = new(typeof(DummyTests).GetAssemblyName());
+    private readonly CopyConfigTargetsTestBase _base = new(typeof(CopyConfigTargetsTestsCore).GetAssemblyName() + ".Dummy");
     
     public void Dispose() => _base?.Dispose();
 

@@ -16,7 +16,6 @@
     <ProjectReference Include="..\JJ.Framework.Testing\JJ.Framework.Testing.Legacy.csproj" />
     <ProjectReference Include="..\Testing.Core\JJ.Framework.Testing.Core.csproj" />
     <ProjectReference Include="..\Compilation.Core\JJ.Framework.Compilation.Core.csproj" />
-    <ProjectReference Include="..\Configuration.Core.MSBuild.Tests.Dummy\JJ.Framework.Configuration.Core.MSBuild.Tests.Dummy.csproj" />
   </ItemGroup>
  
   <ItemGroup>

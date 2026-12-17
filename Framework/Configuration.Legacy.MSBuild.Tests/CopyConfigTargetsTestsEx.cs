@@ -3,7 +3,7 @@ namespace JJ.Framework.Configuration.Legacy.Tests;
 [TestClass]
 public class CopyConfigTargetsTestsEx : IDisposable
 {
-    private readonly CopyConfigTargetsTestBase _base = new(typeof(DummyTests).GetAssemblyName());
+    private readonly CopyConfigTargetsTestBase _base = new(typeof(CopyConfigTargetsTestsEx).GetAssemblyName() + ".Dummy");
     
     public void Dispose() => _base?.Dispose();
 
