@@ -148,7 +148,7 @@ public class CopyConfigTargetsTestBase : IDisposable
 
     // Tests
 
-    public virtual void JJ_CopyConfig_WhenAppConfig_CopiesConfigToOutput()
+    public void JJ_CopyConfig_WhenAppConfig_CopiesConfigToOutput()
     {
         WriteAppConfig();
         IsTrue(Exists(_appConfigFilePath));
@@ -165,7 +165,7 @@ public class CopyConfigTargetsTestBase : IDisposable
         DotNetTest();
     }
 
-    public virtual void JJ_CopyConfig_WhenWebConfig_CopiesConfigToOutput()
+    public void JJ_CopyConfig_WhenWebConfig_CopiesConfigToOutput()
     {
         WriteWebConfig();
         IsFalse(Exists(_appConfigFilePath));
@@ -182,7 +182,7 @@ public class CopyConfigTargetsTestBase : IDisposable
         DotNetTest();
     }
 
-    public virtual void JJ_CopyConfig_WhenAssemblyNameConfig_CopiesConfigToOutput()
+    public void JJ_CopyConfig_WhenAssemblyNameConfig_CopiesConfigToOutput()
     {
         WriteAssemblyConfig();
         IsFalse(Exists(_appConfigFilePath));
@@ -199,7 +199,7 @@ public class CopyConfigTargetsTestBase : IDisposable
         DotNetTest();
     }
 
-    public virtual void JJ_CopyConfig_WhenTestHostConfig_CopiesConfigToOutput()
+    public void JJ_CopyConfig_WhenTestHostConfig_CopiesConfigToOutput()
     {
         WriteTesthostConfig();
         IsFalse(Exists(_appConfigFilePath));
@@ -216,7 +216,7 @@ public class CopyConfigTargetsTestBase : IDisposable
         DotNetTest();
     }
 
-    public virtual void JJ_CopyConfig_WhenNoConfig_DoesNotCopyConfig()
+    public void JJ_CopyConfig_WhenNoConfig_DoesNotCopyConfig()
     {
         IsFalse(Exists(_appConfigFilePath));
         IsFalse(Exists(_webConfigFilePath));
@@ -234,7 +234,7 @@ public class CopyConfigTargetsTestBase : IDisposable
         //Throws(DotNetTest);
     }
 
-    public virtual void JJ_CopyConfig_WhenAppConfigAndWebConfig_AppConfigWins()
+    public void JJ_CopyConfig_WhenAppConfigAndWebConfig_AppConfigWins()
     {
         WriteAppConfig();
         WriteWebConfig();
@@ -252,7 +252,7 @@ public class CopyConfigTargetsTestBase : IDisposable
         DotNetTest();
     }
 
-    public virtual void JJ_CopyConfig_WhenAppConfigAndTesthostConfig_AppConfigWins()
+    public void JJ_CopyConfig_WhenAppConfigAndTesthostConfig_AppConfigWins()
     {
         WriteAppConfig();
         WriteTesthostConfig();
