@@ -19,7 +19,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Configuration.Core.Tests.Dummy\JJ.Framework.Configuration.Core.Tests.Dummy.csproj" />
     <ProjectReference Include="..\Configuration.Core\JJ.Framework.Configuration.Core.csproj" />
-    <ProjectReference Include="..\Configuration.Core.MSBuild.TestBase\JJ.Framework.Configuration.Core.MSBuild.TestBase.csproj" />
+    <ProjectReference Include="..\Configuration.Core.MSBuild.Tests\JJ.Framework.Configuration.Core.MSBuild.Tests.csproj" />
     <ProjectReference Include="..\Logging.Core\JJ.Framework.Logging.Core.csproj" />
     <ProjectReference Include="..\Testing.Core\JJ.Framework.Testing.Core.csproj" />
   </ItemGroup>

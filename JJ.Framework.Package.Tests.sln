@@ -145,13 +145,13 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Xml.Legacy.Pac
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Xml.Legacy.Package.Tests", "Framework\Xml.Legacy.Package.Tests\JJ.Framework.Xml.Legacy.Package.Tests.csproj", "{8BED0675-05F0-ADF1-9B43-7E3E75944A9B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Core.MSBuild.Package.TestBase", "Framework\Configuration.Core.MSBuild.Package.TestBase\JJ.Framework.Configuration.Core.MSBuild.Package.TestBase.csproj", "{0BA1FF93-2B28-D4BE-B5BD-F60939EF9244}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Core.MSBuild.Package.Tests", "Framework\Configuration.Core.MSBuild.Package.Tests\JJ.Framework.Configuration.Core.MSBuild.Package.Tests.csproj", "{0BA1FF93-2B28-D4BE-B5BD-F60939EF9244}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Core.Package.Tests.Dummy", "Framework\Configuration.Core.Package.Tests.Dummy\JJ.Framework.Configuration.Core.Package.Tests.Dummy.csproj", "{42DE9541-BC14-505C-FDF5-A76F60E05935}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Core.Package.Tests", "Framework\Configuration.Core.Package.Tests\JJ.Framework.Configuration.Core.Package.Tests.csproj", "{10F385EB-8F6B-5F5E-802E-75D176F2AE36}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Legacy.MSBuild.Package.TestBase", "Framework\Configuration.Legacy.MSBuild.Package.TestBase\JJ.Framework.Configuration.Legacy.MSBuild.Package.TestBase.csproj", "{01119B8F-11A8-4472-4EAF-6678E77B66E4}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Legacy.MSBuild.Package.Tests", "Framework\Configuration.Legacy.MSBuild.Package.Tests\JJ.Framework.Configuration.Legacy.MSBuild.Package.Tests.csproj", "{01119B8F-11A8-4472-4EAF-6678E77B66E4}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

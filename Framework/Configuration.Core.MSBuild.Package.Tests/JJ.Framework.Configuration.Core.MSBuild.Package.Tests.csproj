@@ -5,9 +5,9 @@
   </PropertyGroup>
   
   <ItemGroup>
-    <Compile Include="..\Configuration.Core.MSBuild.TestBase\**\*.cs" Link="%(RecursiveDir)%(Filename)%(Extension)" />
-    <Compile Remove="..\Configuration.Core.MSBuild.TestBase\obj\**" />
-    <Compile Remove="..\Configuration.Core.MSBuild.TestBase\bin\**" />
+    <Compile Include="..\Configuration.Core.MSBuild.Tests\**\*.cs" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Remove="..\Configuration.Core.MSBuild.Tests\obj\**" />
+    <Compile Remove="..\Configuration.Core.MSBuild.Tests\bin\**" />
   </ItemGroup>
 
   <ItemGroup>

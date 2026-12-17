@@ -18,7 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Configuration.Core.MSBuild.Package.TestBase\JJ.Framework.Configuration.Core.MSBuild.Package.TestBase.csproj" />
+    <ProjectReference Include="..\Configuration.Core.MSBuild.Package.Tests\JJ.Framework.Configuration.Core.MSBuild.Package.Tests.csproj" />
     <ProjectReference Include="..\Configuration.Core.Package.Tests.Dummy\JJ.Framework.Configuration.Core.Package.Tests.Dummy.csproj" />
   </ItemGroup>
   

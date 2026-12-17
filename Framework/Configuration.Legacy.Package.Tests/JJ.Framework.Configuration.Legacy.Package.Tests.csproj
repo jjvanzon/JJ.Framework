@@ -18,7 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Configuration.Legacy.MSBuild.Package.TestBase\JJ.Framework.Configuration.Legacy.MSBuild.Package.TestBase.csproj" />
+    <ProjectReference Include="..\Configuration.Legacy.MSBuild.Package.Tests\JJ.Framework.Configuration.Legacy.MSBuild.Package.Tests.csproj" />
     <ProjectReference Include="..\Configuration.Legacy.Package.Tests.Dummy\JJ.Framework.Configuration.Legacy.Package.Tests.Dummy.csproj" />
   </ItemGroup>
   

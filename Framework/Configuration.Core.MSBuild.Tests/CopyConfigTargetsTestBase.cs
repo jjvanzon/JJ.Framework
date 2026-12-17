@@ -10,7 +10,7 @@ using static JJ.Framework.Common.Core.EnvironmentHelper;
 using static JJ.Framework.Testing.Core.AssertCore;
 using static JJ.Framework.Common.Legacy.EmbeddedResourceHelper;
 
-namespace JJ.Framework.Configuration.Core.MSBuild.TestBase;
+namespace JJ.Framework.Configuration.Core.MSBuild.Tests;
 
 /// <summary> Integration tests for JJ.Framework.Configuration.Core.MSBuild.targets. </summary>
 public class CopyConfigTargetsTestBase : IDisposable
