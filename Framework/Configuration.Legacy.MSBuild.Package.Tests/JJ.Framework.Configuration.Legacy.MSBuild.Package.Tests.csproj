@@ -6,9 +6,9 @@
   
   <!-- Embed Dummy Project Files for Tests -->
   <ItemGroup>
-    <EmbeddedResource Include="..\Configuration.Legacy.Package.Tests.Dummy\*.cs" Link="TestResources\%(Filename)%(Extension)" />
-    <EmbeddedResource Include="..\Configuration.Legacy.Package.Tests.Dummy\*.config" Link="TestResources\%(Filename)%(Extension)" />
-    <EmbeddedResource Include="..\Configuration.Legacy.Package.Tests.Dummy\JJ.Framework.Configuration.Legacy.Package.Tests.Dummy.csproj" Link="TestResources\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Configuration.Legacy.MSBuild.Package.Tests.Dummy\*.cs" Link="TestResources\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Configuration.Legacy.MSBuild.Package.Tests.Dummy\*.config" Link="TestResources\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Configuration.Legacy.MSBuild.Package.Tests.Dummy\JJ.Framework.Configuration.Legacy.MSBuild.Package.Tests.Dummy.csproj" Link="TestResources\%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
@@ -22,7 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Configuration.Legacy.Package.Tests.Dummy\JJ.Framework.Configuration.Legacy.Package.Tests.Dummy.csproj" />
+    <ProjectReference Include="..\Configuration.Legacy.MSBuild.Package.Tests.Dummy\JJ.Framework.Configuration.Legacy.MSBuild.Package.Tests.Dummy.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,6 +1,6 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace JJ.Framework.Configuration.Legacy.Package.Tests.Dummy;
+namespace JJ.Framework.Configuration.Legacy.MSBuild.Tests.Dummy;
 
 [TestClass]
 public class DummyTests
@@ -23,4 +23,5 @@ public class DummyTests
     }
 
     #endif
+
 }

@@ -25,7 +25,7 @@ public class CopyConfigTargetsTestBase : IDisposable
     private const    string _ncrunchConfigFileName  = "nCrunch.TaskRunner.DotNetCore.20.x64.dll.config";
 
     private const    string _tempSubDir     = "JJ.Framework.Configuration.Legacy.TestRuns";
-    private const    string _tempProjSubDir = "Configuration.Legacy.Tests.Dummy";
+    private const    string _tempProjSubDir = "Configuration.Legacy.MSBuild.Tests.Dummy";
 
     private readonly string _csprojContent;
     private readonly string _dummyCsFileContent;
@@ -230,7 +230,7 @@ public class CopyConfigTargetsTestBase : IDisposable
             IsFalse(Exists(_destAssemblyConfigFilePath));
         #endif
         
-        // TODO: Enable once JJ.Framework.Configuration.Core.Tests.Dummy has an implementation.
+        // TODO: Enable once JJ.Framework.Configuration.Core.MSBuild.Tests.Dummy has an implementation.
         //Throws(DotNetTest);
     }
 

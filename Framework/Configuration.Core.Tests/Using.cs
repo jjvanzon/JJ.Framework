@@ -10,8 +10,8 @@ global using JJ.Framework.Logging.Core.Loggers;
 global using JJ.Framework.Logging.Core.Mappers;
 global using JJ.Framework.Configuration.Core.Tests.Mappings;
 global using JJ.Framework.Configuration.Core.Tests.docs;
-global using JJ.Framework.Configuration.Core.Tests.Dummy;
-global using JJ.Framework.Configuration.Core.Package.Tests.Dummy;
+global using JJ.Framework.Configuration.Core.MSBuild.Tests.Dummy;
+global using JJ.Framework.Configuration.Core.MSBuild.Package.Tests.Dummy;
 global using JJ.Framework.Reflection.Core;
 global using static System.IO.File;
 global using static System.Reflection.Assembly;
@@ -23,5 +23,5 @@ global using static JJ.Framework.Configuration.Core.Tests.Mappings.Interpolation
 global using static JJ.Framework.Configuration.Core.Tests.Mappings.TimeOutActionEnum;
 
 // Compensate for missing namespaces in certain project variants.
-namespace JJ.Framework.Configuration.Core.Tests.Dummy { }
-namespace JJ.Framework.Configuration.Core.Package.Tests.Dummy { }
+namespace JJ.Framework.Configuration.Core.MSBuild.Tests.Dummy { }
+namespace JJ.Framework.Configuration.Core.MSBuild.Package.Tests.Dummy { }

@@ -41,7 +41,7 @@ JJ.Framework.Compilation.Core.Package.TrimTests.csproj:
     <!-- But Trimming only can apply to .NET 5 and onward (we exclude .NET 5 for reasons here. See TargetFrameworks.xml -->
 ```
 
-JJ.Framework.Configuration.Core.Package.Tests.Dummy.csproj:
+JJ.Framework.Configuration.Core.MSBuild.Package.Tests.Dummy.csproj:
 
 ```xml
     <!-- This project is compiled at runtime without the Directory.Build.props that defines the IsNCrunch variable.  -->

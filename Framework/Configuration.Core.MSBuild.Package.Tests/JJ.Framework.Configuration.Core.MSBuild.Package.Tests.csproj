@@ -6,9 +6,9 @@
 
   <!-- Embed Dummy Project Files for Tests -->
   <ItemGroup>
-    <EmbeddedResource Include="..\Configuration.Core.Package.Tests.Dummy\*.cs" Link="TestResources\%(Filename)%(Extension)" />
-    <EmbeddedResource Include="..\Configuration.Core.Package.Tests.Dummy\*.config" Link="TestResources\%(Filename)%(Extension)" />
-    <EmbeddedResource Include="..\Configuration.Core.Package.Tests.Dummy\JJ.Framework.Configuration.Core.Package.Tests.Dummy.csproj" Link="TestResources\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Configuration.Core.MSBuild.Package.Tests.Dummy\*.cs" Link="TestResources\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Configuration.Core.MSBuild.Package.Tests.Dummy\*.config" Link="TestResources\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Configuration.Core.MSBuild.Package.Tests.Dummy\JJ.Framework.Configuration.Core.MSBuild.Package.Tests.Dummy.csproj" Link="TestResources\%(Filename)%(Extension)" />
   </ItemGroup>
   
   <ItemGroup>
@@ -18,7 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Configuration.Core.Package.Tests.Dummy\JJ.Framework.Configuration.Core.Package.Tests.Dummy.csproj" />
+    <ProjectReference Include="..\Configuration.Core.MSBuild.Package.Tests.Dummy\JJ.Framework.Configuration.Core.MSBuild.Package.Tests.Dummy.csproj" />
   </ItemGroup>
 
   <ItemGroup>

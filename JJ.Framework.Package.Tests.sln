@@ -137,7 +137,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Collections.Le
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Common.Legacy.Tests.HelpersEx", "Framework\Common.Legacy.Tests.HelpersEx\JJ.Framework.Common.Legacy.Tests.HelpersEx.csproj", "{65317FFC-F0BF-2CD8-7562-F09C53D1EF50}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Legacy.Package.Tests.Dummy", "Framework\Configuration.Legacy.Package.Tests.Dummy\JJ.Framework.Configuration.Legacy.Package.Tests.Dummy.csproj", "{3CAE486B-597E-862B-22D9-2A0E73F07FAA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Legacy.MSBuild.Package.Tests.Dummy", "Framework\Configuration.Legacy.MSBuild.Package.Tests.Dummy\JJ.Framework.Configuration.Legacy.MSBuild.Package.Tests.Dummy.csproj", "{3CAE486B-597E-862B-22D9-2A0E73F07FAA}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Legacy.Package.Tests", "Framework\Configuration.Legacy.Package.Tests\JJ.Framework.Configuration.Legacy.Package.Tests.csproj", "{9E6D98E5-F927-3C1D-975C-DC314C826775}"
 EndProject
@@ -147,7 +147,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Xml.Legacy.Pac
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Core.MSBuild.Package.Tests", "Framework\Configuration.Core.MSBuild.Package.Tests\JJ.Framework.Configuration.Core.MSBuild.Package.Tests.csproj", "{0BA1FF93-2B28-D4BE-B5BD-F60939EF9244}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Core.Package.Tests.Dummy", "Framework\Configuration.Core.Package.Tests.Dummy\JJ.Framework.Configuration.Core.Package.Tests.Dummy.csproj", "{42DE9541-BC14-505C-FDF5-A76F60E05935}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Core.MSBuild.Package.Tests.Dummy", "Framework\Configuration.Core.MSBuild.Package.Tests.Dummy\JJ.Framework.Configuration.Core.MSBuild.Package.Tests.Dummy.csproj", "{42DE9541-BC14-505C-FDF5-A76F60E05935}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Core.Package.Tests", "Framework\Configuration.Core.Package.Tests\JJ.Framework.Configuration.Core.Package.Tests.csproj", "{10F385EB-8F6B-5F5E-802E-75D176F2AE36}"
 EndProject
