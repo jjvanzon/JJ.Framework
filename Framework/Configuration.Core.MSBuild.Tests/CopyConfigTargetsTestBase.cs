@@ -3,6 +3,7 @@
 // Keep these usings file-scoped (can't be used in .NonSdk project; code file excluded there.
 
 using System.Reflection;
+using JJ.Framework.Common.Legacy;
 using JJ.Framework.Compilation.Core;
 using JJ.Framework.Compilation.Core.Primitives;
 using JJ.Framework.Existence.Core;
@@ -24,8 +25,8 @@ public class CopyConfigTargetsTestBase : IDisposable
     private const    string _testhostConfigFileName = "testhost.dll.config";
     private const    string _ncrunchConfigFileName  = "nCrunch.TaskRunner.DotNetCore.20.x64.dll.config";
 
-    private const    string _tempSubDir     = "JJ.Framework.Configuration.MSBuild.Ex.TestRuns";
-    private const    string _tempProjSubDir = "Configuration.MSBuild.Tests.Dummy";
+    private readonly string _tempProjSubDir;
+    private const    string _targetsSubDir = "Configuration.MSBuild.Ex";
 
     private readonly string _csprojContent;
     private readonly string _dummyCsFileContent;
@@ -36,6 +37,7 @@ public class CopyConfigTargetsTestBase : IDisposable
     private readonly string _testHostConfigContent;
 
     private readonly DotNetOptions _options;
+    private readonly string _tempSubDir;
     private readonly string _tempSolutionDir;
     private readonly string _tempProjDir;
     private readonly string _targetsDir;
@@ -68,9 +70,11 @@ public class CopyConfigTargetsTestBase : IDisposable
         _appConfigContent      = GetResource   (resourceAssembly, "app.config"           );
         _dummyCsFileContent    = GetResource   (resourceAssembly, _dummyCsFileName       );
 
+        _tempSubDir                   = dummyProjectName.CutRight(".Tests.Dummy") + ".TestRuns";
+        _tempProjSubDir               = dummyProjectName.CutLeft("JJ.Framework.");
         _tempSolutionDir              = Path.Combine(Path.GetTempPath(), _tempSubDir, Path.GetRandomFileName().Replace(".", ""));
         _tempProjDir                  = Path.Combine(_tempSolutionDir, _tempProjSubDir);
-        _targetsDir                   = Path.GetFullPath(Path.Combine(_tempProjDir, "..", "Configuration.MSBuild.Ex", "build"));
+        _targetsDir                   = Path.GetFullPath(Path.Combine(_tempProjDir, "..", _targetsSubDir, "build"));
         _csprojFilePath               = Path.Combine(_tempProjDir, _dummyCsprojFileName);
         _targetsFilePath              = Path.Combine(_targetsDir, _targetsFileName);
         _dummyCsFilePath              = Path.Combine(_tempProjDir, _dummyCsFileName);
