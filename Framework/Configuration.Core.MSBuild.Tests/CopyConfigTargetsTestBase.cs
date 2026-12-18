@@ -70,7 +70,7 @@ public class CopyConfigTargetsTestBase : IDisposable
 
         _tempSolutionDir              = Path.Combine(Path.GetTempPath(), _tempSubDir, Path.GetRandomFileName().Replace(".", ""));
         _tempProjDir                  = Path.Combine(_tempSolutionDir, _tempProjSubDir);
-        _targetsDir                   = Path.GetFullPath(Path.Combine(_tempProjDir, "..", "Configuration.Core.MSBuild", "build"));
+        _targetsDir                   = Path.GetFullPath(Path.Combine(_tempProjDir, "..", "Configuration.MSBuild.Ex", "build"));
         _csprojFilePath               = Path.Combine(_tempProjDir, _dummyCsprojFileName);
         _targetsFilePath              = Path.Combine(_targetsDir, _targetsFileName);
         _dummyCsFilePath              = Path.Combine(_tempProjDir, _dummyCsFileName);

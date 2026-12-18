@@ -30,7 +30,7 @@
        auto-imported by every project that installs JJ.Framework.Configuration.Legacy. -->
   <ItemGroup>
     <Content 
-      Include="..\Configuration.Core.MSBuild\build\JJ.Framework.Configuration.MSBuild.Ex.targets"
+      Include="..\Configuration.MSBuild.Ex\build\JJ.Framework.Configuration.MSBuild.Ex.targets"
       Link="build\JJ.Framework.Configuration.Legacy.targets" 
       PackagePath="build\JJ.Framework.Configuration.Legacy.targets" Pack="True" />
   </ItemGroup>

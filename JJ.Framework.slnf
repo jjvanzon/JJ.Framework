@@ -15,7 +15,7 @@
       "Framework\\Compilation.Core\\JJ.Framework.Compilation.Core.csproj",
       "Framework\\Configuration.Core.MSBuild.Tests.Dummy\\JJ.Framework.Configuration.Core.MSBuild.Tests.Dummy.csproj",
       "Framework\\Configuration.Core.MSBuild.Tests\\JJ.Framework.Configuration.Core.MSBuild.Tests.csproj",
-      "Framework\\Configuration.Core.MSBuild\\JJ.Framework.Configuration.Core.MSBuild.csproj",
+      "Framework\\Configuration.MSBuild.Ex\\JJ.Framework.Configuration.MSBuild.Ex.csproj",
       "Framework\\Configuration.Core.Tests\\JJ.Framework.Configuration.Core.Tests.csproj",
       "Framework\\Configuration.Core\\JJ.Framework.Configuration.Core.csproj",
       "Framework\\Configuration.Legacy.MSBuild.Tests.Dummy\\JJ.Framework.Configuration.Legacy.MSBuild.Tests.Dummy.csproj",
