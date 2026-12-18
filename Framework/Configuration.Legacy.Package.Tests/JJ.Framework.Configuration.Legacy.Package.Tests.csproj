@@ -11,16 +11,16 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Configuration.Legacy.MSBuild.Package.Tests\JJ.Framework.Configuration.Legacy.MSBuild.Package.Tests.csproj" />
-    <ProjectReference Include="..\Configuration.Legacy.MSBuild.Package.Tests.Dummy\JJ.Framework.Configuration.Legacy.MSBuild.Package.Tests.Dummy.csproj" />
+    <!--<ProjectReference Include="..\Configuration.Legacy.MSBuild.Package.Tests\JJ.Framework.Configuration.Legacy.MSBuild.Package.Tests.csproj" />-->
+    <!--<ProjectReference Include="..\Configuration.Legacy.MSBuild.Package.Tests.Dummy\JJ.Framework.Configuration.Legacy.MSBuild.Package.Tests.Dummy.csproj" />-->
   </ItemGroup>
-  
+   
   <ItemGroup>
     <PackageReference Include="MSTest" Version="3.6.3" />
     <PackageReference Include="JJ.Framework.Configuration.Legacy" Version="0.262.7811" />
     <PackageReference Include="JJ.Framework.Testing.Legacy" Version="0.262.7811" />
     <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7811" />
-    <PackageReference Include="JJ.Framework.Compilation.Core" Version="5.4.7811-preview" />
+    <!--<PackageReference Include="JJ.Framework.Compilation.Core" Version="5.4.7811-preview" />-->
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="6.0.2" />
   </ItemGroup>
 </Project>
