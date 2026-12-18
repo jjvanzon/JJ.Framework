@@ -1,17 +1,6 @@
 // ReSharper disable PrivateFieldCanBeConvertedToLocalVariable
 
-// Keep these usings file-scoped (can't be used in .NonSdk project; code file excluded there.
-
-using System.Reflection;
-using JJ.Framework.Common.Legacy;
-using JJ.Framework.Compilation.Core;
-using JJ.Framework.Compilation.Core.Primitives;
-using JJ.Framework.Existence.Core;
-using static JJ.Framework.Common.Core.EnvironmentHelper;
-using static JJ.Framework.Testing.Core.AssertCore;
-using static JJ.Framework.Common.Legacy.EmbeddedResourceHelper;
-
-namespace JJ.Framework.Configuration.Core.MSBuild.Tests;
+namespace JJ.Framework.Configuration.MSBuild.Ex;
 
 /// <summary> Integration tests for JJ.Framework.Configuration.MSBuild.Ex.targets. </summary>
 public class CopyConfigTargetsTestBase : IDisposable

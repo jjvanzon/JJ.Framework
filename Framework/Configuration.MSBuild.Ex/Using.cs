@@ -1,0 +1,12 @@
+﻿global using System.Diagnostics;
+global using System.Text.RegularExpressions;
+global using System.Reflection;
+global using JJ.Framework.Common.Legacy;
+global using JJ.Framework.Compilation.Core;
+global using JJ.Framework.Compilation.Core.Primitives;
+global using JJ.Framework.Existence.Core;
+global using static System.IO.File;
+global using static System.Reflection.Assembly;
+global using static JJ.Framework.Compilation.Core.Primitives.DotNetVerbosity;
+global using static JJ.Framework.Testing.Core.AssertCore;
+global using static JJ.Framework.Common.Legacy.EmbeddedResourceHelper;

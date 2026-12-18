@@ -10,19 +10,12 @@
     <EmbeddedResource Include="..\Configuration.Core.MSBuild.Package.Tests.Dummy\*.config" Link="TestResources\%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\Configuration.Core.MSBuild.Package.Tests.Dummy\JJ.Framework.Configuration.Core.MSBuild.Package.Tests.Dummy.csproj" Link="TestResources\%(Filename)%(Extension)" />
   </ItemGroup>
-  
-  <ItemGroup>
-    <Compile Include="..\Configuration.Core.MSBuild.Tests\**\*.cs" Link="%(RecursiveDir)%(Filename)%(Extension)" />
-    <Compile Remove="..\Configuration.Core.MSBuild.Tests\obj\**" />
-    <Compile Remove="..\Configuration.Core.MSBuild.Tests\bin\**" />
-  </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="MSTest" Version="3.6.3" />
-    <PackageReference Include="JJ.Framework.PlatformCompatibility.Core" Version="5.4.7811" />
-    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7811" />
-    <PackageReference Include="JJ.Framework.Compilation.Core" Version="5.4.7811-preview" />
+    <ProjectReference Include="..\Configuration.MSBuild.Ex\JJ.Framework.Configuration.MSBuild.Ex.csproj" />
   </ItemGroup>
- 
-  <Import Project="..\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems" Label="Shared" />
+  
+  <ItemGroup>
+    <PackageReference Include="MSTest" Version="3.6.3" />
+  </ItemGroup>
 </Project>

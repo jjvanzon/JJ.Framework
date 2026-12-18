@@ -1,8 +1,9 @@
 JJ.Framework.Configuration.MSBuild.Ex
 =====================================
 
-Content project for sharing MSBuild scripting, so it can be shipped by both JJ.Framework.Configuration.Core and JJ.Framework.Configuration.Legacy.
+Project for sharing `MSBuild`-related scripting and tests.
 
-Referencing or installing this project as a package does nothing.
+The script file in the `build` folder is directly linked to by multiple client projects.
 
-The script file in this folder is directly linked to by multiple client projects.
+The `CopyConfigTargetsTestBase` class is reused in several test project variants for `JJ.Framework.Configuration.Core` and `JJ.Framework.Configuration.Legacy`.
+

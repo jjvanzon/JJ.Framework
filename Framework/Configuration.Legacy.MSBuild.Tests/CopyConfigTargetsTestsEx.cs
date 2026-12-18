@@ -1,9 +1,9 @@
-namespace JJ.Framework.Configuration.Legacy.Tests;
+namespace JJ.Framework.Configuration.Legacy.MSBuild.Tests;
 
 [TestClass]
 public class CopyConfigTargetsTestsEx : IDisposable
 {
-    private readonly CopyConfigTargetsTestBase _base = new(typeof(CopyConfigTargetsTestsEx).GetAssemblyName() + ".Dummy");
+    private readonly CopyConfigTargetsTestBase _base = new(typeof(CopyConfigTargetsTestsEx).Namespace + ".Dummy");
     
     public void Dispose() => _base?.Dispose();
 

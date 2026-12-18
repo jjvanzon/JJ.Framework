@@ -12,21 +12,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Include="..\Configuration.Core.MSBuild.Tests\**\*.cs" Link="%(RecursiveDir)%(Filename)%(Extension)" />
-    <Compile Remove="..\Configuration.Core.MSBuild.Tests\CopyConfigTargetsTestsCore.cs" />
-    <Compile Remove="..\Configuration.Core.MSBuild.Tests\obj\**" />
-    <Compile Remove="..\Configuration.Core.MSBuild.Tests\bin\**" />
-    <Compile Include="..\Configuration.Legacy.MSBuild.Tests\**\*.cs" Link="%(RecursiveDir)%(Filename)%(Extension)" />
-    <Compile Remove="..\Configuration.Legacy.MSBuild.Tests\obj\**" />
-    <Compile Remove="..\Configuration.Legacy.MSBuild.Tests\bin\**" />
+    <ProjectReference Include="..\Configuration.MSBuild.Ex\JJ.Framework.Configuration.MSBuild.Ex.csproj" />
   </ItemGroup>
-
+  
   <ItemGroup>
     <PackageReference Include="MSTest" Version="3.6.3" />
-    <PackageReference Include="JJ.Framework.PlatformCompatibility.Core" Version="5.4.7811" />
-    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7811" />
-    <PackageReference Include="JJ.Framework.Compilation.Core" Version="5.4.7811-preview" />
   </ItemGroup>
-
-  <Import Project="..\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems" Label="Shared" />
 </Project>
