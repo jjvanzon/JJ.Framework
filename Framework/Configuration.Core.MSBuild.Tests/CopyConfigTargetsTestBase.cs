@@ -12,20 +12,20 @@ using static JJ.Framework.Common.Legacy.EmbeddedResourceHelper;
 
 namespace JJ.Framework.Configuration.Core.MSBuild.Tests;
 
-/// <summary> Integration tests for JJ.Framework.Configuration.Core.MSBuild.targets. </summary>
+/// <summary> Integration tests for JJ.Framework.Configuration.MSBuild.Ex.targets. </summary>
 public class CopyConfigTargetsTestBase : IDisposable
 {
     private const int BuildTimeOutSec = 240;
 
     private readonly string _dummyCsprojFileName;
     private readonly string _assemblyConfigFileName;
-    private const    string _targetsFileName        = "JJ.Framework.Configuration.Core.MSBuild.targets";
+    private const    string _targetsFileName        = "JJ.Framework.Configuration.MSBuild.Ex.targets";
     private const    string _dummyCsFileName        = "DummyTests.cs";
     private const    string _testhostConfigFileName = "testhost.dll.config";
     private const    string _ncrunchConfigFileName  = "nCrunch.TaskRunner.DotNetCore.20.x64.dll.config";
 
-    private const    string _tempSubDir     = "JJ.Framework.Configuration.Legacy.TestRuns";
-    private const    string _tempProjSubDir = "Configuration.Legacy.MSBuild.Tests.Dummy";
+    private const    string _tempSubDir     = "JJ.Framework.Configuration.MSBuild.Ex.TestRuns";
+    private const    string _tempProjSubDir = "Configuration.MSBuild.Tests.Dummy";
 
     private readonly string _csprojContent;
     private readonly string _dummyCsFileContent;
