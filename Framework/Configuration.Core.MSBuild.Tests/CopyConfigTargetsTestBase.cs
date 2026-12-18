@@ -71,7 +71,7 @@ public class CopyConfigTargetsTestBase : IDisposable
         _dummyCsFileContent    = GetResource   (resourceAssembly, _dummyCsFileName       );
 
         _tempSubDir                   = dummyProjectName.CutRight(".Tests.Dummy") + ".TestRuns";
-        _tempProjSubDir               = dummyProjectName.CutLeft("JJ.Framework.");
+        _tempProjSubDir               = "DummyProj";
         _tempSolutionDir              = Path.Combine(Path.GetTempPath(), _tempSubDir, Path.GetRandomFileName().Replace(".", ""));
         _tempProjDir                  = Path.Combine(_tempSolutionDir, _tempProjSubDir);
         _targetsDir                   = Path.GetFullPath(Path.Combine(_tempProjDir, "..", _targetsSubDir, "build"));
