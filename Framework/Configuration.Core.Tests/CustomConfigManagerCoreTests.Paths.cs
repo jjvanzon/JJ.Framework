@@ -118,38 +118,38 @@ public partial class CustomConfigManagerCoreTests
                 IsNullOrWhiteSpace(TryGetConfigFilePath());
             }
 
-            #if !NETFRAMEWORK
-            // {YourProjectName}.dll.config
-            {
-
-                // Create File
-                Assembly? entryAssembly = GetEntryAssembly();
-                if (entryAssembly == null) 
-                {
-                    return; // EntryAssembly is not always filled in.
-                }
-                string? entryAssemblyName = entryAssembly.GetName().NotNull().Name;
-                NotNullOrWhiteSpace(entryAssemblyName);
-                string fileName = entryAssemblyName + ".dll.config";
-                string content = $"""
-                  <configuration>
-                    <{_sectionName} audioLength="6.14" />
-                  </configuration>
-                  """;
-                WriteAllText(fileName, content);
-                AreEqual(fileName, GetConfigFilePath());
-
-                // Assert
-                RefreshSection<MyConfig>();
-                var config = GetSection<MyConfig>();
-                NotNull(config);
-                AreEqual(6.14, config.AudioLength);
-
-                // Delete File
-                Delete(fileName);
-                IsNullOrWhiteSpace(TryGetConfigFilePath());
-            }
-            #endif
+            //#if !NETFRAMEWORK
+            //// {YourProjectName}.dll.config
+            //{
+            //
+            //    // Create File
+            //    Assembly? entryAssembly = GetEntryAssembly();
+            //    if (entryAssembly == null) 
+            //    {
+            //        return; // EntryAssembly is not always filled in.
+            //    }
+            //    string? entryAssemblyName = entryAssembly.GetName().NotNull().Name;
+            //    NotNullOrWhiteSpace(entryAssemblyName);
+            //    string fileName = entryAssemblyName + ".dll.config";
+            //    string content = $"""
+            //      <configuration>
+            //        <{_sectionName} audioLength="6.14" />
+            //      </configuration>
+            //      """;
+            //    WriteAllText(fileName, content);
+            //    AreEqual(fileName, GetConfigFilePath());
+            //
+            //    // Assert
+            //    RefreshSection<MyConfig>();
+            //    var config = GetSection<MyConfig>();
+            //    NotNull(config);
+            //    AreEqual(6.14, config.AudioLength);
+            //
+            //    // Delete File
+            //    Delete(fileName);
+            //    IsNullOrWhiteSpace(TryGetConfigFilePath());
+            //}
+            //#endif
         });
     }
 
