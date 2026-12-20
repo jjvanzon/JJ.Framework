@@ -7,13 +7,13 @@ public class CopyConfigTargetsTestsCore : IDisposable
     
     public void Dispose() => _base?.Dispose();
 
-    [TestMethod]
-    public void JJ_CopyConfig_WhenAppConfig_CopiesConfigToOutput() 
-       => _base.JJ_CopyConfig_WhenAppConfig_CopiesConfigToOutput();
+    //[TestMethod]
+    //public void JJ_CopyConfig_WhenAppConfig_CopiesConfigToOutput() 
+    //   => _base.JJ_CopyConfig_WhenAppConfig_CopiesConfigToOutput();
 
-    [TestMethod]
-    public void JJ_CopyConfig_WhenWebConfig_CopiesConfigToOutput() 
-       => _base.JJ_CopyConfig_WhenWebConfig_CopiesConfigToOutput();
+    //[TestMethod]
+    //public void JJ_CopyConfig_WhenWebConfig_CopiesConfigToOutput() 
+    //   => _base.JJ_CopyConfig_WhenWebConfig_CopiesConfigToOutput();
 
     [TestMethod]
     public void JJ_CopyConfig_WhenAssemblyNameConfig_CopiesConfigToOutput() 

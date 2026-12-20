@@ -24,53 +24,53 @@ public partial class CustomConfigManagerCoreTests
             }
 
             // app.config
-            {
-                // Create File
-                const string fileName = "app.config";
-                string content = $"""
-                  <configuration>
-                    <{_sectionName} audioLength="3.14" />
-                  </configuration>
-                  """;
-                WriteAllText(fileName, content);
-                AreEqual(fileName, GetConfigFilePath());
-
-                // Assert
-                var config = GetSection<MyConfig>();
-                NotNull(config);
-                AreEqual(3.14, config.AudioLength);
-
-                // Delete file
-                Delete(fileName);
-                IsNullOrWhiteSpace(TryGetConfigFilePath());
-            }
+            //{
+            //    // Create File
+            //    const string fileName = "app.config";
+            //    string content = $"""
+            //      <configuration>
+            //        <{_sectionName} audioLength="3.14" />
+            //      </configuration>
+            //      """;
+            //    WriteAllText(fileName, content);
+            //    AreEqual(fileName, GetConfigFilePath());
+            //
+            //    // Assert
+            //    var config = GetSection<MyConfig>();
+            //    NotNull(config);
+            //    AreEqual(3.14, config.AudioLength);
+            //
+            //    // Delete file
+            //    Delete(fileName);
+            //    IsNullOrWhiteSpace(TryGetConfigFilePath());
+            //}
 
             // web.config
-            {
-                // Create File
-                const string fileName = "web.config";
-                string content = $"""
-                  <configuration>
-                    <{_sectionName} audioLength="4.14" />
-                  </configuration>
-                  """;
-                WriteAllText(fileName, content);
-                AreEqual(fileName, GetConfigFilePath());
-
-                // State cached
-                var config = GetSection<MyConfig>();
-                AreEqual(3.14, config.AudioLength);
-
-                // Until RefreshSection
-                RefreshSection<MyConfig>();
-                config = GetSection<MyConfig>();
-                NotNull(config);
-                AreEqual(4.14, config.AudioLength);
-
-                // Delete File
-                Delete(fileName);
-                IsNullOrWhiteSpace(TryGetConfigFilePath());
-            }
+            //{
+            //    // Create File
+            //    const string fileName = "web.config";
+            //    string content = $"""
+            //      <configuration>
+            //        <{_sectionName} audioLength="4.14" />
+            //      </configuration>
+            //      """;
+            //    WriteAllText(fileName, content);
+            //    AreEqual(fileName, GetConfigFilePath());
+            //
+            //    // State cached
+            //    var config = GetSection<MyConfig>();
+            //    AreEqual(3.14, config.AudioLength);
+            //
+            //    // Until RefreshSection
+            //    RefreshSection<MyConfig>();
+            //    config = GetSection<MyConfig>();
+            //    NotNull(config);
+            //    AreEqual(4.14, config.AudioLength);
+            //
+            //    // Delete File
+            //    Delete(fileName);
+            //    IsNullOrWhiteSpace(TryGetConfigFilePath());
+            //}
 
             // testhost.dll.config
             {

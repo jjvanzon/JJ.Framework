@@ -44,9 +44,11 @@
   <Project Path="Framework/Configuration.Core.MSBuild.Tests/JJ.Framework.Configuration.Core.MSBuild.Tests.csproj" />
   <Project Path="Framework/Configuration.Core.MSBuild.Package.Tests.Dummy/JJ.Framework.Configuration.Core.MSBuild.Package.Tests.Dummy.csproj" />
   <Project Path="Framework/Configuration.Core.Package.Tests.AppConfig/JJ.Framework.Configuration.Core.Package.Tests.AppConfig.csproj" />
+  <Project Path="Framework/Configuration.Core.Package.Tests.WebConfig/JJ.Framework.Configuration.Core.Package.Tests.WebConfig.csproj" />
   <Project Path="Framework/Configuration.Core.Package.Tests/JJ.Framework.Configuration.Core.Package.Tests.csproj" />
   <Project Path="Framework/Configuration.Core.MSBuild.Tests.Dummy/JJ.Framework.Configuration.Core.MSBuild.Tests.Dummy.csproj" />
   <Project Path="Framework/Configuration.Core.Tests.AppConfig/JJ.Framework.Configuration.Core.Tests.AppConfig.csproj" />
+  <Project Path="Framework/Configuration.Core.Tests.WebConfig/JJ.Framework.Configuration.Core.Tests.WebConfig.csproj" />
   <Project Path="Framework/Configuration.Core.Tests/JJ.Framework.Configuration.Core.Tests.csproj" />
   <Project Path="Framework/Configuration.Core/JJ.Framework.Configuration.Core.csproj" />
   <Project Path="Framework/Configuration.Legacy.MSBuild.Package.Tests/JJ.Framework.Configuration.Legacy.MSBuild.Package.Tests.csproj" />
