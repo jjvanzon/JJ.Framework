@@ -124,7 +124,10 @@ public partial class CustomConfigManagerCoreTests
 
                 // Create File
                 Assembly? entryAssembly = GetEntryAssembly();
-                if (entryAssembly == null) return; // EntryAssembly is not always filled in.
+                if (entryAssembly == null) 
+                {
+                    return; // EntryAssembly is not always filled in.
+                }
                 string? entryAssemblyName = entryAssembly.GetName().NotNull().Name;
                 NotNullOrWhiteSpace(entryAssemblyName);
                 string fileName = entryAssemblyName + ".dll.config";
