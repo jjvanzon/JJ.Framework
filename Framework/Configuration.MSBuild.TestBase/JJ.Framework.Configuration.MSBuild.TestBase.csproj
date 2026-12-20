@@ -5,8 +5,8 @@
   </PropertyGroup>
   
   <ItemGroup>
-    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7811" />
-    <PackageReference Include="JJ.Framework.Compilation.Core" Version="5.4.7811-preview" />
+    <ProjectReference Include="..\Compilation.Core\JJ.Framework.Compilation.Core.csproj" />
+    <ProjectReference Include="..\Testing.Core\JJ.Framework.Testing.Core.csproj" />
   </ItemGroup>
 
   <Import Project="..\PlatformCompatibility.Core.SharedProject\JJ.Framework.PlatformCompatibility.Core.SharedProject.projitems" Label="Shared" />
