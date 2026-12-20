@@ -54,15 +54,17 @@ internal static class ConfigResolver
 
     public static Exception NewNotFoundException(string sectionName, string source)
     {
-        return new Exception($"Config section '{sectionName}' not found in {source}.");
+        return new Exception(
+            $"Config section '{sectionName}' not found in {source}. " +
+            "(Only a direct child element under the root is supported.)");
     }
 
     public static Exception NewNotFoundException(string sectionName)
     {
-        return new Exception(
-            $"Config section '{sectionName}' not found in any of the files: " +
-            $"{FormatSupportedFilePaths()} " +
-            $"in folder: {CurrentDirectory}");
+        string source = $"any of the files: {FormatSupportedFilePaths()} " +
+                        $"in folder: {CurrentDirectory}";
+
+        return NewNotFoundException(sectionName, source);
     }
 
     /// <summary> {YourProjectName}.dll.config </summary>
