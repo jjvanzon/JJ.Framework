@@ -5,7 +5,7 @@ public class AppConfigTests
 {
     // HACK: Read AppSettings by tapping into (flexible) GetSection behavior.
     // TODO: Use built-in support for AppSettings from Configuration.Core once it's finished.
-        
+    
     private class ConfigRoot
     {
         [XmlArrayItem("add")]
@@ -19,14 +19,13 @@ public class AppConfigTests
     }
 
     [TestMethod]
-    public void DummyTest()
+    public void Test_CustomConfigManagerCore_ConfigFileLocation_AppConfig()
     {
-        ConfigRoot config = CustomConfigManagerCore.GetSection<ConfigRoot>("configuration");
-        Assert.IsNotNull(config);
-        Assert.IsNotNull(config.AppSettings);
-        Assert.AreEqual(1, config.AppSettings.Length);
-        string value = config.AppSettings[0].Value;
-        Assert.IsFalse(string.IsNullOrWhiteSpace(value));
-        Assert.AreEqual("app.config", value);
+        var config = CustomConfigManagerCore.GetSection<ConfigRoot>("configuration");
+        NotNull            (              config);
+        NotNull            (              config.AppSettings);
+        AreEqual           (1,            config.AppSettings.Length);
+        NotNullOrWhiteSpace(              config.AppSettings[0].Value);
+        AreEqual           ("app.config", config.AppSettings[0].Value);
    }
 }
