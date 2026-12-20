@@ -1,3 +1,5 @@
+using JJ.Framework.Existence.Core;
+
 namespace JJ.Framework.Configuration.Core.Tests.AppConfig;
 
 [TestClass]
@@ -18,14 +20,20 @@ public class AppConfigTests
         [XmlAttribute] public string Value { get; set; } = "";
     }
 
+    private static class AppSettings
+    {
+        public static string Get(string name)
+        {
+            var config = CustomConfigManagerCore.GetSection<ConfigRoot>("configuration");
+            AppSetting? setting = config.AppSettings.FirstOrDefault(appSetting => appSetting.Key.Is(name));
+            if (setting == null) return "";
+            return setting.Value;
+        }
+    }
+
     [TestMethod]
     public void Test_CustomConfigManagerCore_ConfigFileLocation_AppConfig()
     {
-        var config = CustomConfigManagerCore.GetSection<ConfigRoot>("configuration");
-        NotNull            (              config);
-        NotNull            (              config.AppSettings);
-        AreEqual           (1,            config.AppSettings.Length);
-        NotNullOrWhiteSpace(              config.AppSettings[0].Value);
-        AreEqual           ("app.config", config.AppSettings[0].Value);
+        AreEqual("app.config", AppSettings.Get("SourceFileName"));
    }
 }
