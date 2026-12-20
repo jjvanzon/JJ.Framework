@@ -9,7 +9,7 @@ public class DummyTests
     public void DummyTest()
     {
         // TODO: Add code specific for Configuration.Core once it supports AppSettings
-        //string? name = System.Configuration.ConfigurationManager.AppSettings.Get("SourceFileName");
+        //string? name = System.Configuration.ConfigurationManager.AppSettings.Get("SourceConfigFile");
         //Assert.IsNotNull(name);
     }
 }

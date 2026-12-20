@@ -9,7 +9,7 @@ public class DummyTests
     public void DummyTest()
     {
         // TODO: Implement when AppSettings<T> is supported in JJ.Framework.Configuration.Core.
-        //string? name = System.Configuration.ConfigurationManager.AppSettings.Get("SourceFileName");
+        //string? name = System.Configuration.ConfigurationManager.AppSettings.Get("SourceConfigFile");
         //Assert.IsNotNull(name);
     }
 

@@ -6,6 +6,6 @@ public class AppConfigTests
     [TestMethod]
     public void Test_CustomConfigManagerCore_ConfigFileLocation_AppConfig()
     {
-        AreEqual("app.config", CustomConfigManagerCore.AppSettings.Get("SourceFileName"));
+        AreEqual("app.config", CustomConfigManagerCore.AppSettings.Get("SourceConfigFile"));
    }
 }

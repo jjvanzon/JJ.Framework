@@ -6,7 +6,7 @@ public class WebConfigTests
     [TestMethod]
     public void Test_CustomConfigManagerCore_ConfigFileLocation_DllConfig()
     {
-        AreEqual("JJ.Framework.Configuration.Core.Tests.DllConfig.dll.config", CustomConfigManagerCore.AppSettings.Get("SourceFileName"));
+        AreEqual(".dll.config", CustomConfigManagerCore.AppSettings.Get("SourceConfigFile"));
     }
 
     #if !NETFRAMEWORK

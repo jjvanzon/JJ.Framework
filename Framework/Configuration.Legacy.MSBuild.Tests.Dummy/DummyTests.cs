@@ -18,7 +18,7 @@ public class DummyTests
     [TestMethod]
     public void DummyTest()
     {
-        string? name = System.Configuration.ConfigurationManager.AppSettings.Get("SourceFileName");
+        string? name = System.Configuration.ConfigurationManager.AppSettings.Get("SourceConfigFile");
         Assert.IsNotNull(name);
     }
 
