@@ -9,11 +9,12 @@
     <EmbeddedResource Include="..\Configuration.Core.MSBuild.Tests.Dummy\*.cs" Link="TestResources\%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\Configuration.Core.MSBuild.Tests.Dummy\*.config" Link="TestResources\%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\Configuration.Core.MSBuild.Tests.Dummy\JJ.Framework.Configuration.Core.MSBuild.Tests.Dummy.csproj" Link="TestResources\%(Filename)%(Extension)" />
-    <EmbeddedResource Include="..\Configuration.MSBuild.Ex\build\JJ.Framework.Configuration.MSBuild.Ex.targets" Link="TestResources\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Configuration.MSBuild\build\JJ.Framework.Configuration.MSBuild.targets" Link="TestResources\%(Filename)%(Extension)" />
   </ItemGroup>
   
   <ItemGroup>
-    <ProjectReference Include="..\Configuration.MSBuild.Ex\JJ.Framework.Configuration.MSBuild.Ex.csproj" />
+    <ProjectReference Include="..\Configuration.MSBuild\JJ.Framework.Configuration.MSBuild.csproj" />
+    <ProjectReference Include="..\Configuration.MSBuild.TestBase\JJ.Framework.Configuration.MSBuild.TestBase.csproj" />
   </ItemGroup>
  
   <ItemGroup>

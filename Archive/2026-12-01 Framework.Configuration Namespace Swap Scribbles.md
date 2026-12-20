@@ -9,7 +9,7 @@
     <NoWarn>$(NoWarn);IDE0130</NoWarn>
   </PropertyGroup>
 
-<EmbeddedResource Include="..\Configuration.Legacy.MSBuild.Tests.Dummy\JJ.Framework.Configuration.Legacy.MSBuild.Tests.Dummy.csproj" Link="TestResources\JJ.Framework.Configuration.MSBuild.Tests.Dummy.csproj" />
+<EmbeddedResource Include="..\Configuration.Legacy.MSBuild.Tests.Dummy\JJ.Framework.Configuration.Legacy.MSBuild.Tests.Dummy.csproj" Link="TestResources\JJ.Framework.Configuration.MSBuild.TestBase.Dummy.csproj" />
 
   
   <!-- Manage Legacy code namespace expectations -->
@@ -22,7 +22,7 @@
     <NoWarn>$(NoWarn);IDE0130</NoWarn>
   </PropertyGroup>
 
-    <EmbeddedResource Include="..\Configuration.Legacy.MSBuild.Package.Tests.Dummy\JJ.Framework.Configuration.Legacy.MSBuild.Package.Tests.Dummy.csproj" Link="TestResources\JJ.Framework.Configuration.MSBuild.Tests.Dummy.csproj" />
+    <EmbeddedResource Include="..\Configuration.Legacy.MSBuild.Package.Tests.Dummy\JJ.Framework.Configuration.Legacy.MSBuild.Package.Tests.Dummy.csproj" Link="TestResources\JJ.Framework.Configuration.MSBuild.TestBase.Dummy.csproj" />
 
 
       

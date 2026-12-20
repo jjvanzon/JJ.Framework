@@ -12,7 +12,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Configuration.MSBuild.Ex\JJ.Framework.Configuration.MSBuild.Ex.csproj" />
+    <ProjectReference Include="..\Configuration.MSBuild\JJ.Framework.Configuration.MSBuild.csproj" />
+    <ProjectReference Include="..\Configuration.MSBuild.TestBase\JJ.Framework.Configuration.MSBuild.TestBase.csproj" />
   </ItemGroup>
   
   <ItemGroup>

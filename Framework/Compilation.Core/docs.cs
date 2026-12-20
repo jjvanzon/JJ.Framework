@@ -53,7 +53,7 @@ public struct _rebuild;
 /// <summary>
 /// Runs the MSBuild command directly on a project file.
 /// This differs from the Build command, using (legacy) parameterization
-/// and behavior from msbuild.exe.
+/// and behavior from MSBuild.exe.
 /// </summary>
 /// <inheritdoc cref="_dotnetcommand" />
 public struct _msbuild;
@@ -61,7 +61,7 @@ public struct _msbuild;
 /// <summary>
 /// Runs the MSBuild command to rebuild a project file (clean + build).
 /// This differs from the Rebuild comman using (legacy) parameterization 
-/// and behavior from from msbuild.exe.
+/// and behavior from from MSBuild.exe.
 /// </summary>
 /// <inheritdoc cref="_dotnetcommand" />
 public struct _msrebuild;

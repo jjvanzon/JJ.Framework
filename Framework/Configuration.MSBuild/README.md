@@ -1,4 +1,4 @@
-JJ.Framework.Configuration.MSBuild.Ex
+JJ.Framework.Configuration.MSBuild
 =====================================
 
 Project for sharing `MSBuild`-related scripting and tests.
