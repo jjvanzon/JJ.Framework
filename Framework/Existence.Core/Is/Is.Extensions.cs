@@ -1,4 +1,5 @@
 ﻿// ReSharper disable MethodOverloadWithOptionalParameter
+#pragma warning disable IDE0060 // Unused parameter
 namespace JJ.Framework.Existence.Core;
 
 /// <inheritdoc cref="_is" />

@@ -13,6 +13,11 @@ public static class CustomConfigManagerCore
     private static readonly Dictionary<string, object> _cache = new();
     private static readonly Lock _lock = new();
 
+    #region Classic AppSettings
+    /// <inheritdoc cref="_appsettings" />
+    public static readonly AppSettings AppSettings = new();
+    #endregion
+
     #region Resolve Config File
     /// <inheritdoc cref="_supportedconfigfilepaths" />
     public static IList<string> SupportedConfigFilePaths

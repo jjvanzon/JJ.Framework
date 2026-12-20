@@ -14,4 +14,8 @@
 
         NotNullOrWhiteSpace(sourceFileName);
 
+    // HACK: Read AppSettings by tapping into (flexible) GetSection behavior.
+    // TODO: Use built-in support for AppSettings from Configuration.Core once it's finished.
+
+
 ```

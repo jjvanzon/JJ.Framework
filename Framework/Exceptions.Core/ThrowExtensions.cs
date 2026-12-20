@@ -1,4 +1,5 @@
-﻿namespace JJ.Framework.Exceptions.Core;
+﻿#pragma warning disable IDE0060 // Unused parameter
+namespace JJ.Framework.Exceptions.Core;
 
 public static class ThrowExtensions
 {

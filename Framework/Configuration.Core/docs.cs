@@ -5,6 +5,12 @@
 namespace JJ.Framework.Configuration.Core.docs;
 
 /// <summary>
+/// Incomplete replacement for classic System.Configuration AppSettings.
+/// Only supports the Get method, no writing.
+/// </summary>
+public struct _appsettings;
+
+/// <summary>
 /// <para>
 /// Provides <c>System.Configuration</c>-like behavior,
 /// so we can use <c>XML</c> configs like we're used to,
@@ -18,6 +24,38 @@ namespace JJ.Framework.Configuration.Core.docs;
 /// </para>
 /// </summary>
 public struct _customconfigmanagercore;
+
+/// <summary>
+/// <para>
+/// Gets an <c>appSetting</c> from the configuration file.
+/// </para>
+/// 
+/// <para>
+/// File is expected to be located next to the <c>exe</c> or entry-point <c>dll</c>.
+/// </para>
+/// 
+/// <para>
+/// Supported config file names: <c>app.config | web.config | {YourProjectName}.dll.config | 
+/// testhost.dll.config | nCrunch.TaskRunner.DotNetCore.20.x64.dll.config</c>
+/// </para>
+/// 
+/// <para>
+/// A custom file name or location can be added using <c>CustomConfigManagerCore.SupportedConfigFilePaths.Add(...)</c>.
+/// </para>
+/// 
+/// <para>
+/// Example of config file content:
+/// </para>
+/// <code>
+/// &lt;?xml version="1.0" encoding="utf-8"?&gt;
+/// &lt;configuration&gt;
+///   &lt;appSettings&gt;
+///     &lt;add key="MySetting" value="10" /&gt;
+///   &lt;/appSettings&gt;
+/// &lt;/configuration&gt;
+/// </code>
+/// </summary>
+public struct _get;
 
 /// <summary>
 /// <para>
