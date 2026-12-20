@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Configuration.MSBuild.TestBase\JJ.Framework.Configuration.MSBuild.TestBase.csproj" />
+    <ProjectReference Include="..\Configuration.MSBuild.Package.TestBase\JJ.Framework.Configuration.MSBuild.Package.TestBase.csproj" />
   </ItemGroup>
   
   <ItemGroup>

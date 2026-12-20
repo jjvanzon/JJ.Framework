@@ -5,6 +5,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Include="..\Common.Core.Tests\**\*.cs" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Remove="..\Common.Core.Tests\obj\**" />
+    <Compile Remove="..\Common.Core.Tests\bin\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="JJ.Framework.Common.Core" Version="5.4.7774" />
     <PackageReference Include="JJ.Framework.Common.Legacy" Version="0.262.7774" />
     <PackageReference Include="JJ.Framework.IO.Core" Version="5.4.7774" />
@@ -15,10 +21,4 @@
   </ItemGroup>
 
   <Import Project="..\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems" Label="Shared" />
-
-  <ItemGroup>
-    <Compile Include="..\Common.Core.Tests\**\*.cs" Link="%(RecursiveDir)%(Filename)%(Extension)" />
-    <Compile Remove="..\Common.Core.Tests\obj\**" />
-    <Compile Remove="..\Common.Core.Tests\bin\**" />
-  </ItemGroup>
 </Project>
