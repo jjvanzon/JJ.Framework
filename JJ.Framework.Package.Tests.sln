@@ -157,6 +157,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.MSBuild.Package.TestBase", "Framework\Configuration.MSBuild.Package.TestBase\JJ.Framework.Configuration.MSBuild.Package.TestBase.csproj", "{E6CDD126-E182-8B0A-7293-9BC3A72EB2DC}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Core.Package.Tests.AppConfig", "Framework\Configuration.Core.Package.Tests.AppConfig\JJ.Framework.Configuration.Core.Package.Tests.AppConfig.csproj", "{2F1E1436-F083-7D7C-54C3-60E37DEA46F1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -947,6 +949,18 @@ Global
 		{E6CDD126-E182-8B0A-7293-9BC3A72EB2DC}.Release|x64.Build.0 = Release|Any CPU
 		{E6CDD126-E182-8B0A-7293-9BC3A72EB2DC}.Release|x86.ActiveCfg = Release|Any CPU
 		{E6CDD126-E182-8B0A-7293-9BC3A72EB2DC}.Release|x86.Build.0 = Release|Any CPU
+		{2F1E1436-F083-7D7C-54C3-60E37DEA46F1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2F1E1436-F083-7D7C-54C3-60E37DEA46F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2F1E1436-F083-7D7C-54C3-60E37DEA46F1}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{2F1E1436-F083-7D7C-54C3-60E37DEA46F1}.Debug|x64.Build.0 = Debug|Any CPU
+		{2F1E1436-F083-7D7C-54C3-60E37DEA46F1}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{2F1E1436-F083-7D7C-54C3-60E37DEA46F1}.Debug|x86.Build.0 = Debug|Any CPU
+		{2F1E1436-F083-7D7C-54C3-60E37DEA46F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2F1E1436-F083-7D7C-54C3-60E37DEA46F1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2F1E1436-F083-7D7C-54C3-60E37DEA46F1}.Release|x64.ActiveCfg = Release|Any CPU
+		{2F1E1436-F083-7D7C-54C3-60E37DEA46F1}.Release|x64.Build.0 = Release|Any CPU
+		{2F1E1436-F083-7D7C-54C3-60E37DEA46F1}.Release|x86.ActiveCfg = Release|Any CPU
+		{2F1E1436-F083-7D7C-54C3-60E37DEA46F1}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -966,6 +980,7 @@ Global
 		Framework\PlatformCompatibility.Core.SharedProject\JJ.Framework.PlatformCompatibility.Core.SharedProject.projitems*{25d8caa2-ae3f-cf4b-8146-270a23a9f6dc}*SharedItemsImports = 5
 		Framework\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems*{25d8caa2-ae3f-cf4b-8146-270a23a9f6dc}*SharedItemsImports = 5
 		Framework\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems*{2a91a63d-fea5-56b2-5982-c6005e1cae1e}*SharedItemsImports = 5
+		Framework\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems*{2f1e1436-f083-7d7c-54c3-60e37dea46f1}*SharedItemsImports = 5
 		Framework\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems*{2f40987d-dd95-159a-f6b1-5c32f4cbf021}*SharedItemsImports = 5
 		Framework\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems*{3f6b8725-08d2-c6d1-67a1-ff1c2284a7a0}*SharedItemsImports = 5
 		Framework\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems*{43ef981b-37eb-b529-4527-f5552ab2e092}*SharedItemsImports = 5
