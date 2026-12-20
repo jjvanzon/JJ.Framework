@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Version>5.4.0</Version>
-    <TargetFrameworks>netstandard2.0;netstandard2.1;net48</TargetFrameworks> <!-- Low range for Build scripting. NCrunch picks wrong .NET STandard version for .NET 4.8 -->
+    <TargetFrameworks>netstandard2.0</TargetFrameworks> <!-- 1 TargetFramework for content project. -->
     <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
   </PropertyGroup>
 </Project>
