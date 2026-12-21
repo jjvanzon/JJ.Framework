@@ -1,10 +1,10 @@
 namespace JJ.Framework.Configuration.Core.Tests.DllConfig;
 
 [TestClass]
-public class DllConfigTestsCore
+public class DllConfigFileLocationCoreTests
 {
     [TestMethod]
-    public void Test_CustomConfigManagerCore_ConfigFileLocation_DllConfig()
+    public void Test_CustomConfigManagerCore_DllConfigFileLocation()
     {
         AreEqual(".dll.config", CustomConfigManagerCore.AppSettings.Get("SourceConfigFile"));
     }
@@ -12,7 +12,7 @@ public class DllConfigTestsCore
     #if !NETFRAMEWORK
 
     [TestMethod]
-    public void Test_CustomConfigManagerCore_ConfigFileLocation_DllConfig_NameMatchesEntryAssemblyName()
+    public void Test_CustomConfigManagerCore_DllConfigFileLocation_NameMatchesEntryAssemblyName()
     {
         string expectedFileName = GetExpectedConfigFileName();
         AreEqual(expectedFileName, CustomConfigManagerCore.GetConfigFilePath());

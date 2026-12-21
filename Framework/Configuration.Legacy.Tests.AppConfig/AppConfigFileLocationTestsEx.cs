@@ -1,12 +1,12 @@
 namespace JJ.Framework.Configuration.Legacy.Tests.AppConfig;
 
 [TestClass]
-public class AppConfigTestsEx
+public class AppConfigFileLocationTestsEx
 {
     #if NET461 && !NCRUNCH
 
     [TestMethod]
-    public void HACK_Net461_Excluded_FromVSTest_Configuration_Legacy_ConfigFileLocation_AppConfig()
+    public void HACK_Net461_Excluded_FromVSTest_Configuration_Legacy_AppConfigFileLocation()
     {
         Assert.Inconclusive("Excluded. System.Configuration + net461 + VSTest = disaster. (Will only read settings from testhost in program files.)");
     }
@@ -14,11 +14,10 @@ public class AppConfigTestsEx
     #else
 
     [TestMethod]
-    public void Test_Configuration_Legacy_ConfigFileLocation_AppConfig()
+    public void Test_Configuration_Legacy_AppConfigFileLocation()
     {
         AreEqual("app.config", ConfigurationManager.AppSettings.Get("SourceConfigFile"));
     }
 
     #endif
-
 }

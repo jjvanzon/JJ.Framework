@@ -1,10 +1,10 @@
 namespace JJ.Framework.Configuration.Core.Tests.WebConfig;
 
 [TestClass]
-public class WebConfigTestsCore
+public class WebConfigFileLocationCoreTests
 {
     [TestMethod]
-    public void Test_CustomConfigManagerCore_ConfigFileLocation_WebConfig()
+    public void Test_CustomConfigManagerCore_WebConfigFileLocation()
     {
         AreEqual("web.config", CustomConfigManagerCore.AppSettings.Get("SourceConfigFile"));
    }
