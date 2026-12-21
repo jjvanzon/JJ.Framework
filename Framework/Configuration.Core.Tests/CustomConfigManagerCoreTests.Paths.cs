@@ -73,27 +73,27 @@ public partial class CustomConfigManagerCoreTests
             //}
 
             // testhost.dll.config
-            {
-                // Create File
-                const string fileName = "testhost.dll.config";
-                string content = $"""
-                  <configuration>
-                    <{_sectionName} audioLength="5.14" />
-                  </configuration>
-                  """;
-                WriteAllText(fileName, content);
-                AreEqual(fileName, GetConfigFilePath());
-
-                // Assert
-                RefreshSection<MyConfig>();
-                var config = GetSection<MyConfig>();
-                NotNull(config);
-                AreEqual(5.14, config.AudioLength);
-
-                // Delete File
-                Delete(fileName);
-                IsNullOrWhiteSpace(TryGetConfigFilePath());
-            }
+            //{
+            //    // Create File
+            //    const string fileName = "testhost.dll.config";
+            //    string content = $"""
+            //      <configuration>
+            //        <{_sectionName} audioLength="5.14" />
+            //      </configuration>
+            //      """;
+            //    WriteAllText(fileName, content);
+            //    AreEqual(fileName, GetConfigFilePath());
+            //
+            //    // Assert
+            //    RefreshSection<MyConfig>();
+            //    var config = GetSection<MyConfig>();
+            //    NotNull(config);
+            //    AreEqual(5.14, config.AudioLength);
+            //
+            //    // Delete File
+            //    Delete(fileName);
+            //    IsNullOrWhiteSpace(TryGetConfigFilePath());
+            //}
 
             // nCrunch.TaskRunner.DotNetCore.20.x64.dll.config
             {

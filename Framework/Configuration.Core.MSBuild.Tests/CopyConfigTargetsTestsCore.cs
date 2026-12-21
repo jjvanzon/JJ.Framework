@@ -19,9 +19,9 @@ public class CopyConfigTargetsTestsCore : IDisposable
     //public void JJ_CopyConfig_WhenAssemblyNameConfig_CopiesConfigToOutput() 
     //   => _base.JJ_CopyConfig_WhenAssemblyNameConfig_CopiesConfigToOutput();
 
-    [TestMethod]
-    public void JJ_CopyConfig_WhenTestHostConfig_CopiesConfigToOutput() 
-       => _base.JJ_CopyConfig_WhenTestHostConfig_CopiesConfigToOutput();
+    //[TestMethod]
+    //public void JJ_CopyConfig_WhenTestHostConfig_CopiesConfigToOutput() 
+    //   => _base.JJ_CopyConfig_WhenTestHostConfig_CopiesConfigToOutput();
 
     [TestMethod]
     public void JJ_CopyConfig_WhenNoConfig_DoesNotCopyConfig() 
