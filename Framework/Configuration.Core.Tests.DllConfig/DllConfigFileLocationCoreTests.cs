@@ -14,8 +14,7 @@ public class DllConfigFileLocationCoreTests
     [TestMethod]
     public void Test_CustomConfigManagerCore_DllConfigFileLocation_NameMatchesEntryAssemblyName()
     {
-        string expectedFileName = GetExpectedConfigFileName();
-        AreEqual(expectedFileName, CustomConfigManagerCore.GetConfigFilePath());
+        AreEqual(GetExpectedConfigFileName(), CustomConfigManagerCore.GetConfigFilePath());
     }
 
     private string GetExpectedConfigFileName()
