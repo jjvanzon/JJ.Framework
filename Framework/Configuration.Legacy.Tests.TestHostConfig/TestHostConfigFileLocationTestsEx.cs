@@ -1,4 +1,4 @@
-namespace JJ.Framework.Configuration.Legacy.Tests.DllConfig;
+namespace JJ.Framework.Configuration.Legacy.Tests.TestHostConfig;
 
 [TestClass]
 public class TestHostConfigFileLocationTestsEx
