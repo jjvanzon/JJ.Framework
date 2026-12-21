@@ -18,4 +18,10 @@
     // TODO: Use built-in support for AppSettings from Configuration.Core once it's finished.
 
 
+
+    [TestMethod]
+    public void Test_CustomConfigManagerCore_AppConfigFileLocation_HasExpectedName()
+    {
+        AreEqual("app.config", CustomConfigManagerCore.GetConfigFilePath());
+    }
 ```

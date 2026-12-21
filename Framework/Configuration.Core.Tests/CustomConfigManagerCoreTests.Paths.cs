@@ -5,10 +5,8 @@ public partial class CustomConfigManagerCoreTests
 {
     // Config File Locations
 
-    // ncrunch: no coverage start
-
-    //[TestMethod]
-    // ReSharper disable once UnusedMember.Global
+    /*
+    [TestMethod]
     public void OBSOLETE_Test_CustomConfigManagerCore_ConfigFileLocations()
     {
         IsolatedWithConfigRestore(() =>
@@ -155,8 +153,7 @@ public partial class CustomConfigManagerCoreTests
             #endif
         });
     }
-
-    // ncrunch: no coverage end
+    */
 
     [TestMethod]
     public void Test_CustomConfigManagerCore_CustomConfigFileLocation()
