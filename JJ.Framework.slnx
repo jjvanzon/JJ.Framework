@@ -24,15 +24,20 @@
     <Project Path="Framework/Compilation.Core.Tests/JJ.Framework.Compilation.Core.Tests.csproj" />
     <Project Path="Framework/Compilation.Core.TrimTests/JJ.Framework.Compilation.Core.TrimTests.csproj" />
     <Project Path="Framework/Compilation.Core/JJ.Framework.Compilation.Core.csproj" />
-    <Project Path="Framework/Configuration.Core.MSBuild.Tests/JJ.Framework.Configuration.Core.MSBuild.Tests.csproj" />
-    <Project Path="Framework/Configuration.MSBuild/JJ.Framework.Configuration.MSBuild.csproj" />
-    <Project Path="Framework/Configuration.MSBuild.TestBase/JJ.Framework.Configuration.MSBuild.TestBase.csproj" />
     <Project Path="Framework/Configuration.Core.MSBuild.Tests.Dummy/JJ.Framework.Configuration.Core.MSBuild.Tests.Dummy.csproj" />
+    <Project Path="Framework/Configuration.Core.MSBuild.Tests/JJ.Framework.Configuration.Core.MSBuild.Tests.csproj" />
     <Project Path="Framework/Configuration.Core.Tests.AppConfig/JJ.Framework.Configuration.Core.Tests.AppConfig.csproj" />
+    <Project Path="Framework/Configuration.Core.Tests.DllConfig/JJ.Framework.Configuration.Core.Tests.DllConfig.csproj" />
+    <Project Path="Framework/Configuration.Core.Tests.WebConfig/JJ.Framework.Configuration.Core.Tests.WebConfig.csproj" />
     <Project Path="Framework/Configuration.Core.Tests/JJ.Framework.Configuration.Core.Tests.csproj" />
     <Project Path="Framework/Configuration.Core/JJ.Framework.Configuration.Core.csproj" />
-    <Project Path="Framework/Configuration.Legacy.MSBuild.Tests/JJ.Framework.Configuration.Legacy.MSBuild.Tests.csproj" />
     <Project Path="Framework/Configuration.Legacy.MSBuild.Tests.Dummy/JJ.Framework.Configuration.Legacy.MSBuild.Tests.Dummy.csproj" />
+    <Project Path="Framework/Configuration.Legacy.MSBuild.Tests/JJ.Framework.Configuration.Legacy.MSBuild.Tests.csproj" />
+    <Project Path="Framework/Configuration.Legacy.Tests.AppConfig/JJ.Framework.Configuration.Legacy.Tests.AppConfig.csproj" />
+    <Project Path="Framework/Configuration.Legacy.Tests.DllConfig/JJ.Framework.Configuration.Legacy.Tests.DllConfig.csproj" />
+    <Project Path="Framework/Configuration.Legacy.Tests.WebConfig/JJ.Framework.Configuration.Legacy.Tests.WebConfig.csproj" />
+    <Project Path="Framework/Configuration.MSBuild.TestBase/JJ.Framework.Configuration.MSBuild.TestBase.csproj" />
+    <Project Path="Framework/Configuration.MSBuild/JJ.Framework.Configuration.MSBuild.csproj" />
     <Project Path="Framework/Configuration.NonSdk.Tests/JJ.Framework.Configuration.NonSdk.Tests.csproj" Id="dade7e6f-a89e-4c35-a50b-8562f3fca2b1" />
     <Project Path="Framework/Configuration.NonSdk/JJ.Framework.Configuration.NonSdk.csproj" Id="37a1cde4-c375-41a2-8268-664edb2d02e4" />
     <Project Path="Framework/Exceptions.Core/JJ.Framework.Exceptions.Core.csproj" />
