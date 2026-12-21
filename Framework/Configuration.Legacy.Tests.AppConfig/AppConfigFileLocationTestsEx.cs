@@ -14,7 +14,7 @@ public class AppConfigFileLocationTestsEx
     #else
 
     [TestMethod]
-    public void Test_Configuration_Legacy_AppConfigFileLocation()
+    public void Test_Configuration_Legacy_AppConfigFileLocation_SettingCanBeRead()
     {
         AreEqual("app.config", ConfigurationManager.AppSettings.Get("SourceConfigFile"));
     }

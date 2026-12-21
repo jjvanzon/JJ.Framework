@@ -50,6 +50,7 @@
   <Project Path="Framework/Configuration.Core.MSBuild.Tests.Dummy/JJ.Framework.Configuration.Core.MSBuild.Tests.Dummy.csproj" />
   <Project Path="Framework/Configuration.Core.Tests.AppConfig/JJ.Framework.Configuration.Core.Tests.AppConfig.csproj" />
   <Project Path="Framework/Configuration.Core.Tests.DllConfig/JJ.Framework.Configuration.Core.Tests.DllConfig.csproj" />
+  <Project Path="Framework/Configuration.Core.Tests.TestHostConfig/JJ.Framework.Configuration.Core.Tests.TestHostConfig.csproj" />
   <Project Path="Framework/Configuration.Core.Tests.WebConfig/JJ.Framework.Configuration.Core.Tests.WebConfig.csproj" />
   <Project Path="Framework/Configuration.Core.Tests/JJ.Framework.Configuration.Core.Tests.csproj" />
   <Project Path="Framework/Configuration.Core/JJ.Framework.Configuration.Core.csproj" />

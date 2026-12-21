@@ -14,7 +14,7 @@ public class DllConfigFileLocationTestsEx
     #else
 
     [TestMethod]
-    public void Test_Configuration_Legacy_DllConfigFileLocation()
+    public void Test_Configuration_Legacy_DllConfigFileLocation_SettingCanBeRead()
     {
         AreEqual(".dll.config", ConfigurationManager.AppSettings.Get("SourceConfigFile"));
     }

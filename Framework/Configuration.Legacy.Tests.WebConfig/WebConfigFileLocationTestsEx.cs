@@ -14,7 +14,7 @@ public class WebConfigFileLocationTestsEx
     #else
 
     [TestMethod]
-    public void Test_Configuration_Legacy_WebConfigFileLocation()
+    public void Test_Configuration_Legacy_WebConfigFileLocation_SettingCanBeRead()
     {
         AreEqual("web.config", ConfigurationManager.AppSettings.Get("SourceConfigFile"));
     }

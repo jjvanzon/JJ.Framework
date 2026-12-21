@@ -4,7 +4,7 @@ namespace JJ.Framework.Configuration.Core.Tests.DllConfig;
 public class DllConfigFileLocationCoreTests
 {
     [TestMethod]
-    public void Test_CustomConfigManagerCore_DllConfigFileLocation()
+    public void Test_CustomConfigManagerCore_DllConfigFileLocation_SettingCanBeRead()
     {
         AreEqual(".dll.config", CustomConfigManagerCore.AppSettings.Get("SourceConfigFile"));
     }
