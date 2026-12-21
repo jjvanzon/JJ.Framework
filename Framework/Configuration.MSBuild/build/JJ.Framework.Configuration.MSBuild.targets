@@ -17,8 +17,10 @@
       <WebConfig>$(MSBuildProjectDirectory)\web.config</WebConfig>
       <SourceAssemblyNameConfig>$(MSBuildProjectDirectory)\$(TargetFileName).config</SourceAssemblyNameConfig>
       <SourceTestHostConfig>$(MSBuildProjectDirectory)\testhost.dll.config</SourceTestHostConfig>
+      <SourceNCrunchConfig>$(MSBuildProjectDirectory)\nCrunch.TaskRunner.DotNetCore.20.x64.dll.config</SourceNCrunchConfig>
       
       <SourceConfig Condition="Exists('$(SourceTestHostConfig)')">$(SourceTestHostConfig)</SourceConfig>
+      <SourceConfig Condition="Exists('$(SourceNCrunchConfig)')">$(SourceNCrunchConfig)</SourceConfig>
       <SourceConfig Condition="Exists('$(SourceAssemblyNameConfig)')">$(SourceAssemblyNameConfig)</SourceConfig>
       <SourceConfig Condition="Exists('$(WebConfig)')">$(WebConfig)</SourceConfig>
       <SourceConfig Condition="Exists('$(AppConfig)')">$(AppConfig)</SourceConfig>
@@ -31,7 +33,6 @@
     </PropertyGroup>
 
     <Message Condition="!$(SourceConfigExists)" Text="$(MSBuildProjectName) > No config to copy ($(MSBuildProjectDirectory))" Importance="High" />
-    
     <Message Condition="$(SourceConfigExists)" Text="$(MSBuildProjectName) > Copy '$(SourceConfig)' -> '$(DestAssemblyNameConfig)'" Importance="High" />
 
     <Copy Condition="$(SourceConfigExists)"
