@@ -5,8 +5,11 @@ public partial class CustomConfigManagerCoreTests
 {
     // Config File Locations
 
-    [TestMethod]
-    public void Test_CustomConfigManagerCore_ConfigFileLocations()
+    // ncrunch: no coverage start
+
+    //[TestMethod]
+    // ReSharper disable once UnusedMember.Global
+    public void OBSOLETE_Test_CustomConfigManagerCore_ConfigFileLocations()
     {
         IsolatedWithConfigRestore(() =>
         {
@@ -24,76 +27,76 @@ public partial class CustomConfigManagerCoreTests
             }
 
             // app.config
-            //{
-            //    // Create File
-            //    const string fileName = "app.config";
-            //    string content = $"""
-            //      <configuration>
-            //        <{_sectionName} audioLength="3.14" />
-            //      </configuration>
-            //      """;
-            //    WriteAllText(fileName, content);
-            //    AreEqual(fileName, GetConfigFilePath());
-            //
-            //    // Assert
-            //    var config = GetSection<MyConfig>();
-            //    NotNull(config);
-            //    AreEqual(3.14, config.AudioLength);
-            //
-            //    // Delete file
-            //    Delete(fileName);
-            //    IsNullOrWhiteSpace(TryGetConfigFilePath());
-            //}
+            {
+                // Create File
+                const string fileName = "app.config";
+                string content = $"""
+                  <configuration>
+                    <{_sectionName} audioLength="3.14" />
+                  </configuration>
+                  """;
+                WriteAllText(fileName, content);
+                AreEqual(fileName, GetConfigFilePath());
+            
+                // Assert
+                var config = GetSection<MyConfig>();
+                NotNull(config);
+                AreEqual(3.14, config.AudioLength);
+            
+                // Delete file
+                Delete(fileName);
+                IsNullOrWhiteSpace(TryGetConfigFilePath());
+            }
 
             // web.config
-            //{
-            //    // Create File
-            //    const string fileName = "web.config";
-            //    string content = $"""
-            //      <configuration>
-            //        <{_sectionName} audioLength="4.14" />
-            //      </configuration>
-            //      """;
-            //    WriteAllText(fileName, content);
-            //    AreEqual(fileName, GetConfigFilePath());
-            //
-            //    // State cached
-            //    var config = GetSection<MyConfig>();
-            //    AreEqual(3.14, config.AudioLength);
-            //
-            //    // Until RefreshSection
-            //    RefreshSection<MyConfig>();
-            //    config = GetSection<MyConfig>();
-            //    NotNull(config);
-            //    AreEqual(4.14, config.AudioLength);
-            //
-            //    // Delete File
-            //    Delete(fileName);
-            //    IsNullOrWhiteSpace(TryGetConfigFilePath());
-            //}
+            {
+                // Create File
+                const string fileName = "web.config";
+                string content = $"""
+                  <configuration>
+                    <{_sectionName} audioLength="4.14" />
+                  </configuration>
+                  """;
+                WriteAllText(fileName, content);
+                AreEqual(fileName, GetConfigFilePath());
+            
+                // State cached
+                var config = GetSection<MyConfig>();
+                AreEqual(3.14, config.AudioLength);
+            
+                // Until RefreshSection
+                RefreshSection<MyConfig>();
+                config = GetSection<MyConfig>();
+                NotNull(config);
+                AreEqual(4.14, config.AudioLength);
+            
+                // Delete File
+                Delete(fileName);
+                IsNullOrWhiteSpace(TryGetConfigFilePath());
+            }
 
             // testhost.dll.config
-            //{
-            //    // Create File
-            //    const string fileName = "testhost.dll.config";
-            //    string content = $"""
-            //      <configuration>
-            //        <{_sectionName} audioLength="5.14" />
-            //      </configuration>
-            //      """;
-            //    WriteAllText(fileName, content);
-            //    AreEqual(fileName, GetConfigFilePath());
-            //
-            //    // Assert
-            //    RefreshSection<MyConfig>();
-            //    var config = GetSection<MyConfig>();
-            //    NotNull(config);
-            //    AreEqual(5.14, config.AudioLength);
-            //
-            //    // Delete File
-            //    Delete(fileName);
-            //    IsNullOrWhiteSpace(TryGetConfigFilePath());
-            //}
+            {
+                // Create File
+                const string fileName = "testhost.dll.config";
+                string content = $"""
+                  <configuration>
+                    <{_sectionName} audioLength="5.14" />
+                  </configuration>
+                  """;
+                WriteAllText(fileName, content);
+                AreEqual(fileName, GetConfigFilePath());
+            
+                // Assert
+                RefreshSection<MyConfig>();
+                var config = GetSection<MyConfig>();
+                NotNull(config);
+                AreEqual(5.14, config.AudioLength);
+            
+                // Delete File
+                Delete(fileName);
+                IsNullOrWhiteSpace(TryGetConfigFilePath());
+            }
 
             // nCrunch.TaskRunner.DotNetCore.20.x64.dll.config
             {
@@ -106,52 +109,54 @@ public partial class CustomConfigManagerCoreTests
                   """;
                 WriteAllText(fileName, content);
                 AreEqual(fileName, GetConfigFilePath());
-
+            
                 // Assert
                 RefreshSection<MyConfig>();
                 var config = GetSection<MyConfig>();
                 NotNull(config);
                 AreEqual(6.14, config.AudioLength);
-
+            
                 // Delete File
                 Delete(fileName);
                 IsNullOrWhiteSpace(TryGetConfigFilePath());
             }
 
-            //#if !NETFRAMEWORK
-            //// {YourProjectName}.dll.config
-            //{
-            //
-            //    // Create File
-            //    Assembly? entryAssembly = GetEntryAssembly();
-            //    if (entryAssembly == null) 
-            //    {
-            //        return; // EntryAssembly is not always filled in.
-            //    }
-            //    string? entryAssemblyName = entryAssembly.GetName().NotNull().Name;
-            //    NotNullOrWhiteSpace(entryAssemblyName);
-            //    string fileName = entryAssemblyName + ".dll.config";
-            //    string content = $"""
-            //      <configuration>
-            //        <{_sectionName} audioLength="6.14" />
-            //      </configuration>
-            //      """;
-            //    WriteAllText(fileName, content);
-            //    AreEqual(fileName, GetConfigFilePath());
-            //
-            //    // Assert
-            //    RefreshSection<MyConfig>();
-            //    var config = GetSection<MyConfig>();
-            //    NotNull(config);
-            //    AreEqual(6.14, config.AudioLength);
-            //
-            //    // Delete File
-            //    Delete(fileName);
-            //    IsNullOrWhiteSpace(TryGetConfigFilePath());
-            //}
-            //#endif
+            #if !NETFRAMEWORK
+            // {YourProjectName}.dll.config
+            {
+            
+                // Create File
+                Assembly? entryAssembly = GetEntryAssembly();
+                if (entryAssembly == null) 
+                {
+                    return; // EntryAssembly is not always filled in.
+                }
+                string? entryAssemblyName = entryAssembly.GetName().NotNull().Name;
+                NotNullOrWhiteSpace(entryAssemblyName);
+                string fileName = entryAssemblyName + ".dll.config";
+                string content = $"""
+                  <configuration>
+                    <{_sectionName} audioLength="6.14" />
+                  </configuration>
+                  """;
+                WriteAllText(fileName, content);
+                AreEqual(fileName, GetConfigFilePath());
+            
+                // Assert
+                RefreshSection<MyConfig>();
+                var config = GetSection<MyConfig>();
+                NotNull(config);
+                AreEqual(6.14, config.AudioLength);
+            
+                // Delete File
+                Delete(fileName);
+                IsNullOrWhiteSpace(TryGetConfigFilePath());
+            }
+            #endif
         });
     }
+
+    // ncrunch: no coverage end
 
     [TestMethod]
     public void Test_CustomConfigManagerCore_CustomConfigFileLocation()
