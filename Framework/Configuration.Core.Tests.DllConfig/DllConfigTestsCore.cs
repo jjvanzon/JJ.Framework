@@ -1,7 +1,7 @@
 namespace JJ.Framework.Configuration.Core.Tests.DllConfig;
 
 [TestClass]
-public class WebConfigTests
+public class DllConfigTestsCore
 {
     [TestMethod]
     public void Test_CustomConfigManagerCore_ConfigFileLocation_DllConfig()

@@ -1,7 +1,7 @@
 namespace JJ.Framework.Configuration.Core.Tests.AppConfig;
 
 [TestClass]
-public class AppConfigTests
+public class AppConfigTestsCore
 {
     [TestMethod]
     public void Test_CustomConfigManagerCore_ConfigFileLocation_AppConfig()

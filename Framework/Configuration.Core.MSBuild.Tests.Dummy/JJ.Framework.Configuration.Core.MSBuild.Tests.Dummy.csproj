@@ -12,6 +12,6 @@
     <PackageReference Include="MSTest" Version="3.6.3" />
   </ItemGroup>
 
-  <!-- Import targets directly, to simulate what NuGet consumers get automatically via the nuget package's build/ folder. -->
+  <!-- Import targets directly, to simulate what NuGet consumers get automatically via the nuget package's build folder. -->
   <Import Project="..\Configuration.MSBuild\build\JJ.Framework.Configuration.MSBuild.targets" />
 </Project>

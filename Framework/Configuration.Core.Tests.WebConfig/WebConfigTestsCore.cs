@@ -1,7 +1,7 @@
 namespace JJ.Framework.Configuration.Core.Tests.WebConfig;
 
 [TestClass]
-public class WebConfigTests
+public class WebConfigTestsCore
 {
     [TestMethod]
     public void Test_CustomConfigManagerCore_ConfigFileLocation_WebConfig()
