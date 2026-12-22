@@ -47,6 +47,7 @@
   <Project Path="Framework/Configuration.Core.Package.Tests.WebConfig/JJ.Framework.Configuration.Core.Package.Tests.WebConfig.csproj" />
   <Project Path="Framework/Configuration.Core.Package.Tests/JJ.Framework.Configuration.Core.Package.Tests.csproj" />
   <Project Path="Framework/Configuration.Core.Tests.AppConfig/JJ.Framework.Configuration.Core.Tests.AppConfig.csproj" />
+  <Project Path="Framework/Configuration.Core.Tests.CustomPath/JJ.Framework.Configuration.Core.Tests.CustomPath.csproj" />
   <Project Path="Framework/Configuration.Core.Tests.DllConfig/JJ.Framework.Configuration.Core.Tests.DllConfig.csproj" />
   <Project Path="Framework/Configuration.Core.Tests.NCrunchConfig/JJ.Framework.Configuration.Core.Tests.NCrunchConfig.csproj" />
   <Project Path="Framework/Configuration.Core.Tests.TestHostConfig/JJ.Framework.Configuration.Core.Tests.TestHostConfig.csproj" />

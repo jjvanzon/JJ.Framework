@@ -153,7 +153,6 @@ public partial class CustomConfigManagerCoreTests
             #endif
         });
     }
-    */
 
     [TestMethod]
     public void Test_CustomConfigManagerCore_CustomConfigFileLocation()
@@ -194,4 +193,5 @@ public partial class CustomConfigManagerCoreTests
             AreEqual(7.14, config.AudioLength);
         });
     }
+    */
 }
