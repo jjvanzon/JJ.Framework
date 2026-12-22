@@ -20,6 +20,7 @@
       "Framework\\Configuration.Core.Tests.Serial\\JJ.Framework.Configuration.Core.Tests.Serial.csproj",
       "Framework\\Configuration.Core.Tests.TestHostConfig\\JJ.Framework.Configuration.Core.Tests.TestHostConfig.csproj",
       "Framework\\Configuration.Core.Tests.WebConfig\\JJ.Framework.Configuration.Core.Tests.WebConfig.csproj",
+      "Framework\\Configuration.Core.Tests\\JJ.Framework.Configuration.Core.Tests.csproj",
       "Framework\\Configuration.Core\\JJ.Framework.Configuration.Core.csproj",
       "Framework\\Configuration.Legacy.Tests.AppConfig\\JJ.Framework.Configuration.Legacy.Tests.AppConfig.csproj",
       "Framework\\Configuration.Legacy.Tests.DllConfig\\JJ.Framework.Configuration.Legacy.Tests.DllConfig.csproj",
