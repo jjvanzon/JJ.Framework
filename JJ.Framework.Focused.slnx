@@ -46,14 +46,14 @@
   <Project Path="Framework/Configuration.Core.Package.Tests.NCrunchConfig/JJ.Framework.Configuration.Core.Package.Tests.NCrunchConfig.csproj" />
   <Project Path="Framework/Configuration.Core.Package.Tests.TestHostConfig/JJ.Framework.Configuration.Core.Package.Tests.TestHostConfig.csproj" />
   <Project Path="Framework/Configuration.Core.Package.Tests.WebConfig/JJ.Framework.Configuration.Core.Package.Tests.WebConfig.csproj" />
-  <Project Path="Framework/Configuration.Core.Package.Tests/JJ.Framework.Configuration.Core.Package.Tests.csproj" />
+  <Project Path="Framework/Configuration.Core.Package.Tests.Serial/JJ.Framework.Configuration.Core.Package.Tests.Serial.csproj" />
   <Project Path="Framework/Configuration.Core.Tests.AppConfig/JJ.Framework.Configuration.Core.Tests.AppConfig.csproj" />
   <Project Path="Framework/Configuration.Core.Tests.CustomPath/JJ.Framework.Configuration.Core.Tests.CustomPath.csproj" />
   <Project Path="Framework/Configuration.Core.Tests.DllConfig/JJ.Framework.Configuration.Core.Tests.DllConfig.csproj" />
   <Project Path="Framework/Configuration.Core.Tests.NCrunchConfig/JJ.Framework.Configuration.Core.Tests.NCrunchConfig.csproj" />
   <Project Path="Framework/Configuration.Core.Tests.TestHostConfig/JJ.Framework.Configuration.Core.Tests.TestHostConfig.csproj" />
   <Project Path="Framework/Configuration.Core.Tests.WebConfig/JJ.Framework.Configuration.Core.Tests.WebConfig.csproj" />
-  <Project Path="Framework/Configuration.Core.Tests/JJ.Framework.Configuration.Core.Tests.csproj" />
+  <Project Path="Framework/Configuration.Core.Tests.Serial/JJ.Framework.Configuration.Core.Tests.Serial.csproj" />
   <Project Path="Framework/Configuration.Core/JJ.Framework.Configuration.Core.csproj" />
   <Project Path="Framework/Configuration.Legacy.Package.Tests.AppConfig/JJ.Framework.Configuration.Legacy.Package.Tests.AppConfig.csproj" />
   <Project Path="Framework/Configuration.Legacy.Package.Tests.DllConfig/JJ.Framework.Configuration.Legacy.Package.Tests.DllConfig.csproj" />

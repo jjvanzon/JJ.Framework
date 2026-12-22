@@ -5,9 +5,9 @@
   </PropertyGroup>
   
   <ItemGroup>
-    <Compile Include="..\Configuration.Core.Tests\**\*.cs" Link="%(RecursiveDir)%(Filename)%(Extension)" />
-    <Compile Remove="..\Configuration.Core.Tests\obj\**" />
-    <Compile Remove="..\Configuration.Core.Tests\bin\**" />
+    <Compile Include="..\Configuration.Core.Tests.Serial\**\*.cs" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Remove="..\Configuration.Core.Tests.Serial\obj\**" />
+    <Compile Remove="..\Configuration.Core.Tests.Serial\bin\**" />
   </ItemGroup>
   
   <ItemGroup>

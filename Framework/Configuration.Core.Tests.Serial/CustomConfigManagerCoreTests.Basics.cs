@@ -1,5 +1,5 @@
 ﻿// ReSharper disable InvocationIsCultureSensitive
-namespace JJ.Framework.Configuration.Core.Tests;
+namespace JJ.Framework.Configuration.Core.Tests.Serial;
 
 [TestClass]
 [DoNotParallelize]

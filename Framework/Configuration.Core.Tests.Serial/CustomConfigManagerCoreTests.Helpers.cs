@@ -1,4 +1,4 @@
-﻿namespace JJ.Framework.Configuration.Core.Tests;
+﻿namespace JJ.Framework.Configuration.Core.Tests.Serial;
 
 // HACK: 
 // This alias crashes the build with a nasty error 

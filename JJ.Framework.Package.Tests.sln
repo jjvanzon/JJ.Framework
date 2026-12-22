@@ -143,7 +143,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Xml.Legacy.Pac
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Xml.Legacy.Package.Tests", "Framework\Xml.Legacy.Package.Tests\JJ.Framework.Xml.Legacy.Package.Tests.csproj", "{8BED0675-05F0-ADF1-9B43-7E3E75944A9B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Core.Package.Tests", "Framework\Configuration.Core.Package.Tests\JJ.Framework.Configuration.Core.Package.Tests.csproj", "{10F385EB-8F6B-5F5E-802E-75D176F2AE36}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Core.Package.Tests.Serial", "Framework\Configuration.Core.Package.Tests.Serial\JJ.Framework.Configuration.Core.Package.Tests.Serial.csproj", "{10F385EB-8F6B-5F5E-802E-75D176F2AE36}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.MSBuild", "Framework\Configuration.MSBuild\JJ.Framework.Configuration.MSBuild.csproj", "{25D8CAA2-AE3F-CF4B-8146-270A23A9F6DC}"
 EndProject
