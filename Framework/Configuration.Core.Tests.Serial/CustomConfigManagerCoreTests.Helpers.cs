@@ -75,7 +75,11 @@ public partial class CustomConfigManagerCoreTests
     //});
 
     /// <inheritdoc cref="_isolatedwithtempfile" />
-    private void IsolatedWithTempFile(Action<string> actionWithFilePath, [Caller] string testName = "") => InIsolation(() =>
+    private void IsolatedWithTempFile(Action<string> actionWithFilePath, [Caller] string testName = "") 
+        => InIsolation(() => WithTempFile(actionWithFilePath, testName));
+
+    /// <inheritdoc cref="_isolatedwithtempfile" />
+    private void WithTempFile(Action<string> actionWithFilePath, [Caller] string testName = "") 
     {
         string filePath = GetTempFilePath(testName);
         try
@@ -93,7 +97,7 @@ public partial class CustomConfigManagerCoreTests
             }
             catch { /* ignore */ } // ncrunch: no coverage
         }
-    });
+    }
 
     //private static (string filePath, string content, bool exists) GetConfig()
     //{

@@ -2,6 +2,10 @@
 
 public partial class CustomConfigManagerCoreTests
 {
+    private static readonly Assembly _assemblyForSectionName1 = typeof(Common.Core.NameHelper).Assembly;
+    private static readonly Assembly _assemblyForSectionName2 = typeof(ThrowExtensions).Assembly;
+    private static readonly Assembly _assemblyForSectionName3 = typeof(Reflect).Assembly;
+
     // From Text
         
     [TestMethod]
@@ -25,19 +29,18 @@ public partial class CustomConfigManagerCoreTests
     [TestMethod]
     public void Test_CustomConfigManagerCore_FromText_WithSectionName()
     {
-        InIsolation(() =>
-        { 
-            SetSection<MyConfig>("theconfig", 
-              """
-              <configuration>
-                <theconfig noteLength="2.34" />
-              </configuration>
-              """);
+        string name = Name();
 
-            var config = GetSection<MyConfig>("theconfig");
+        SetSection<MyConfig>(name, 
+          $"""
+          <configuration>
+          <{name} noteLength="2.34" />
+          </configuration>
+          """);
 
-            AreEqual(2.34, config.NoteLength);
-        });
+        var config = GetSection<MyConfig>(name);
+
+        AreEqual(2.34, config.NoteLength);
     }
 
     [TestMethod]
@@ -83,21 +86,20 @@ public partial class CustomConfigManagerCoreTests
     [TestMethod]
     public void Test_CustomConfigManagerCore_FromBytes_WithSectionName()
     {
-        InIsolation(() =>
-        {
-            byte[] bytes = StringToBytes(
-              """
-              <configuration>
-                <theconfig noteLength="5.67" />
-              </configuration>
-              """);
+        string name = Name();
 
-            SetSection<MyConfig>("theconfig", bytes);
+        byte[] bytes = StringToBytes(
+          $"""
+          <configuration>
+            <{name} noteLength="5.67" />
+          </configuration>
+          """);
 
-            var config = GetSection<MyConfig>("theconfig");
+        SetSection<MyConfig>(name, bytes);
 
-            AreEqual(5.67, config.NoteLength);
-        });
+        var config = GetSection<MyConfig>(name);
+
+        AreEqual(5.67, config.NoteLength);
     }
 
     [TestMethod]
@@ -145,21 +147,20 @@ public partial class CustomConfigManagerCoreTests
     [TestMethod]
     public void Test_CustomConfigManagerCore_FromStream_WithSectionName()
     {
-        InIsolation(() =>
-        {
-            Stream stream = StringToStream(
-              """
-              <configuration>
-                <theconfig noteLength="8.90" />
-              </configuration>
-              """);
+        string name = Name();
 
-            SetSection<MyConfig>("theconfig", stream);
+        Stream stream = StringToStream(
+          $"""
+          <configuration>
+            <{name} noteLength="8.90" />
+          </configuration>
+          """);
 
-            var config = GetSection<MyConfig>("theconfig");
+        SetSection<MyConfig>(name, stream);
 
-            AreEqual(8.90, config.NoteLength);
-        });
+        var config = GetSection<MyConfig>(name);
+
+        AreEqual(8.90, config.NoteLength);
     }
 
     [TestMethod]
@@ -208,19 +209,20 @@ public partial class CustomConfigManagerCoreTests
     [TestMethod]
     public void Test_CustomConfigManagerCore_FromFilePath_WithSectionName()
     {
-        IsolatedWithTempFile(filePath =>
+        string sectionName = Name();
+
+        WithTempFile(filePath =>
         {
-            WriteAllText(
-                filePath,
-                """
-                <configuration>
-                  <theconfig noteLength="9.87" />
-                </configuration>
-                """);
+            WriteAllText(filePath,
+              $"""
+              <configuration>
+                <{sectionName} noteLength="9.87" />
+              </configuration>
+              """);
 
-            SetSection<MyConfig>("theconfig", filePath);
+            SetSection<MyConfig>(sectionName, filePath);
 
-            var config = GetSection<MyConfig>("theconfig");
+            var config = GetSection<MyConfig>(sectionName);
 
             AreEqual(9.87, config.NoteLength);
         });
