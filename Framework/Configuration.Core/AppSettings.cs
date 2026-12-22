@@ -11,7 +11,7 @@ public class AppSettings
     [Suppress("Trimmer", "IL3050", Justification = GenericList)]
     public string Get(string name)
     {
-        var root = CustomConfigManagerCore.GetSection<AppSettingsRootConfig>("configuration");
+        var root = CustomConfigManagerCore.GetSection<AppSettingsRootElement>("configuration");
         AppSettingElement? appSetting = root.AppSettings.NotNull().FirstOrDefault(x => x.Key.Is(name));
         if (appSetting == null) return "";
         return appSetting.Value;

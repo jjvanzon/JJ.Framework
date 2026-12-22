@@ -1,6 +1,6 @@
 namespace JJ.Framework.Configuration.Core;
 
-internal class AppSettingsRootConfig
+internal class AppSettingsRootElement
 {
     [XmlArrayItem("add")]
     public AppSettingElement[] AppSettings { get; set; } = [ ];

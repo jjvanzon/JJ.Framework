@@ -9,7 +9,6 @@ namespace JJ.Framework.Configuration.Core;
 /// <inheritdoc cref="_customconfigmanagercore" />
 public static class CustomConfigManagerCore
 {
-    private static readonly CultureInfo _culture = GetCultureInfo("en-US");
     private static readonly Dictionary<string, object> _cache = new();
     private static readonly Lock _lock = new();
 
@@ -18,7 +17,7 @@ public static class CustomConfigManagerCore
     public static readonly AppSettings AppSettings = new();
     #endregion
 
-    #region Resolve Config File
+    #region Resolver Helpers
     /// <inheritdoc cref="_supportedconfigfilepaths" />
     public static IList<string> SupportedConfigFilePaths
     { 
@@ -31,6 +30,13 @@ public static class CustomConfigManagerCore
     
     /// <inheritdoc cref="_getconfigfilepath"/>
     public static string GetConfigFilePath() => ConfigResolver.GetConfigFilePath();
+
+    /// <inheritdoc cref="_getsectionname" />
+    public static string GetSectionName(Assembly assembly) => ConfigResolver.GetSectionName(assembly);
+
+    /// <inheritdoc cref="_getsectionname" />
+    public static string GetSectionName<TConfig>() => ConfigResolver.GetSectionName<TConfig>();
+
     #endregion
 
     #region Get
@@ -233,30 +239,6 @@ public static class CustomConfigManagerCore
         {
             _cache.Clear();
         }
-    }
-    #endregion
-
-    #region Helpers
-    private static void AssertSectionName(string sectionName)
-    {
-        if (!Has(sectionName)) 
-            throw new Exception($"No {nameof(sectionName)}.");
-    }
-
-    private static string GetSectionName<TConfig>()
-    {
-        Assembly assembly = typeof(TConfig).Assembly;
-        return GetSectionName(assembly);
-    }
-
-    private static string GetSectionName(Assembly assembly)
-    {
-        var name = assembly.NotNull().GetName().Name;
-
-        if (!Has(name))
-            throw new Exception("Assembly has no name."); // ncrunch: no coverage
-
-        return name.ToLower(_culture);
     }
     #endregion
 }

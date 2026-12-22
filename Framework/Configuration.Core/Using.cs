@@ -17,3 +17,4 @@ global using static System.Globalization.CultureInfo;
 global using static JJ.Framework.IO.Legacy.StreamHelper;
 global using static JJ.Framework.Existence.Core.FilledInHelper;
 global using static JJ.Framework.Configuration.Core.WarningHelper;
+global using static JJ.Framework.Configuration.Core.ConfigResolver;

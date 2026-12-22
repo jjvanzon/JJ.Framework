@@ -11,6 +11,13 @@ namespace JJ.Framework.Configuration.Core.docs;
 public struct _appsettings;
 
 /// <summary>
+/// Returns the section name used if none is provided expicitly.
+/// Used internally to derive section names from the config object
+/// or Assembly.
+/// </summary>
+public struct _getsectionname;
+
+/// <summary>
 /// <para>
 /// Provides <c>System.Configuration</c>-like behavior,
 /// so we can use <c>XML</c> configs like we're used to,

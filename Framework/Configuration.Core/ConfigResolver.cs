@@ -67,6 +67,36 @@ internal static class ConfigResolver
         return NewNotFoundException(sectionName, source);
     }
 
+    #region Section Name Helpers
+
+    private static readonly CultureInfo _culture = GetCultureInfo("en-US");
+
+    public static void AssertSectionName(string sectionName)
+    {
+        if (!Has(sectionName)) 
+            throw new Exception($"No {nameof(sectionName)}.");
+    }
+
+    /// <inheritdoc cref="_getsectionname" />
+    public static string GetSectionName<TConfig>()
+    {
+        Assembly assembly = typeof(TConfig).Assembly;
+        return GetSectionName(assembly);
+    }
+
+    /// <inheritdoc cref="_getsectionname" />
+    public static string GetSectionName(Assembly assembly)
+    {
+        var name = assembly.NotNull().GetName().Name;
+
+        if (!Has(name))
+            throw new Exception("Assembly has no name."); // ncrunch: no coverage
+
+        return name.ToLower(_culture);
+    }
+    #endregion
+
+    #region File Path Helpers
     /// <summary> {YourProjectName}.dll.config </summary>
     private static string? TryGetDllConfigFileName()
     {
@@ -104,4 +134,5 @@ internal static class ConfigResolver
 
         return $"{filePath} ({Join(", ", flags)})";
     }
+    #endregion
 }
