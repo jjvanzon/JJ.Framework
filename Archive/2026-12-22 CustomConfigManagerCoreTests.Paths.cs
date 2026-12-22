@@ -5,7 +5,6 @@ public partial class CustomConfigManagerCoreTests
 {
     // Config File Locations
 
-    /*
     [TestMethod]
     public void OBSOLETE_Test_CustomConfigManagerCore_ConfigFileLocations()
     {
@@ -193,5 +192,4 @@ public partial class CustomConfigManagerCoreTests
             AreEqual(7.14, config.AudioLength);
         });
     }
-    */
 }

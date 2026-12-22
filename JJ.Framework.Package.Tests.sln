@@ -167,6 +167,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Legacy.Package.Tests.TestHostConfig", "Framework\Configuration.Legacy.Package.Tests.TestHostConfig\JJ.Framework.Configuration.Legacy.Package.Tests.TestHostConfig.csproj", "{FCE7B9EA-83E2-69FF-12F1-62160014995D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Core.Package.Tests.CustomPath", "Framework\Configuration.Core.Package.Tests.CustomPath\JJ.Framework.Configuration.Core.Package.Tests.CustomPath.csproj", "{34D936D1-75C4-1ABA-CD0B-6018B57B4541}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -1017,6 +1019,18 @@ Global
 		{FCE7B9EA-83E2-69FF-12F1-62160014995D}.Release|x64.Build.0 = Release|Any CPU
 		{FCE7B9EA-83E2-69FF-12F1-62160014995D}.Release|x86.ActiveCfg = Release|Any CPU
 		{FCE7B9EA-83E2-69FF-12F1-62160014995D}.Release|x86.Build.0 = Release|Any CPU
+		{34D936D1-75C4-1ABA-CD0B-6018B57B4541}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{34D936D1-75C4-1ABA-CD0B-6018B57B4541}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{34D936D1-75C4-1ABA-CD0B-6018B57B4541}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{34D936D1-75C4-1ABA-CD0B-6018B57B4541}.Debug|x64.Build.0 = Debug|Any CPU
+		{34D936D1-75C4-1ABA-CD0B-6018B57B4541}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{34D936D1-75C4-1ABA-CD0B-6018B57B4541}.Debug|x86.Build.0 = Debug|Any CPU
+		{34D936D1-75C4-1ABA-CD0B-6018B57B4541}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{34D936D1-75C4-1ABA-CD0B-6018B57B4541}.Release|Any CPU.Build.0 = Release|Any CPU
+		{34D936D1-75C4-1ABA-CD0B-6018B57B4541}.Release|x64.ActiveCfg = Release|Any CPU
+		{34D936D1-75C4-1ABA-CD0B-6018B57B4541}.Release|x64.Build.0 = Release|Any CPU
+		{34D936D1-75C4-1ABA-CD0B-6018B57B4541}.Release|x86.ActiveCfg = Release|Any CPU
+		{34D936D1-75C4-1ABA-CD0B-6018B57B4541}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -25,6 +25,7 @@
     <Project Path="Framework/Compilation.Core.TrimTests/JJ.Framework.Compilation.Core.TrimTests.csproj" />
     <Project Path="Framework/Compilation.Core/JJ.Framework.Compilation.Core.csproj" />
     <Project Path="Framework/Configuration.Core.Tests.AppConfig/JJ.Framework.Configuration.Core.Tests.AppConfig.csproj" />
+    <Project Path="Framework/Configuration.Core.Tests.CustomPath/JJ.Framework.Configuration.Core.Tests.CustomPath.csproj" />
     <Project Path="Framework/Configuration.Core.Tests.DllConfig/JJ.Framework.Configuration.Core.Tests.DllConfig.csproj" />
     <Project Path="Framework/Configuration.Core.Tests.NCrunchConfig/JJ.Framework.Configuration.Core.Tests.NCrunchConfig.csproj" />
     <Project Path="Framework/Configuration.Core.Tests.TestHostConfig/JJ.Framework.Configuration.Core.Tests.TestHostConfig.csproj" />

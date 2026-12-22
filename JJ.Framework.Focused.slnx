@@ -41,6 +41,7 @@
     <File Path="RELEASE-NOTES.MD" />
   </Folder>
   <Project Path="Framework/Configuration.Core.Package.Tests.AppConfig/JJ.Framework.Configuration.Core.Package.Tests.AppConfig.csproj" />
+  <Project Path="Framework/Configuration.Core.Package.Tests.CustomPath/JJ.Framework.Configuration.Core.Package.Tests.CustomPath.csproj" />
   <Project Path="Framework/Configuration.Core.Package.Tests.DllConfig/JJ.Framework.Configuration.Core.Package.Tests.DllConfig.csproj" />
   <Project Path="Framework/Configuration.Core.Package.Tests.NCrunchConfig/JJ.Framework.Configuration.Core.Package.Tests.NCrunchConfig.csproj" />
   <Project Path="Framework/Configuration.Core.Package.Tests.TestHostConfig/JJ.Framework.Configuration.Core.Package.Tests.TestHostConfig.csproj" />
