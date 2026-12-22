@@ -1,22 +1,22 @@
-﻿namespace JJ.Framework.Configuration.Core.Tests;
+﻿namespace JJ.Framework.Configuration.Core.Tests.Helpers;
 
 // ReSharper disable UnusedMember.Global
 
-internal enum AudioFileFormatEnum
+public enum AudioFileFormatEnum
 {
     Undefined = 0,
     Raw = 1,
     Wav = 2
 }
 
-internal enum InterpolationTypeEnum
+public enum InterpolationTypeEnum
 {
     Undefined = 0,
     Block = 1,
     Line = 2
 }
 
-internal enum TimeOutActionEnum
+public enum TimeOutActionEnum
 {
     Undefined,
     Continue,
@@ -26,7 +26,7 @@ internal enum TimeOutActionEnum
 
 // ReSharper restore UnusedMember.Global
 
-internal class MyConfig
+public class MyConfig
 {
     // Audio Quality
         
@@ -67,7 +67,7 @@ internal class MyConfig
     [XmlAttribute] public int? FileExtensionMaxLength { get; set; }
 }
 
-internal class ConfigToolingElement
+public class ConfigToolingElement
 {
     [XmlAttribute] public bool? AudioPlayback { get; set; }
     [XmlAttribute] public int? SamplingRate { get; set; }

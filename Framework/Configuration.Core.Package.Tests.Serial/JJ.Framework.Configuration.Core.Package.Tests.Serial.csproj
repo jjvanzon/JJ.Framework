@@ -9,6 +9,10 @@
     <Compile Remove="..\Configuration.Core.Tests.Serial\obj\**" />
     <Compile Remove="..\Configuration.Core.Tests.Serial\bin\**" />
   </ItemGroup>
+    
+  <ItemGroup>
+    <ProjectReference Include="..\Configuration.Core.Package.Tests.Helpers\JJ.Framework.Configuration.Core.Package.Tests.Helpers.csproj" />
+  </ItemGroup>
   
   <ItemGroup>
     <PackageReference Include="MSTest" Version="3.6.3" />

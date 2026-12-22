@@ -9,7 +9,11 @@
     <Compile Remove="..\Configuration.Core.Tests\obj\**" />
     <Compile Remove="..\Configuration.Core.Tests\bin\**" />
   </ItemGroup>
-  
+    
+  <ItemGroup>
+    <ProjectReference Include="..\Configuration.Core.Package.Tests.Helpers\JJ.Framework.Configuration.Core.Package.Tests.Helpers.csproj" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="MSTest" Version="3.6.3" />
     <PackageReference Include="JJ.Framework.PlatformCompatibility.Core" Version="5.4.7949" />
@@ -19,5 +23,4 @@
   </ItemGroup>
 
   <Import Project="..\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems" Label="Shared" />
-
 </Project>

@@ -1,7 +1,7 @@
 ﻿// ReSharper disable InvocationIsCultureSensitive
-namespace JJ.Framework.Configuration.Core.Tests;
+namespace JJ.Framework.Configuration.Core.Tests.Helpers;
 
-internal static class TestHelper
+public static class TestHelper
 {
     public static readonly Assembly _assembly = typeof(MyConfig).Assembly;
     public static readonly string _sectionName = _assembly.GetAssemblyName().ToLower();
@@ -43,5 +43,40 @@ internal static class TestHelper
         AreEqual (false,    config.AzurePipelines.AudioPlayback);
         AreEqual (300,      config.AzurePipelines.SamplingRate);
         IsNull   (          config.AzurePipelines.ImpersonationMode);
+    }
+
+    public static void WithTempFile(Action<string> actionWithFilePath, [Caller] string testName = "") 
+    {
+        ThrowIfNull(actionWithFilePath);
+
+        string filePath = GetTempFilePath(testName);
+        try
+        {
+            actionWithFilePath(filePath);
+        }
+        finally
+        {
+            try
+            {
+                if (Exists(filePath)) 
+                {
+                    Delete(filePath);
+                }
+            }
+            catch { /* ignore */ } // ncrunch: no coverage
+        }
+    }
+
+    public static string GetTempFilePath([Caller] string testName = "")
+    {
+        string subFolderName = typeof(CustomConfigManagerCore).Namespace + ".TestRuns";
+        string folderPath = Path.Combine(Path.GetTempPath(), subFolderName, testName);
+
+        if (!Directory.Exists(folderPath)) 
+            Directory.CreateDirectory(folderPath); // ncrunch: no coverage
+
+        string fileName = Path.GetRandomFileName().Replace(".", "") + ".xml";
+
+        return Path.Combine(folderPath, fileName);
     }
 }
