@@ -1,4 +1,4 @@
-﻿namespace JJ.Framework.Configuration.Core.Tests.Serial.Mappings;
+﻿namespace JJ.Framework.Configuration.Core.Tests.Serial.Helpers;
 
 internal class ConfigurationRoot
 {

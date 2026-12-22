@@ -1,6 +1,8 @@
 ﻿namespace JJ.Framework.Configuration.Core.Tests.Serial;
 
-public partial class CustomConfigManagerCoreTests
+[TestClass]
+[DoNotParallelize]
+public class SerialSetSectionFromDataTests
 {
     // From Text
         

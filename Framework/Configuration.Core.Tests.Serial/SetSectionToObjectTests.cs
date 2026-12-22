@@ -1,9 +1,8 @@
-﻿// ReSharper disable InvocationIsCultureSensitive
-namespace JJ.Framework.Configuration.Core.Tests.Serial;
+﻿namespace JJ.Framework.Configuration.Core.Tests.Serial;
 
 [TestClass]
 [DoNotParallelize]
-public partial class CustomConfigManagerCoreTests
+public class SetSectionToObjectTests
 {
     // SetSection / RefreshSection
 

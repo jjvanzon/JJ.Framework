@@ -1,14 +1,12 @@
-﻿namespace JJ.Framework.Configuration.Core.Tests.Serial;
+﻿namespace JJ.Framework.Configuration.Core.Tests.Serial.Helpers;
 
-public partial class CustomConfigManagerCoreTests
+internal static class TestIsolationHelper
 {
-    // Helpers
-
     private const int REPEATS = 3; // Subsequent loops hit cache
     private static readonly Lock _noParallel = new();
 
     /// <inheritdoc cref="_inisolation" />
-    private void InIsolation(Action action)
+    public static void InIsolation(Action action)
     {
         lock (_noParallel)
         {
@@ -24,11 +22,11 @@ public partial class CustomConfigManagerCoreTests
     }
 
     /// <inheritdoc cref="_isolatedwithtempfile" />
-    private void IsolatedWithTempFile(Action<string> actionWithFilePath, [Caller] string testName = "") 
+    public static void IsolatedWithTempFile(Action<string> actionWithFilePath, [Caller] string testName = "") 
         => InIsolation(() => WithTempFile(actionWithFilePath, testName));
 
     /// <inheritdoc cref="_loopinisolation" />
-    private void LoopInIsolation(Action action) => InIsolation(() =>
+    public static void LoopInIsolation(Action action) => InIsolation(() =>
     {
         for (int i = 0; i < REPEATS; i++)
         {

@@ -1,7 +1,9 @@
 ﻿// ReSharper disable UseSymbolAlias
 namespace JJ.Framework.Configuration.Core.Tests.Serial;
 
-public partial class CustomConfigManagerCoreTests
+[TestClass]
+[DoNotParallelize]
+public class ConfigEdgeCaseTests
 {
     // Empty Cases
 
