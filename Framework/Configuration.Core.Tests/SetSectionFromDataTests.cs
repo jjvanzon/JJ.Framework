@@ -6,7 +6,7 @@ public class SetSectionFromDataTests
     // From Text
 
     [TestMethod]
-    public void Test_CustomConfigManagerCore_FromText_WithSectionName()
+    public void Test_SetSection_FromText_WithSectionName()
     {
         string name = Name();
 
@@ -24,7 +24,7 @@ public class SetSectionFromDataTests
 
 
     [TestMethod]
-    public void Test_CustomConfigManagerCore_FromText_WithAssembly()
+    public void Test_SetSection_FromText_WithAssembly()
     {
         Assembly assembly = typeof(NameHelper).Assembly;
         string name = GetSectionName(assembly);
@@ -44,7 +44,7 @@ public class SetSectionFromDataTests
     // From Bytes
 
     [TestMethod]
-    public void Test_CustomConfigManagerCore_FromBytes_WithSectionName()
+    public void Test_SetSection_FromBytes_WithSectionName()
     {
         string name = Name();
 
@@ -64,7 +64,7 @@ public class SetSectionFromDataTests
 
 
     [TestMethod]
-    public void Test_CustomConfigManagerCore_FromBytes_WithAssembly()
+    public void Test_SetSection_FromBytes_WithAssembly()
     {
         Assembly assembly = typeof(Throw).Assembly;
         string name = GetSectionName(assembly);
@@ -86,7 +86,7 @@ public class SetSectionFromDataTests
     // From Stream
 
     [TestMethod]
-    public void Test_CustomConfigManagerCore_FromStream_WithSectionName()
+    public void Test_SetSection_FromStream_WithSectionName()
     {
         string name = Name();
 
@@ -106,7 +106,7 @@ public class SetSectionFromDataTests
 
 
     [TestMethod]
-    public void Test_CustomConfigManagerCore_FromStream_WithAssembly()
+    public void Test_SetSection_FromStream_WithAssembly()
     {
         var assembly = typeof(Reflect).Assembly;
         var name = GetSectionName(assembly);
@@ -128,7 +128,7 @@ public class SetSectionFromDataTests
     // From File Path
 
     [TestMethod]
-    public void Test_CustomConfigManagerCore_FromFilePath_WithSectionName()
+    public void Test_SetSection_FromFilePath_WithSectionName()
     {
         WithTempFile(filePath =>
         {
@@ -150,7 +150,7 @@ public class SetSectionFromDataTests
     }
 
     [TestMethod]
-    public void Test_CustomConfigManagerCore_FromFilePath_WithAssembly()
+    public void Test_SetSection_FromFilePath_WithAssembly()
     {
         WithTempFile(filePath =>
         {

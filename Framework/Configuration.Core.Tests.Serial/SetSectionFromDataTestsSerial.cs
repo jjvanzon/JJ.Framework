@@ -5,7 +5,7 @@
 public class SetSectionFromDataTestsSerial
 {
     [TestMethod]
-    public void Test_CustomConfigManagerCore_FromText()
+    public void Test_SetSection_FromText()
     {
         InIsolation(() =>
         { 
@@ -23,7 +23,7 @@ public class SetSectionFromDataTestsSerial
     }
     
     [TestMethod]
-    public void Test_CustomConfigManagerCore_FromBytes()
+    public void Test_SetSection_FromBytes()
     {
         InIsolation(() =>
         {
@@ -43,7 +43,7 @@ public class SetSectionFromDataTestsSerial
     }
         
     [TestMethod]
-    public void Test_CustomConfigManagerCore_FromStream()
+    public void Test_SetSection_FromStream()
     {
         InIsolation(() =>
         {
@@ -63,7 +63,7 @@ public class SetSectionFromDataTestsSerial
     }
 
     [TestMethod]
-    public void Test_CustomConfigManagerCore_FromFilePath()
+    public void Test_SetSection_FromFilePath()
     {
         IsolatedWithTempFile(filePath =>
         {

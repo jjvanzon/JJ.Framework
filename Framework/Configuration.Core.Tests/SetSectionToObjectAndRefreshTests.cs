@@ -4,7 +4,7 @@
 public class SetSectionToObjectAndRefreshTests
 {
     [TestMethod]
-    public void Test_CustomConfigManagerCore_SetSection_RefreshSection_ByName()
+    public void Test_SetSectionToObject_AndRefresh_ByName()
     {
         Loop(() =>
         {
@@ -25,7 +25,7 @@ public class SetSectionToObjectAndRefreshTests
     }
 
     [TestMethod]
-    public void Test_CustomConfigManagerCore_SetSection_RefreshSection_WithAssemblyName()
+    public void Test_SetSectionToObject_AndRefresh_WithAssemblyName()
     {
         Loop(() =>
         {

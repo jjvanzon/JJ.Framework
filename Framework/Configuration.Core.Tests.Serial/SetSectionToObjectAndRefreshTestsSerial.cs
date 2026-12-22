@@ -5,7 +5,7 @@
 public class SetSectionToObjectAndRefreshTestsSerial
 {
     [TestMethod]
-    public void Test_CustomConfigManagerCore_SetSection_RefreshSection()
+    public void Test_SetSectionToObject_AndRefresh()
     {
         LoopInIsolation(() =>
         {
