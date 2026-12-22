@@ -2,7 +2,7 @@
 
 [TestClass]
 [DoNotParallelize]
-public class SerialSetSectionFromDataTests
+public class SetSectionFromDataTestsSerial
 {
     // From Text
         
