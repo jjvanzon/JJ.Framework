@@ -1,0 +1,11 @@
+﻿global using System.Reflection;
+global using System.Xml.Serialization;
+global using Microsoft.VisualStudio.TestTools.UnitTesting;
+global using JJ.Framework.Reflection.Core;
+global using JJ.Framework.Logging.Core.Mappers;
+global using static JJ.Framework.Testing.Core.AssertCore;
+global using static JJ.Framework.Configuration.Core.CustomConfigManagerCore;
+global using static JJ.Framework.Configuration.Core.Tests.TestHelper;
+global using static JJ.Framework.Configuration.Core.Tests.AudioFileFormatEnum;
+global using static JJ.Framework.Configuration.Core.Tests.InterpolationTypeEnum;
+global using static JJ.Framework.Configuration.Core.Tests.TimeOutActionEnum;

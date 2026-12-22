@@ -9,6 +9,11 @@ public partial class CustomConfigManagerCoreTests
 {
     // Helpers
 
+    private const int REPEATS = 3; // Subsequent loops hit cache
+    private static readonly Assembly _assembly = typeof(MyConfig).Assembly;
+    private static readonly string _sectionName = _assembly.GetAssemblyName().ToLower();
+    private static readonly Lock _noParallel = new();
+
     /// <inheritdoc cref="_inisolation" />
     private void InIsolation(Action action)
     {
