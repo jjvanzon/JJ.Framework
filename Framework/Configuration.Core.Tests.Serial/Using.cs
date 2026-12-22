@@ -1,6 +1,4 @@
-﻿// ReSharper disable EmptyNamespace
-// ReSharper disable RedundantUsingDirective.Global
-global using System.IO;
+﻿global using System.IO;
 global using System.Reflection;
 global using System.Xml.Serialization;
 global using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -9,9 +7,6 @@ global using JJ.Framework.Exceptions.Core;
 global using JJ.Framework.Reflection.Core;
 global using JJ.Framework.Existence.Core;
 global using JJ.Framework.Testing.Core;
-global using JJ.Framework.Logging.Core;
-global using JJ.Framework.Logging.Core.Loggers;
-global using JJ.Framework.Logging.Core.Mappers;
 global using JJ.Framework.Configuration.Core.Tests.Serial.Helpers;
 global using JJ.Framework.Configuration.Core.Tests.docs;
 global using JJ.Framework.Configuration.Core.Tests.Helpers;
