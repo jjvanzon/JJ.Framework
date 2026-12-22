@@ -68,8 +68,8 @@ public partial class CustomConfigManagerCoreTests
     {
         LoopInIsolation(() =>
         {
-            Assembly assembly = typeof(string).Assembly;
-            Throws(() => GetSection<MyConfig>(assembly), "not found");
+            Assembly wrongAssembly = typeof(string).Assembly;
+            Throws(() => GetSection<MyConfig>(wrongAssembly), "not found");
         });
     }
 
@@ -132,8 +132,8 @@ public partial class CustomConfigManagerCoreTests
     {
         LoopInIsolation(() =>
         {
-            Assembly assembly = typeof(string).Assembly;
-            var config = TryGetSection<MyConfig>(assembly);
+            Assembly wrongAssembly = typeof(string).Assembly;
+            var config = TryGetSection<MyConfig>(wrongAssembly);
             IsNull(config);
         });
     }
