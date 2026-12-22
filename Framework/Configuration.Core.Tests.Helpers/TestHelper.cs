@@ -3,6 +3,7 @@ namespace JJ.Framework.Configuration.Core.Tests.Helpers;
 
 public static class TestHelper
 {
+    private const int REPEATS = 3; // Subsequent loops hit cache
     public static readonly Assembly _assembly = typeof(MyConfig).Assembly;
     public static readonly string _sectionName = _assembly.GetAssemblyName().ToLower();
 
@@ -43,6 +44,16 @@ public static class TestHelper
         AreEqual (false,    config.AzurePipelines.AudioPlayback);
         AreEqual (300,      config.AzurePipelines.SamplingRate);
         IsNull   (          config.AzurePipelines.ImpersonationMode);
+    }
+
+    public static void Loop(Action action)
+    {
+        ThrowIfNull(action);
+
+        for (int i = 0; i < REPEATS; i++)
+        {
+            action();
+        }
     }
 
     public static void WithTempFile(Action<string> actionWithFilePath, [Caller] string testName = "") 

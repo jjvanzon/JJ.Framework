@@ -2,7 +2,6 @@
 
 internal static class TestIsolationHelper
 {
-    private const int REPEATS = 3; // Subsequent loops hit cache
     private static readonly Lock _noParallel = new();
 
     /// <inheritdoc cref="_inisolation" />
@@ -26,11 +25,6 @@ internal static class TestIsolationHelper
         => InIsolation(() => WithTempFile(actionWithFilePath, testName));
 
     /// <inheritdoc cref="_loopinisolation" />
-    public static void LoopInIsolation(Action action) => InIsolation(() =>
-    {
-        for (int i = 0; i < REPEATS; i++)
-        {
-            action();
-        }
-    });
+    public static void LoopInIsolation(Action action) 
+        => InIsolation(() => Loop(action));
 }

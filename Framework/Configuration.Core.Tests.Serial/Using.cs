@@ -8,6 +8,7 @@ global using JJ.Framework.Common.Core;
 global using JJ.Framework.Exceptions.Core;
 global using JJ.Framework.Reflection.Core;
 global using JJ.Framework.Existence.Core;
+global using JJ.Framework.Testing.Core;
 global using JJ.Framework.Logging.Core;
 global using JJ.Framework.Logging.Core.Loggers;
 global using JJ.Framework.Logging.Core.Mappers;
