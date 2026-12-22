@@ -171,6 +171,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Core.Package.Tests", "Framework\Configuration.Core.Package.Tests\JJ.Framework.Configuration.Core.Package.Tests.csproj", "{ED2FFDFD-2D87-48D8-845F-B535AED5C393}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JJ.Framework.Configuration.Core.Package.Tests.Helpers", "Framework\Configuration.Core.Package.Tests.Helpers\JJ.Framework.Configuration.Core.Package.Tests.Helpers.csproj", "{0D7AAFDD-2081-84FB-5926-CFB4C79E631B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -1045,6 +1047,18 @@ Global
 		{ED2FFDFD-2D87-48D8-845F-B535AED5C393}.Release|x64.Build.0 = Release|Any CPU
 		{ED2FFDFD-2D87-48D8-845F-B535AED5C393}.Release|x86.ActiveCfg = Release|Any CPU
 		{ED2FFDFD-2D87-48D8-845F-B535AED5C393}.Release|x86.Build.0 = Release|Any CPU
+		{0D7AAFDD-2081-84FB-5926-CFB4C79E631B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0D7AAFDD-2081-84FB-5926-CFB4C79E631B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0D7AAFDD-2081-84FB-5926-CFB4C79E631B}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{0D7AAFDD-2081-84FB-5926-CFB4C79E631B}.Debug|x64.Build.0 = Debug|Any CPU
+		{0D7AAFDD-2081-84FB-5926-CFB4C79E631B}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{0D7AAFDD-2081-84FB-5926-CFB4C79E631B}.Debug|x86.Build.0 = Debug|Any CPU
+		{0D7AAFDD-2081-84FB-5926-CFB4C79E631B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0D7AAFDD-2081-84FB-5926-CFB4C79E631B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0D7AAFDD-2081-84FB-5926-CFB4C79E631B}.Release|x64.ActiveCfg = Release|Any CPU
+		{0D7AAFDD-2081-84FB-5926-CFB4C79E631B}.Release|x64.Build.0 = Release|Any CPU
+		{0D7AAFDD-2081-84FB-5926-CFB4C79E631B}.Release|x86.ActiveCfg = Release|Any CPU
+		{0D7AAFDD-2081-84FB-5926-CFB4C79E631B}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -1053,6 +1067,7 @@ Global
 		SolutionGuid = {8B958E8C-E60A-4645-9565-A8B8F94E2F5A}
 	EndGlobalSection
 	GlobalSection(SharedMSBuildProjectFiles) = preSolution
+		Framework\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems*{0d7aafdd-2081-84fb-5926-cfb4c79e631b}*SharedItemsImports = 5
 		Framework\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems*{10f385eb-8f6b-5f5e-802e-75d176f2ae36}*SharedItemsImports = 5
 		Framework\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems*{1409a34d-82f1-560f-4734-9df8ba3dac9b}*SharedItemsImports = 5
 		Framework\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems*{1beb8e62-fcb0-4b88-b142-23e720d5bacc}*SharedItemsImports = 13
