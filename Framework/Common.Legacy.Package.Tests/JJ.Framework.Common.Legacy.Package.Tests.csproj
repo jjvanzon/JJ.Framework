@@ -5,11 +5,11 @@
   </PropertyGroup>
   
   <ItemGroup>
-    <PackageReference Include="JJ.Framework.Common.Legacy" Version="0.262.7934" />
-    <PackageReference Include="JJ.Framework.IO.Legacy" Version="0.262.7934" />
-    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7934" />
-    <PackageReference Include="JJ.Framework.PlatformCompatibility.Core" Version="5.4.7934" />
-    <PackageReference Include="JJ.Framework.Testing.Legacy" Version="0.262.7934" />
+    <PackageReference Include="JJ.Framework.Common.Legacy" Version="0.262.7949" />
+    <PackageReference Include="JJ.Framework.IO.Legacy" Version="0.262.7949" />
+    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7949" />
+    <PackageReference Include="JJ.Framework.PlatformCompatibility.Core" Version="5.4.7949" />
+    <PackageReference Include="JJ.Framework.Testing.Legacy" Version="0.262.7949" />
     <PackageReference Include="MSTest" Version="3.6.3" />
   </ItemGroup>
 
