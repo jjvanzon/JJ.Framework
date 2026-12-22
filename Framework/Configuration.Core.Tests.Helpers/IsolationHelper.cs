@@ -1,12 +1,14 @@
-﻿namespace JJ.Framework.Configuration.Core.Tests.Serial.Helpers;
+﻿namespace JJ.Framework.Configuration.Core.Tests.Helpers;
 
-internal static class TestIsolationHelper
+public static class IsolationHelper
 {
     private static readonly Lock _noParallel = new();
 
     /// <inheritdoc cref="_inisolation" />
     public static void InIsolation(Action action)
     {
+        ThrowIfNull(action);
+
         lock (_noParallel)
         {
             try

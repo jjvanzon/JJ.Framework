@@ -1,5 +1,4 @@
 ﻿global using System.Reflection;
-global using System.Xml.Serialization;
 global using Microsoft.VisualStudio.TestTools.UnitTesting;
 global using JJ.Framework.Common.Core;
 global using JJ.Framework.Exceptions.Core;

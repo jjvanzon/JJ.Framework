@@ -4,7 +4,7 @@
 // ReSharper disable InvalidXmlDocComment
 // ReSharper disable CheckNamespace
 
-namespace JJ.Framework.Configuration.Core.Tests.docs;
+namespace JJ.Framework.Configuration.Core.Tests.Helpers.docs;
 
 // These are structs, so their syntax colorings are unobtrusive.
 
