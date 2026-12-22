@@ -4,8 +4,6 @@
 [DoNotParallelize]
 public class SetSectionFromDataTestsSerial
 {
-    // From Text
-        
     [TestMethod]
     public void Test_CustomConfigManagerCore_FromText()
     {
@@ -23,8 +21,6 @@ public class SetSectionFromDataTestsSerial
             AreEqual(1.23, config.NoteLength);
         });
     }
-
-    // From Bytes
     
     [TestMethod]
     public void Test_CustomConfigManagerCore_FromBytes()
@@ -45,8 +41,6 @@ public class SetSectionFromDataTestsSerial
             AreEqual(4.56, config.NoteLength);
         });
     }
-
-    // From Stream
         
     [TestMethod]
     public void Test_CustomConfigManagerCore_FromStream()
@@ -67,8 +61,6 @@ public class SetSectionFromDataTestsSerial
             AreEqual(7.89, config.NoteLength);
         });
     }
-
-    // From File Path
 
     [TestMethod]
     public void Test_CustomConfigManagerCore_FromFilePath()
