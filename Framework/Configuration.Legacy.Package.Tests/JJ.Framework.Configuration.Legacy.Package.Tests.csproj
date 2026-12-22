@@ -14,9 +14,9 @@
    
   <ItemGroup>
     <PackageReference Include="MSTest" Version="3.6.3" />
-    <PackageReference Include="JJ.Framework.Configuration.Legacy" Version="0.262.7934" />
-    <PackageReference Include="JJ.Framework.Testing.Legacy" Version="0.262.7934" />
-    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7934" />
+    <PackageReference Include="JJ.Framework.Configuration.Legacy" Version="0.262.7949" />
+    <PackageReference Include="JJ.Framework.Testing.Legacy" Version="0.262.7949" />
+    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7949" />
     <!-- TODO: Remove reference, already transitive through JJ.Framework.Configuration.Legacy. -->
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="6.0.2" />
   </ItemGroup>
