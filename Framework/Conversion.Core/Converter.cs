@@ -1,5 +1,4 @@
-﻿global using JJ.Framework.Reflection.Legacy;
-// ReSharper disable UseSymbolAlias
+﻿// ReSharper disable UseSymbolAlias
 namespace JJ.Framework.Conversion.Core;
 
 /// <inheritdoc cref="_converter" />
@@ -20,17 +19,9 @@ public static class Converter
             Type destType = typeof(TDest);
 
             // Convert null to null
-            if (source == null) 
+            if (source == null)
             {
-                if (destType.IsValueType)
-                {
-                    // TODO: Still doesn't return null.
-                    return default(TDest?);
-                }
-                else
-                {
-                    return (TDest?)(object?)null;
-                }
+                return default;
             }
 
             // Convert to base or interface
