@@ -166,8 +166,8 @@ public class ConverterTests
     {
         string? nullText = null;
         // TODO: Cast from null reference type to null struct not working.
-        //short? num = nullText.To<short>();
-        //IsNull(num);
+        short? num = nullText.To<short>();
+        IsNull(num);
     }
 
     [TestMethod]

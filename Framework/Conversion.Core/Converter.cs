@@ -1,4 +1,5 @@
-﻿// ReSharper disable UseSymbolAlias
+﻿global using JJ.Framework.Reflection.Legacy;
+// ReSharper disable UseSymbolAlias
 namespace JJ.Framework.Conversion.Core;
 
 /// <inheritdoc cref="_converter" />
@@ -16,11 +17,20 @@ public static class Converter
     {
         try
         {
+            Type destType = typeof(TDest);
+
             // Convert null to null
             if (source == null) 
             {
-                // TODO: Does not work between structs and reference types e.g. object? => short?
-                return (TDest?)(object?)null;
+                if (destType.IsValueType)
+                {
+                    // TODO: Still doesn't return null.
+                    return default(TDest?);
+                }
+                else
+                {
+                    return (TDest?)(object?)null;
+                }
             }
 
             // Convert to base or interface
@@ -28,8 +38,6 @@ public static class Converter
             {
                 return dest;
             }
-
-            Type destType = typeof(TDest);
 
             // Parse
             if (source is string str)

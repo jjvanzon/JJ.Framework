@@ -8,6 +8,8 @@ public static partial class AssertCore
 
     // AreEqual
 
+    // TODO: Conversion between literal int and nullable short not resolved. Same value throws assertion error.
+
     public static void AreEqual(object? expected, object? actual, [ArgExpress(nameof(actual))] string expression = "") 
         => Check(expected, actual, expression, () => Equals(expected, actual));
     
