@@ -71,4 +71,7 @@ public static class Converter
     }
 
     // TODO: <T1, T2> variant.
+    // TODO: With IFormatProvider
+    // TODO: Non-nullable variants somehow
+    // TODO: Struct variants somehow
 }

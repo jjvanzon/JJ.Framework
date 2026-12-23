@@ -3,6 +3,7 @@
     <Project Path="Framework/JJ.Framework.Collections/JJ.Framework.Collections.Legacy.csproj" />
     <Project Path="Framework/JJ.Framework.Exceptions/JJ.Framework.Exceptions.Legacy.csproj" />
     <Project Path="Framework/JJ.Framework.IO/JJ.Framework.IO.Legacy.csproj" />
+    <Project Path="Framework/JJ.Framework.Mathematics/JJ.Framework.Mathematics.Legacy.csproj" />
     <Project Path="Framework/Logging.Core/JJ.Framework.Logging.Core.csproj" />
     <Project Path="Framework/PlatformCompatibility.Core.SharedProject/JJ.Framework.PlatformCompatibility.Core.SharedProject.shproj" Id="e275ca1f-e6b3-4f2e-bff3-c1c24982f009" />
     <Project Path="Framework/PlatformCompatibility.Core/JJ.Framework.PlatformCompatibility.Core.csproj" />
@@ -42,9 +43,12 @@
   <Project Path="Framework/Configuration.Core.Tests/JJ.Framework.Configuration.Core.Tests.csproj" />
   <Project Path="Framework/Configuration.Core/JJ.Framework.Configuration.Core.csproj" />
   <Project Path="Framework/Configuration.MSBuild/JJ.Framework.Configuration.MSBuild.csproj" />
+  <Project Path="Framework/Conversion.Core.Tests/JJ.Framework.Conversion.Core.Tests.csproj" />
   <Project Path="Framework/Conversion.Core/JJ.Framework.Conversion.Core.csproj" />
   <Project Path="Framework/JJ.Framework.Configuration.Tests/JJ.Framework.Configuration.Legacy.Tests.csproj" />
   <Project Path="Framework/JJ.Framework.Configuration/JJ.Framework.Configuration.Legacy.csproj" />
+  <Project Path="Framework/JJ.Framework.Xml.Linq/JJ.Framework.Xml.Linq.Legacy.csproj" />
+  <Project Path="Framework/JJ.Framework.Xml.Tests/JJ.Framework.Xml.Legacy.Tests.csproj" />
   <Project Path="Framework/JJ.Framework.Xml/JJ.Framework.Xml.Legacy.csproj" />
   <Project Path="Framework\Build\JJ.Framework.Build.csproj" />
 </Solution>
