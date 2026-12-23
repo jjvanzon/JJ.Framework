@@ -14,7 +14,6 @@ public static class AppSettingsCore<TInterface>
 
     private static TValue ConvertValue<TValue>(object input)
     {
-        // TODO: Make a decent port of a conversion helper. Call it Conversion.Core? Make it more flexible?
         //return ConversionHelper.ConvertValue<TValue>(stringValue);
         return (TValue)Convert.ChangeType(input, typeof(TValue));
     }

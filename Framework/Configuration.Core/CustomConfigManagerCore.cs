@@ -1,10 +1,4 @@
-﻿#pragma warning disable IDE0060 // Unused parameter
-// ReSharper disable UnusedParameter.Global
-// ReSharper disable UnusedParameter.Local
-// ReSharper disable UseSymbolAlias
-// ReSharper disable MethodOverloadWithOptionalParameter
-
-namespace JJ.Framework.Configuration.Core;
+﻿namespace JJ.Framework.Configuration.Core;
 
 /// <inheritdoc cref="_customconfigmanagercore" />
 public static class CustomConfigManagerCore

@@ -32,7 +32,6 @@ public class AppSettingsTests
     [TestMethod]
     public void Test_AppSettingsCore_ClassicStatic()
     {
-        // TODO: Add to docs suggestion to use an interface instead.
         string str1 = AppSettingsCore.Get("mySetting");
         AreEqual("10", str1);
 
@@ -47,22 +46,17 @@ public class AppSettingsTests
         AreEqual(10, val);
     }
 
-    // TODO
-    [TestMethod]
-    public void Test_AppSettingsCore_ViaVariable()
-    {
-        //int mySetting;
-        //AppSettingsCore.Get(ref mySetting);
-    }
+    // Impossible syntaxes:
+    
+    // int val = CustomConfigManagerCore.AppSettings.Get<ISettings>(x => x.MySetting);
+    //   (2nd type argumetn needs to be passed for the value type.)
 
-    // TODO: Distinction between Get and TryGet
+    // int val = CustomConfigManagerCore.AppSettings<ISettings>[x => x.MySetting]; 
+    //   (Indexer can't be generic.)
 
-    // TODO: Test various variable types, nullable types.
-    // TODO: Short static GetAppSetting("mySetting") or something?
-    // TODO:
-    // Too ugly:
-    // Strongly Typed via ConfigManager?
-    //int val1 = CustomConfigManagerCore.AppSettings<ISettings>[x => x.MySetting];
-    //int val2 = CustomConfigManagerCore.AppSettings<ISettings>.Get(x => x.MySetting);
-    //int val2 = CustomConfigManagerCore.AppSettings.Get<ISettings>(x => x.MySetting);
+    // int val = CustomConfigManagerCore.AppSettings<ISettings>.Get(x => x.MySetting);
+    //   (Property can't be generic.)
+
+    // int val = CustomConfigManagerCore.AppSettings<ISettings>().Get(x => x.MySetting);
+    //   (AppSettings<T> method would clash with the property.)
 }

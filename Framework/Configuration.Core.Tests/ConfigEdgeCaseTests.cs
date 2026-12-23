@@ -71,8 +71,8 @@ public class ConfigEdgeCaseTests
         AreEqual(20, myOtherConfig.Value);
 
         // Assert
-        // TODO: Use for assertion of a later config root reading.
         // TODO: Simulate reading out the section "configuration" with the wrong type. It should raise an exception saying what to do: use the framework's own mapping type. For behavior compatible with System.Configuration. (Can we make it better intead?)
+        // TODO: Use for assertion of a later config root reading.
         //// Assert ConfigSections section
         //const string expectedType = "JJ.Framework.Configuration.Legacy.ConfigurationSectionHandler, JJ.Framework.Configuration.Legacy";
         //
