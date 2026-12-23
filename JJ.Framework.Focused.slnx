@@ -20,7 +20,6 @@
     <Project Path="Framework\JJ.Framework.Reflection\JJ.Framework.Reflection.Legacy.csproj" />
     <Project Path="Framework\JJ.Framework.Testing\JJ.Framework.Testing.Legacy.csproj" />
     <Project Path="Framework\Reflection.Core\JJ.Framework.Reflection.Core.csproj" />
-    <Project Path="Framework\Testing.Core\JJ.Framework.Testing.Core.csproj" />
     <Project Path="Framework\Text.Core\JJ.Framework.Text.Core.csproj" />
   </Folder>
   <Folder Name="/Solution Items/">
@@ -52,5 +51,7 @@
   <Project Path="Framework/JJ.Framework.Xml.Linq/JJ.Framework.Xml.Linq.Legacy.csproj" />
   <Project Path="Framework/JJ.Framework.Xml.Tests/JJ.Framework.Xml.Legacy.Tests.csproj" />
   <Project Path="Framework/JJ.Framework.Xml/JJ.Framework.Xml.Legacy.csproj" />
+  <Project Path="Framework/Testing.Core.Tests/JJ.Framework.Testing.Core.Tests.csproj" />
   <Project Path="Framework\Build\JJ.Framework.Build.csproj" />
+  <Project Path="Framework\Testing.Core\JJ.Framework.Testing.Core.csproj" />
 </Solution>

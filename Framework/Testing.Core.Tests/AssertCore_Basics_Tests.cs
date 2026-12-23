@@ -8,26 +8,26 @@ public class AssertCore_Basics_Tests
     
     [TestMethod]
     public void Test_AssertCore_IsTrue_Value_Fails() 
-        => Throws(() => IsTrue(false), "Assert.IsTrue failed.");
+        => Throws(() => IsTrue(false), "IsTrue failed.");
     
     [TestMethod]
     public void Test_AssertCore_IsFalse_Value_Succeeds() => IsFalse(false);
     
     [TestMethod]
     public void Test_AssertCore_IsFalse_Value_Fails()
-        => Throws(() => IsFalse(true), "Assert.IsFalse failed.");
+        => Throws(() => IsFalse(true), "IsFalse failed.");
     
     [TestMethod]
     public void Test_AssertCore_IsTrue_WithMessage_Succeeds() => IsTrue(true, "It went wrong.");
     
     [TestMethod]
     public void Test_AssertCore_IsTrue_WithMessage_Fails() 
-        => Throws(() => IsTrue(false, "It went wrong."), "Assert.IsTrue failed.", "It went wrong.");
+        => Throws(() => IsTrue(false, "It went wrong."), "IsTrue failed.", "It went wrong.");
     
     [TestMethod]
     public void Test_AssertCore_IsFalse_WithMessage_Succeeds() => IsFalse(false, "It went wrong.");
     
     [TestMethod]
     public void Test_AssertCore_IsFalse_WithMessage_Fails() 
-        => Throws(() => IsFalse(true, "It went wrong."), "Assert.IsFalse failed.", "It went wrong.");
+        => Throws(() => IsFalse(true, "It went wrong."), "IsFalse failed.", "It went wrong.");
 }

@@ -39,16 +39,29 @@ public static partial class AssertCore
     private static string FormatTestedExpressionMessage(string messageOrExpression) 
         => Has(messageOrExpression) ? $"Tested: '{messageOrExpression}'." : "";
 
-    // TODO: This message build-up could be customized
-    //  independently from Legacy. Does not need to be like legacy.
-        
     private static string GetExpectedActualMessage<T>(string methodName, T expected, T actual, string message)
-        => $@"Assert.{methodName} failed. Expected <{(expected != null ? expected.ToString() : "null")}>, Actual <{(actual != null ? actual.ToString() : "null")}>.{(!string.IsNullOrEmpty(message) ? " " : "")}{message}";
-        
+    {
+        string expectedDescriptor = $"{expected?.ToString() ?? "null"}";
+        string actualDescriptor   = $"{actual?.ToString() ?? "null"}";
+
+        // Same ToString? Include Type info.
+        if (expectedDescriptor == actualDescriptor)
+        {
+            if (expected != null) expectedDescriptor = $"{expected.GetType()} " + expectedDescriptor;
+            if (actual   != null) actualDescriptor   = $"{actual  .GetType()} " + actualDescriptor;
+        }
+
+        expectedDescriptor = "Expected: " + expectedDescriptor;
+        actualDescriptor   = "Actual: " + actualDescriptor;
+         
+        string joined = Join(", ", expectedDescriptor, actualDescriptor, message);
+        return $"{methodName} failed. {joined}";
+    }
+
     private static string GetFailureMessage(string methodName, string message)
     {
         string separator = Has(message) ? " " : "";
 
-        return $"Assert.{methodName} failed.{separator}{message}";
+        return $"{methodName} failed.{separator}{message}";
     }
 }
