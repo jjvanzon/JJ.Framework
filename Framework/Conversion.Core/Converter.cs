@@ -87,6 +87,4 @@ public static class Converter
  
         return (TDest)System.Convert.ChangeType(source, destType);
     }
-
-
 }

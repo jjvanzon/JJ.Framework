@@ -14,7 +14,7 @@ public class ConverterTests
     public void Test_Converter_ReferenceTypeToObject()
     {
         CultureInfo cultureInfo = _cultureInfo;
-        object obj = Convert<object>(cultureInfo);
+        object obj = cultureInfo.Convert<object>();
         IsNotNull(obj);
         AreEqual(cultureInfo, obj);
     }
@@ -23,7 +23,7 @@ public class ConverterTests
     public void Test_Converter_ReferenceTypeToObject_Nullable()
     {
         CultureInfo? cultureInfo = _cultureInfo;
-        object? obj = Convert<object>(cultureInfo);
+        object? obj = cultureInfo.Convert<object>();
         IsNotNull(obj);
         AreEqual(cultureInfo, obj);
     }
@@ -49,7 +49,7 @@ public class ConverterTests
     [TestMethod]
     public void Test_Converter_TextToObject()
     {
-        object obj = Convert<object>("hi");
+        object obj = "hi".Convert<object>();
         AreEqual("hi", obj);
     }
 
@@ -57,7 +57,7 @@ public class ConverterTests
     public void Test_Converter_TextToObject_Nullable()
     {
         string? text = "hi";
-        object? obj = Convert<object>(text);
+        object? obj = text.Convert<object>();
         AreEqual("hi", obj);
     }
 
@@ -65,7 +65,7 @@ public class ConverterTests
     public void Test_Converter_TextToObject_Null()
     {
         string? text = null;
-        object? obj = Convert<object>(text);
+        object? obj = text.Convert<object>();
         IsNull(obj);
     }
 

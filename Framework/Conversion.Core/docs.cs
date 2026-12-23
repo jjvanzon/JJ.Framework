@@ -5,9 +5,6 @@
 
 namespace JJ.Framework.Conversion.Core.docs;
 
-/// <inheritdoc cref="_converter" />
-public struct _convert;
-
 /// <summary>
 /// Converts between types using the conversion method 
 /// most proper for those types.
@@ -18,4 +15,10 @@ public struct _convert;
 /// we sometimes just want to convert from this to that
 /// and not worry about it anymore.
 /// </summary>
+public struct _convert;
+
+/// <inheritdoc cref="_convert" />
 public struct _converter;
+
+/// <inheritdoc cref="_convert" />
+public struct _converterextensions;
