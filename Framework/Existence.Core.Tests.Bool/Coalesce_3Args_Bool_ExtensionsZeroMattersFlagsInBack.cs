@@ -11,28 +11,28 @@ public class Coalesce_3Args_Bool_ExtensionsZeroMattersFlagsInBack : TestBase
              NoNullRet(false, NullBool  .Coalesce(NullyFalse, NullBool,                false));
              NoNullRet(false, NullBool  .Coalesce(NullyFalse, NullBool,   zeroMatters       ));
              NoNullRet(false, NullBool  .Coalesce(NullyFalse, NullBool,   zeroMatters: true ));
-Throws(() => NoNullRet(false, NullBool  .Coalesce(NullyFalse, NullBool,                true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullBool  .Coalesce(NullyFalse, NullBool,                true )), "Actual: True"); // Not a flag
 
              NoNullRet(true,  NullBool  .Coalesce(NullyFalse, NullyTrue                     ));
              NoNullRet(true,  NullBool  .Coalesce(NullyFalse, NullyTrue,  zeroMatters: false));
              NoNullRet(true,  NullBool  .Coalesce(NullyFalse, NullyTrue,               false));
              NoNullRet(false, NullBool  .Coalesce(NullyFalse, NullyTrue,  zeroMatters       ));
              NoNullRet(false, NullBool  .Coalesce(NullyFalse, NullyTrue,  zeroMatters: true ));
-Throws(() => NoNullRet(false, NullBool  .Coalesce(NullyFalse, NullyTrue,               true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullBool  .Coalesce(NullyFalse, NullyTrue,               true )), "Actual: True"); // Not a flag
              
              NoNullRet(false, NullBool  .Coalesce(NullyFalse, False                         ));
              NoNullRet(false, NullBool  .Coalesce(NullyFalse, False,      zeroMatters: false));
              NoNullRet(false, NullBool  .Coalesce(NullyFalse, False,                   false));
              NoNullRet(false, NullBool  .Coalesce(NullyFalse, False,      zeroMatters       ));
              NoNullRet(false, NullBool  .Coalesce(NullyFalse, False,      zeroMatters: true ));
-Throws(() => NoNullRet(false, NullBool  .Coalesce(NullyFalse, False,                   true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullBool  .Coalesce(NullyFalse, False,                   true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  NullBool  .Coalesce(NullyFalse, True                          ));
              NoNullRet(true,  NullBool  .Coalesce(NullyFalse, True,       zeroMatters: false));
              NoNullRet(true,  NullBool  .Coalesce(NullyFalse, True,                    false));
              NoNullRet(false, NullBool  .Coalesce(NullyFalse, True,       zeroMatters       ));
              NoNullRet(false, NullBool  .Coalesce(NullyFalse, True,       zeroMatters: true ));
-Throws(() => NoNullRet(false, NullBool  .Coalesce(NullyFalse, True,                    true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullBool  .Coalesce(NullyFalse, True,                    true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  NullBool  .Coalesce(NullyTrue,  NullBool                      ));
              NoNullRet(true,  NullBool  .Coalesce(NullyTrue,  NullBool,   zeroMatters: false));
@@ -67,35 +67,35 @@ Throws(() => NoNullRet(false, NullBool  .Coalesce(NullyFalse, True,             
              NoNullRet(false, NullBool  .Coalesce(False,      NullyFalse,              false));
              NoNullRet(false, NullBool  .Coalesce(False,      NullyFalse, zeroMatters       ));
              NoNullRet(false, NullBool  .Coalesce(False,      NullyFalse, zeroMatters: true ));
-Throws(() => NoNullRet(false, NullBool  .Coalesce(False,      NullyFalse,              true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullBool  .Coalesce(False,      NullyFalse,              true )), "Actual: True"); // Not a flag
              
              NoNullRet(false, NullBool  .Coalesce(False,      NullBool                      ));
              NoNullRet(false, NullBool  .Coalesce(False,      NullBool,   zeroMatters: false));
              NoNullRet(false, NullBool  .Coalesce(False,      NullBool,                false));
              NoNullRet(false, NullBool  .Coalesce(False,      NullBool,   zeroMatters       ));
              NoNullRet(false, NullBool  .Coalesce(False,      NullBool,   zeroMatters: true ));
-Throws(() => NoNullRet(false, NullBool  .Coalesce(False,      NullBool,                true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullBool  .Coalesce(False,      NullBool,                true )), "Actual: True"); // Not a flag
              
              NoNullRet(false, NullBool  .Coalesce(False,      NullyFalse                    ));
              NoNullRet(false, NullBool  .Coalesce(False,      NullyFalse, zeroMatters: false));
              NoNullRet(false, NullBool  .Coalesce(False,      NullyFalse,              false));
              NoNullRet(false, NullBool  .Coalesce(False,      NullyFalse, zeroMatters       ));
              NoNullRet(false, NullBool  .Coalesce(False,      NullyFalse, zeroMatters: true ));
-Throws(() => NoNullRet(false, NullBool  .Coalesce(False,      NullyFalse,              true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullBool  .Coalesce(False,      NullyFalse,              true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  NullBool  .Coalesce(False,      NullyTrue                     ));
              NoNullRet(true,  NullBool  .Coalesce(False,      NullyTrue,  zeroMatters: false));
              NoNullRet(true,  NullBool  .Coalesce(False,      NullyTrue,               false));
              NoNullRet(false, NullBool  .Coalesce(False,      NullyTrue,  zeroMatters       ));
              NoNullRet(false, NullBool  .Coalesce(False,      NullyTrue,  zeroMatters: true ));
-Throws(() => NoNullRet(false, NullBool  .Coalesce(False,      NullyTrue,               true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullBool  .Coalesce(False,      NullyTrue,               true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  NullBool  .Coalesce(False,      True                          ));
              NoNullRet(true,  NullBool  .Coalesce(False,      True,       zeroMatters: false));
              NoNullRet(true,  NullBool  .Coalesce(False,      True,                    false));
              NoNullRet(false, NullBool  .Coalesce(False,      True,       zeroMatters       ));
              NoNullRet(false, NullBool  .Coalesce(False,      True,       zeroMatters: true ));
-Throws(() => NoNullRet(false, NullBool  .Coalesce(False,      True,                    true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullBool  .Coalesce(False,      True,                    true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  NullBool  .Coalesce(True,       NullBool                      ));
              NoNullRet(true,  NullBool  .Coalesce(True,       NullBool,   zeroMatters: false));
@@ -134,112 +134,112 @@ Throws(() => NoNullRet(false, NullBool  .Coalesce(False,      True,             
              NoNullRet(false, NullyFalse.Coalesce(NullBool,   NullyFalse,              false));
              NoNullRet(false, NullyFalse.Coalesce(NullBool,   NullyFalse, zeroMatters       ));
              NoNullRet(false, NullyFalse.Coalesce(NullBool,   NullyFalse, zeroMatters: true ));
-Throws(() => NoNullRet(false, NullyFalse.Coalesce(NullBool,   NullyFalse,              true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullyFalse.Coalesce(NullBool,   NullyFalse,              true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  NullyFalse.Coalesce(NullBool,   NullyTrue                     ));
              NoNullRet(true,  NullyFalse.Coalesce(NullBool,   NullyTrue,  zeroMatters: false));
              NoNullRet(true,  NullyFalse.Coalesce(NullBool,   NullyTrue,               false));
              NoNullRet(false, NullyFalse.Coalesce(NullBool,   NullyTrue,  zeroMatters       ));
              NoNullRet(false, NullyFalse.Coalesce(NullBool,   NullyTrue,  zeroMatters: true ));
-Throws(() => NoNullRet(false, NullyFalse.Coalesce(NullBool,   NullyTrue,               true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullyFalse.Coalesce(NullBool,   NullyTrue,               true )), "Actual: True"); // Not a flag
              
              NoNullRet(false, NullyFalse.Coalesce(NullBool,   False                         ));
              NoNullRet(false, NullyFalse.Coalesce(NullBool,   False,      zeroMatters: false));
              NoNullRet(false, NullyFalse.Coalesce(NullBool,   False,                   false));
              NoNullRet(false, NullyFalse.Coalesce(NullBool,   False,      zeroMatters       ));
              NoNullRet(false, NullyFalse.Coalesce(NullBool,   False,      zeroMatters: true ));
-Throws(() => NoNullRet(false, NullyFalse.Coalesce(NullBool,   False,                   true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullyFalse.Coalesce(NullBool,   False,                   true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  NullyFalse.Coalesce(NullBool,   True                          ));
              NoNullRet(true,  NullyFalse.Coalesce(NullBool,   True,       zeroMatters: false));
              NoNullRet(true,  NullyFalse.Coalesce(NullBool,   True,                    false));
              NoNullRet(false, NullyFalse.Coalesce(NullBool,   True,       zeroMatters       ));
              NoNullRet(false, NullyFalse.Coalesce(NullBool,   True,       zeroMatters: true ));
-Throws(() => NoNullRet(false, NullyFalse.Coalesce(NullBool,   True,                    true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullyFalse.Coalesce(NullBool,   True,                    true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  NullyFalse.Coalesce(NullyTrue,  NullBool                      ));
              NoNullRet(true,  NullyFalse.Coalesce(NullyTrue,  NullBool,   zeroMatters: false));
              NoNullRet(true,  NullyFalse.Coalesce(NullyTrue,  NullBool,                false));
              NoNullRet(false, NullyFalse.Coalesce(NullyTrue,  NullBool,   zeroMatters       ));
              NoNullRet(false, NullyFalse.Coalesce(NullyTrue,  NullBool,   zeroMatters: true ));
-Throws(() => NoNullRet(false, NullyFalse.Coalesce(NullyTrue,  NullBool,                true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullyFalse.Coalesce(NullyTrue,  NullBool,                true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  NullyFalse.Coalesce(NullyTrue,  NullyFalse                    ));
              NoNullRet(true,  NullyFalse.Coalesce(NullyTrue,  NullyFalse, zeroMatters: false));
              NoNullRet(true,  NullyFalse.Coalesce(NullyTrue,  NullyFalse,              false));
              NoNullRet(false, NullyFalse.Coalesce(NullyTrue,  NullyFalse, zeroMatters       ));
              NoNullRet(false, NullyFalse.Coalesce(NullyTrue,  NullyFalse, zeroMatters: true ));
-Throws(() => NoNullRet(false, NullyFalse.Coalesce(NullyTrue,  NullyFalse,              true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullyFalse.Coalesce(NullyTrue,  NullyFalse,              true )), "Actual: True"); // Not a flag
         
              NoNullRet(true,  NullyFalse.Coalesce(NullyTrue,  False                         ));
              NoNullRet(true,  NullyFalse.Coalesce(NullyTrue,  False,      zeroMatters: false));
              NoNullRet(true,  NullyFalse.Coalesce(NullyTrue,  False,                   false));
              NoNullRet(false, NullyFalse.Coalesce(NullyTrue,  False,      zeroMatters       ));
              NoNullRet(false, NullyFalse.Coalesce(NullyTrue,  False,      zeroMatters: true ));
-Throws(() => NoNullRet(false, NullyFalse.Coalesce(NullyTrue,  False,                   true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullyFalse.Coalesce(NullyTrue,  False,                   true )), "Actual: True"); // Not a flag
         
              NoNullRet(true,  NullyFalse.Coalesce(NullyTrue,  True                          ));
              NoNullRet(true,  NullyFalse.Coalesce(NullyTrue,  True,       zeroMatters: false));
              NoNullRet(true,  NullyFalse.Coalesce(NullyTrue,  True,                    false));
              NoNullRet(false, NullyFalse.Coalesce(NullyTrue,  True,       zeroMatters       ));
              NoNullRet(false, NullyFalse.Coalesce(NullyTrue,  True,       zeroMatters: true ));
-Throws(() => NoNullRet(false, NullyFalse.Coalesce(NullyTrue,  True,                    true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullyFalse.Coalesce(NullyTrue,  True,                    true )), "Actual: True"); // Not a flag
         
              NoNullRet(false, NullyFalse.Coalesce(False,      NullBool                      ));
              NoNullRet(false, NullyFalse.Coalesce(False,      NullBool,   zeroMatters: false));
              NoNullRet(false, NullyFalse.Coalesce(False,      NullBool,                false));
              NoNullRet(false, NullyFalse.Coalesce(False,      NullBool,   zeroMatters       ));
              NoNullRet(false, NullyFalse.Coalesce(False,      NullBool,   zeroMatters: true ));
-Throws(() => NoNullRet(false, NullyFalse.Coalesce(False,      NullBool,                true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullyFalse.Coalesce(False,      NullBool,                true )), "Actual: True"); // Not a flag
              
              NoNullRet(false, NullyFalse.Coalesce(False,      NullyFalse                    ));
              NoNullRet(false, NullyFalse.Coalesce(False,      NullyFalse, zeroMatters: false));
              NoNullRet(false, NullyFalse.Coalesce(False,      NullyFalse,              false));
              NoNullRet(false, NullyFalse.Coalesce(False,      NullyFalse, zeroMatters       ));
              NoNullRet(false, NullyFalse.Coalesce(False,      NullyFalse, zeroMatters: true ));
-Throws(() => NoNullRet(false, NullyFalse.Coalesce(False,      NullyFalse,              true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullyFalse.Coalesce(False,      NullyFalse,              true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  NullyFalse.Coalesce(False,      NullyTrue                     ));
              NoNullRet(true,  NullyFalse.Coalesce(False,      NullyTrue,  zeroMatters: false));
              NoNullRet(true,  NullyFalse.Coalesce(False,      NullyTrue,               false));
              NoNullRet(false, NullyFalse.Coalesce(False,      NullyTrue,  zeroMatters       ));
              NoNullRet(false, NullyFalse.Coalesce(False,      NullyTrue,  zeroMatters: true ));
-Throws(() => NoNullRet(false, NullyFalse.Coalesce(False,      NullyTrue,               true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullyFalse.Coalesce(False,      NullyTrue,               true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  NullyFalse.Coalesce(False,      True                          ));
              NoNullRet(true,  NullyFalse.Coalesce(False,      True,       zeroMatters: false));
              NoNullRet(true,  NullyFalse.Coalesce(False,      True,                    false));
              NoNullRet(false, NullyFalse.Coalesce(False,      True,       zeroMatters       ));
              NoNullRet(false, NullyFalse.Coalesce(False,      True,       zeroMatters: true ));
-Throws(() => NoNullRet(false, NullyFalse.Coalesce(False,      True,                    true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullyFalse.Coalesce(False,      True,                    true )), "Actual: True"); // Not a flag
         
              NoNullRet(true,  NullyFalse.Coalesce(True,       NullBool                      ));
              NoNullRet(true,  NullyFalse.Coalesce(True,       NullBool,   zeroMatters: false));
              NoNullRet(true,  NullyFalse.Coalesce(True,       NullBool,                false));
              NoNullRet(false, NullyFalse.Coalesce(True,       NullBool,   zeroMatters       ));
              NoNullRet(false, NullyFalse.Coalesce(True,       NullBool,   zeroMatters: true ));
-Throws(() => NoNullRet(false, NullyFalse.Coalesce(True,       NullBool,                true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullyFalse.Coalesce(True,       NullBool,                true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  NullyFalse.Coalesce(True,       NullyFalse                    ));
              NoNullRet(true,  NullyFalse.Coalesce(True,       NullyFalse, zeroMatters: false));
              NoNullRet(true,  NullyFalse.Coalesce(True,       NullyFalse,              false));
              NoNullRet(false, NullyFalse.Coalesce(True,       NullyFalse, zeroMatters       ));
              NoNullRet(false, NullyFalse.Coalesce(True,       NullyFalse, zeroMatters: true ));
-Throws(() => NoNullRet(false, NullyFalse.Coalesce(True,       NullyFalse,              true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullyFalse.Coalesce(True,       NullyFalse,              true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  NullyFalse.Coalesce(True,       NullyTrue                     ));
              NoNullRet(true,  NullyFalse.Coalesce(True,       NullyTrue,  zeroMatters: false));
              NoNullRet(true,  NullyFalse.Coalesce(True,       NullyTrue,               false));
              NoNullRet(false, NullyFalse.Coalesce(True,       NullyTrue,  zeroMatters       ));
              NoNullRet(false, NullyFalse.Coalesce(True,       NullyTrue,  zeroMatters: true ));
-Throws(() => NoNullRet(false, NullyFalse.Coalesce(True,       NullyTrue,               true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullyFalse.Coalesce(True,       NullyTrue,               true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  NullyFalse.Coalesce(True,       False                         ));
              NoNullRet(true,  NullyFalse.Coalesce(True,       False,      zeroMatters: false));
              NoNullRet(true,  NullyFalse.Coalesce(True,       False,                   false));
              NoNullRet(false, NullyFalse.Coalesce(True,       False,      zeroMatters       ));
              NoNullRet(false, NullyFalse.Coalesce(True,       False,      zeroMatters: true ));
-Throws(() => NoNullRet(false, NullyFalse.Coalesce(True,       False,                   true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, NullyFalse.Coalesce(True,       False,                   true )), "Actual: True"); // Not a flag
     }
 
     [TestMethod]
@@ -366,112 +366,112 @@ Throws(() => NoNullRet(false, NullyFalse.Coalesce(True,       False,            
              NoNullRet(false, False     .Coalesce(NullBool,   NullyFalse,              false));
              NoNullRet(false, False     .Coalesce(NullBool,   NullyFalse, zeroMatters       ));
              NoNullRet(false, False     .Coalesce(NullBool,   NullyFalse, zeroMatters: true ));
-Throws(() => NoNullRet(false, False     .Coalesce(NullBool,   NullyFalse,              true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, False     .Coalesce(NullBool,   NullyFalse,              true )), "Actual: True"); // Not a flag
         
              NoNullRet(true,  False     .Coalesce(NullBool,   NullyTrue                     ));
              NoNullRet(true,  False     .Coalesce(NullBool,   NullyTrue,  zeroMatters: false));
              NoNullRet(true,  False     .Coalesce(NullBool,   NullyTrue,               false));
              NoNullRet(false, False     .Coalesce(NullBool,   NullyTrue,  zeroMatters       ));
              NoNullRet(false, False     .Coalesce(NullBool,   NullyTrue,  zeroMatters: true ));
-Throws(() => NoNullRet(false, False     .Coalesce(NullBool,   NullyTrue,               true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, False     .Coalesce(NullBool,   NullyTrue,               true )), "Actual: True"); // Not a flag
              
              NoNullRet(false, False     .Coalesce(NullBool,   False                         ));
              NoNullRet(false, False     .Coalesce(NullBool,   False,      zeroMatters: false));
              NoNullRet(false, False     .Coalesce(NullBool,   False,                   false));
              NoNullRet(false, False     .Coalesce(NullBool,   False,      zeroMatters       ));
              NoNullRet(false, False     .Coalesce(NullBool,   False,      zeroMatters: true ));
-Throws(() => NoNullRet(false, False     .Coalesce(NullBool,   False,                   true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, False     .Coalesce(NullBool,   False,                   true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  False     .Coalesce(NullBool,   True                          ));
              NoNullRet(true,  False     .Coalesce(NullBool,   True,       zeroMatters: false));
              NoNullRet(true,  False     .Coalesce(NullBool,   True,                    false));
              NoNullRet(false, False     .Coalesce(NullBool,   True,       zeroMatters       ));
              NoNullRet(false, False     .Coalesce(NullBool,   True,       zeroMatters: true ));
-Throws(() => NoNullRet(false, False     .Coalesce(NullBool,   True,                    true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, False     .Coalesce(NullBool,   True,                    true )), "Actual: True"); // Not a flag
           
              NoNullRet(false, False     .Coalesce(NullyFalse, NullBool                      ));
              NoNullRet(false, False     .Coalesce(NullyFalse, NullBool,   zeroMatters: false));
              NoNullRet(false, False     .Coalesce(NullyFalse, NullBool,                false));
              NoNullRet(false, False     .Coalesce(NullyFalse, NullBool,   zeroMatters       ));
              NoNullRet(false, False     .Coalesce(NullyFalse, NullBool,   zeroMatters: true ));
-Throws(() => NoNullRet(false, False     .Coalesce(NullyFalse, NullBool,                true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, False     .Coalesce(NullyFalse, NullBool,                true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  False     .Coalesce(NullyFalse, NullyTrue                     ));
              NoNullRet(true,  False     .Coalesce(NullyFalse, NullyTrue,  zeroMatters: false));
              NoNullRet(true,  False     .Coalesce(NullyFalse, NullyTrue,               false));
              NoNullRet(false, False     .Coalesce(NullyFalse, NullyTrue,  zeroMatters       ));
              NoNullRet(false, False     .Coalesce(NullyFalse, NullyTrue,  zeroMatters: true ));
-Throws(() => NoNullRet(false, False     .Coalesce(NullyFalse, NullyTrue,               true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, False     .Coalesce(NullyFalse, NullyTrue,               true )), "Actual: True"); // Not a flag
              
              NoNullRet(false, False     .Coalesce(NullyFalse, False                         ));
              NoNullRet(false, False     .Coalesce(NullyFalse, False,      zeroMatters: false));
              NoNullRet(false, False     .Coalesce(NullyFalse, False,                   false));
              NoNullRet(false, False     .Coalesce(NullyFalse, False,      zeroMatters       ));
              NoNullRet(false, False     .Coalesce(NullyFalse, False,      zeroMatters: true ));
-Throws(() => NoNullRet(false, False     .Coalesce(NullyFalse, False,                   true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, False     .Coalesce(NullyFalse, False,                   true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  False     .Coalesce(NullyFalse, True                          ));
              NoNullRet(true,  False     .Coalesce(NullyFalse, True,       zeroMatters: false));
              NoNullRet(true,  False     .Coalesce(NullyFalse, True,                    false));
              NoNullRet(false, False     .Coalesce(NullyFalse, True,       zeroMatters       ));
              NoNullRet(false, False     .Coalesce(NullyFalse, True,       zeroMatters: true ));
-Throws(() => NoNullRet(false, False     .Coalesce(NullyFalse, True,                    true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, False     .Coalesce(NullyFalse, True,                    true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  False     .Coalesce(NullyTrue,  NullBool                      ));
              NoNullRet(true,  False     .Coalesce(NullyTrue,  NullBool,   zeroMatters: false));
              NoNullRet(true,  False     .Coalesce(NullyTrue,  NullBool,                false));
              NoNullRet(false, False     .Coalesce(NullyTrue,  NullBool,   zeroMatters       ));
              NoNullRet(false, False     .Coalesce(NullyTrue,  NullBool,   zeroMatters: true ));
-Throws(() => NoNullRet(false, False     .Coalesce(NullyTrue,  NullBool,                true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, False     .Coalesce(NullyTrue,  NullBool,                true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  False     .Coalesce(NullyTrue,  NullyFalse                    ));
              NoNullRet(true,  False     .Coalesce(NullyTrue,  NullyFalse, zeroMatters: false));
              NoNullRet(true,  False     .Coalesce(NullyTrue,  NullyFalse,              false));
              NoNullRet(false, False     .Coalesce(NullyTrue,  NullyFalse, zeroMatters       ));
              NoNullRet(false, False     .Coalesce(NullyTrue,  NullyFalse, zeroMatters: true ));
-Throws(() => NoNullRet(false, False     .Coalesce(NullyTrue,  NullyFalse,              true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, False     .Coalesce(NullyTrue,  NullyFalse,              true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  False     .Coalesce(NullyTrue,  False                         ));
              NoNullRet(true,  False     .Coalesce(NullyTrue,  False,      zeroMatters: false));
              NoNullRet(true,  False     .Coalesce(NullyTrue,  False,                   false));
              NoNullRet(false, False     .Coalesce(NullyTrue,  False,      zeroMatters       ));
              NoNullRet(false, False     .Coalesce(NullyTrue,  False,      zeroMatters: true ));
-Throws(() => NoNullRet(false, False     .Coalesce(NullyTrue,  False,                   true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, False     .Coalesce(NullyTrue,  False,                   true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  False     .Coalesce(NullyTrue,  True                          ));
              NoNullRet(true,  False     .Coalesce(NullyTrue,  True,       zeroMatters: false));
              NoNullRet(true,  False     .Coalesce(NullyTrue,  True,                    false));
              NoNullRet(false, False     .Coalesce(NullyTrue,  True,       zeroMatters       ));
              NoNullRet(false, False     .Coalesce(NullyTrue,  True,       zeroMatters: true ));
-Throws(() => NoNullRet(false, False     .Coalesce(NullyTrue,  True,                    true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, False     .Coalesce(NullyTrue,  True,                    true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  False     .Coalesce(True,       NullBool                      ));
              NoNullRet(true,  False     .Coalesce(True,       NullBool,   zeroMatters: false));
              NoNullRet(true,  False     .Coalesce(True,       NullBool,                false));
              NoNullRet(false, False     .Coalesce(True,       NullBool,   zeroMatters       ));
              NoNullRet(false, False     .Coalesce(True,       NullBool,   zeroMatters: true ));
-Throws(() => NoNullRet(false, False     .Coalesce(True,       NullBool,                true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, False     .Coalesce(True,       NullBool,                true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  False     .Coalesce(True,       NullyFalse                    ));
              NoNullRet(true,  False     .Coalesce(True,       NullyFalse, zeroMatters: false));
              NoNullRet(true,  False     .Coalesce(True,       NullyFalse,              false));
              NoNullRet(false, False     .Coalesce(True,       NullyFalse, zeroMatters       ));
              NoNullRet(false, False     .Coalesce(True,       NullyFalse, zeroMatters: true ));
-Throws(() => NoNullRet(false, False     .Coalesce(True,       NullyFalse,              true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, False     .Coalesce(True,       NullyFalse,              true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  False     .Coalesce(True,       NullyTrue                     ));
              NoNullRet(true,  False     .Coalesce(True,       NullyTrue,  zeroMatters: false));
              NoNullRet(true,  False     .Coalesce(True,       NullyTrue,               false));
              NoNullRet(false, False     .Coalesce(True,       NullyTrue,  zeroMatters       ));
              NoNullRet(false, False     .Coalesce(True,       NullyTrue,  zeroMatters: true ));
-Throws(() => NoNullRet(false, False     .Coalesce(True,       NullyTrue,               true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, False     .Coalesce(True,       NullyTrue,               true )), "Actual: True"); // Not a flag
              
              NoNullRet(true,  False     .Coalesce(True,       False                         ));
              NoNullRet(true,  False     .Coalesce(True,       False,      zeroMatters: false));
              NoNullRet(true,  False     .Coalesce(True,       False,                   false));
              NoNullRet(false, False     .Coalesce(True,       False,      zeroMatters       ));
              NoNullRet(false, False     .Coalesce(True,       False,      zeroMatters: true ));
-Throws(() => NoNullRet(false, False     .Coalesce(True,       False,                   true )), "Actual <True>"); // Not a flag
+Throws(() => NoNullRet(false, False     .Coalesce(True,       False,                   true )), "Actual: True"); // Not a flag
     }
 
     [TestMethod]
