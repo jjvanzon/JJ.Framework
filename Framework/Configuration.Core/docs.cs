@@ -6,9 +6,19 @@ namespace JJ.Framework.Configuration.Core.docs;
 
 /// <summary>
 /// Incomplete replacement for classic System.Configuration AppSettings.
-/// Only supports the Get method, no writing.
+/// Only supports the Get method, indexer, no writing.
 /// </summary>
-public struct _appsettings;
+public struct _appsettingscoreinmanager;
+
+/// <summary>
+/// Gets an appSetting the classic way as strings.
+/// </summary>
+public struct _appsettingscore;
+
+/// <summary>
+/// Gets an appSetting using a strongly typed interface.
+/// </summary>
+public struct _appsettingscoreoft;
 
 /// <summary>
 /// Returns the section name used if none is provided expicitly.
@@ -105,6 +115,9 @@ public struct _getconfigfilepath;
 /// </summary>
 /// <inheritdoc cref="_parameters" />
 public struct _getsection;
+
+/// <inheritdoc cref="_get" />
+public struct _indexer;
 
 /// <param name= "sectionName">
 /// The name of the configuration section.

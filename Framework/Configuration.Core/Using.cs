@@ -1,12 +1,13 @@
 ﻿global using System.Text;
 global using System.Reflection;
 global using System.Globalization;
+global using System.Linq.Expressions;
 global using System.Xml;
 global using System.Xml.Serialization;
 global using System.Diagnostics.CodeAnalysis;
-global using JJ.Framework.Common.Core;
 global using JJ.Framework.Exceptions.Core;
 global using JJ.Framework.Existence.Core;
+global using JJ.Framework.Reflection.Legacy;
 global using JJ.Framework.Xml.Legacy;
 global using JJ.Framework.Configuration.Core.docs;
 global using static System.String;

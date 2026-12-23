@@ -13,8 +13,8 @@ public static class CustomConfigManagerCore
     private static readonly Lock _lock = new();
 
     #region Classic AppSettings
-    /// <inheritdoc cref="_appsettings" />
-    public static readonly AppSettings AppSettings = new();
+    /// <inheritdoc cref="_appsettingscoreinmanager" />
+    public static readonly AppSettingsCoreInManager AppSettings = new();
     #endregion
 
     #region Resolver Helpers
