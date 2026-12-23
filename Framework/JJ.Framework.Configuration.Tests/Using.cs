@@ -1,12 +1,1 @@
-﻿global using System;
-global using System.Reflection;
-global using System.Diagnostics;
-global using System.Text.RegularExpressions;
-global using System.Configuration;
-global using Microsoft.VisualStudio.TestTools.UnitTesting;
-global using JJ.Framework.Reflection.Core;
-global using JJ.Framework.Exceptions.Core;
-global using static System.IO.File;
-global using static System.Reflection.Assembly;
-global using static System.Environment;
-global using static System.IO.Path;
+﻿global using Microsoft.VisualStudio.TestTools.UnitTesting;
