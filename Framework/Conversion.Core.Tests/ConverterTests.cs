@@ -1,13 +1,39 @@
-﻿namespace JJ.Framework.Conversion.Core.Tests;
+﻿// ReSharper disable VariableCanBeNotNullable
+// ReSharper disable ConvertToConstant.Local
+
+namespace JJ.Framework.Conversion.Core.Tests;
 
 [TestClass]
 public class ConverterTests
 {
+    private static readonly CultureInfo _cultureInfo = CultureInfo.GetCultureInfo("nl-NL");
+
     // Object
 
     [TestMethod]
-    public void Test_Converter_ReferenceToObject()
+    public void Test_Converter_ReferenceTypeToObject()
     {
+        CultureInfo cultureInfo = _cultureInfo;
+        object obj = Convert<object>(cultureInfo);
+        IsNotNull(obj);
+        AreEqual(cultureInfo, obj);
+    }
+
+    [TestMethod]
+    public void Test_Converter_ReferenceTypeToObject_Nullable()
+    {
+        CultureInfo? cultureInfo = _cultureInfo;
+        object? obj = Convert<object>(cultureInfo);
+        IsNotNull(obj);
+        AreEqual(cultureInfo, obj);
+    }
+
+    [TestMethod]
+    public void Test_Converter_ReferenceTypeToObject_Null()
+    {
+        CultureInfo? cultureInfo = null;
+        object? obj = Convert<object>(cultureInfo);
+        IsNull(obj);
     }
 
     [TestMethod]
@@ -21,7 +47,30 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_ToBaseType()
+    public void Test_Converter_TextToObject()
+    {
+        object obj = Convert<object>("hi");
+        AreEqual("hi", obj);
+    }
+
+    [TestMethod]
+    public void Test_Converter_TextToObject_Nullable()
+    {
+        string? text = "hi";
+        object? obj = Convert<object>(text);
+        AreEqual("hi", obj);
+    }
+
+    [TestMethod]
+    public void Test_Converter_TextToObject_Null()
+    {
+        string? text = null;
+        object? obj = Convert<object>(text);
+        IsNull(obj);
+    }
+
+    [TestMethod]
+    public void Test_Converter_ToBaseClass()
     {
     }
 
@@ -40,12 +89,12 @@ public class ConverterTests
     // Nullable
 
     [TestMethod]
-    public void Test_Converter_NullableReferenceToNonNullable()
+    public void Test_Converter_NullableReferenceTypeToNonNullable()
     {
     }
 
     [TestMethod]
-    public void Test_Converter_NonNullableReferenceToNullable()
+    public void Test_Converter_NonNullableReferenceTypeToNullable()
     {
     }
 

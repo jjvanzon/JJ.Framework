@@ -1,16 +1,27 @@
-﻿namespace JJ.Framework.Conversion.Core;
+﻿// ReSharper disable UseSymbolAlias
+namespace JJ.Framework.Conversion.Core;
 
 /// <inheritdoc cref="_converter" />
 public static class Converter
 {
+    // TODO: Types as parameters
+    // TODO: <T1, T2> variant.
+    // TODO: With IFormatProvider
+    // TODO: Non-nullable variants somehow
+    // TODO: Struct variants somehow
+
     /// <inheritdoc cref="_convert" />
+    [return: NotNullIfNotNull(nameof(source))]
     public static TDest? Convert<TDest>(object? source)
     {
         try
         {
             // Convert null to null
-            if (source == null) return (TDest?)(object?)null;
-            
+            if (source == null) 
+            {
+                return (TDest?)(object?)null;
+            }
+
             // Convert to base or interface
             if (source is TDest dest)
             {
@@ -55,8 +66,15 @@ public static class Converter
     }
 
     /// <inheritdoc cref="_convert" />
-    public static TDest? Convert<TDest>(string source)
+    [return: NotNullIfNotNull(nameof(source))]
+    public static TDest? Convert<TDest>(string? source)
+        where TDest : struct
     {
+        if (source == null) 
+        {
+            return null;
+        }
+
         Type destType = typeof(TDest);
 
         // Enums
@@ -70,8 +88,5 @@ public static class Converter
         return (TDest)System.Convert.ChangeType(source, destType);
     }
 
-    // TODO: <T1, T2> variant.
-    // TODO: With IFormatProvider
-    // TODO: Non-nullable variants somehow
-    // TODO: Struct variants somehow
+
 }
