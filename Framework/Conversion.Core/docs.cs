@@ -13,12 +13,12 @@ namespace JJ.Framework.Conversion.Core.docs;
 /// may perform (a little) better.
 /// But to keep most of our sanity in tact,
 /// we sometimes just want to convert from this to that
-/// and not worry about it anymore.
+/// and not worry about it.
 /// </summary>
-public struct _convert;
-
-/// <inheritdoc cref="_convert" />
 public struct _converter;
 
-/// <inheritdoc cref="_convert" />
+/// <inheritdoc cref="_converter" />
 public struct _converterextensions;
+
+/// <inheritdoc cref="_converter" />
+public struct _to;

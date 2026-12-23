@@ -10,15 +10,16 @@ public static class Converter
     // TODO: Non-nullable variants somehow
     // TODO: Struct variants somehow
 
-    /// <inheritdoc cref="_convert" />
+    /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
-    public static TDest? Convert<TDest>(object? source)
+    public static TDest? To<TDest>(object? source)
     {
         try
         {
             // Convert null to null
             if (source == null) 
             {
+                // TODO: Does not work between structs and reference types e.g. object? => short?
                 return (TDest?)(object?)null;
             }
 
@@ -28,13 +29,22 @@ public static class Converter
                 return dest;
             }
 
+            Type destType = typeof(TDest);
+
             // Parse
             if (source is string str)
             {
-                return Convert<TDest>(str);
-            }
 
-            Type destType = typeof(TDest);
+                // Enums
+                if (destType.IsSubclassOf(typeof(Enum))) // TODO: Isn't there an IsEnum property we can use?
+                {
+                    return (TDest)Enum.Parse(destType, str);
+                }
+
+                // TODO: Nullable types, other specifics.
+ 
+                return (TDest)Convert.ChangeType(source, destType);
+            }
 
             // Convert to object
             if (destType == typeof(object))
@@ -45,7 +55,7 @@ public static class Converter
             // Use IConvertible
             if (source is IConvertible)
             {
-                return (TDest)System.Convert.ChangeType(source, destType);
+                return (TDest)Convert.ChangeType(source, destType);
             }
 
             // No more options
@@ -63,28 +73,5 @@ public static class Converter
             throw new Exception(
                 $"Value could not be converted from {sourceType.FullName} to {typeof(TDest).FullName}.", ex);
         }
-    }
-
-    /// <inheritdoc cref="_convert" />
-    [return: NotNullIfNotNull(nameof(source))]
-    public static TDest? Convert<TDest>(string? source)
-        where TDest : struct
-    {
-        if (source == null) 
-        {
-            return null;
-        }
-
-        Type destType = typeof(TDest);
-
-        // Enums
-        if (destType.IsSubclassOf(typeof(Enum))) // TODO: Isn't there an IsEnum property we can use?
-        {
-            return (TDest)Enum.Parse(destType, source);
-        }
-
-        // TODO: Nullable types, other specifics.
- 
-        return (TDest)System.Convert.ChangeType(source, destType);
     }
 }

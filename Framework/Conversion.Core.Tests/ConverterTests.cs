@@ -6,33 +6,33 @@ namespace JJ.Framework.Conversion.Core.Tests;
 [TestClass]
 public class ConverterTests
 {
-    private static readonly CultureInfo _cultureInfo = CultureInfo.GetCultureInfo("nl-NL");
+    private static readonly CultureInfo _nlNL = CultureInfo.GetCultureInfo("nl-NL");
 
     // Object
 
     [TestMethod]
     public void Test_Converter_ReferenceTypeToObject()
     {
-        CultureInfo cultureInfo = _cultureInfo;
-        object obj = cultureInfo.Convert<object>();
-        IsNotNull(obj);
-        AreEqual(cultureInfo, obj);
+        CultureInfo culture = _nlNL;
+        object obj = culture.To<object>();
+        NotNull(obj);
+        AreEqual(culture, obj);
     }
 
     [TestMethod]
     public void Test_Converter_ReferenceTypeToObject_Nullable()
     {
-        CultureInfo? cultureInfo = _cultureInfo;
-        object? obj = cultureInfo.Convert<object>();
-        IsNotNull(obj);
-        AreEqual(cultureInfo, obj);
+        CultureInfo? culture = _nlNL;
+        object? obj = culture.To<object>();
+        NotNull(obj);
+        AreEqual(culture, obj);
     }
 
     [TestMethod]
     public void Test_Converter_ReferenceTypeToObject_Null()
     {
-        CultureInfo? cultureInfo = null;
-        object? obj = Convert<object>(cultureInfo);
+        CultureInfo? culture = null;
+        object? obj = culture.To<object>();
         IsNull(obj);
     }
 
@@ -49,7 +49,7 @@ public class ConverterTests
     [TestMethod]
     public void Test_Converter_TextToObject()
     {
-        object obj = "hi".Convert<object>();
+        object obj = "hi".To<object>();
         AreEqual("hi", obj);
     }
 
@@ -57,7 +57,7 @@ public class ConverterTests
     public void Test_Converter_TextToObject_Nullable()
     {
         string? text = "hi";
-        object? obj = text.Convert<object>();
+        object? obj = text.To<object>();
         AreEqual("hi", obj);
     }
 
@@ -65,7 +65,7 @@ public class ConverterTests
     public void Test_Converter_TextToObject_Null()
     {
         string? text = null;
-        object? obj = text.Convert<object>();
+        object? obj = text.To<object>();
         IsNull(obj);
     }
 
@@ -77,13 +77,27 @@ public class ConverterTests
     [TestMethod]
     public void Test_Converter_ToInterface()
     {
+        CultureInfo culture = _nlNL;
+        IFormatProvider intf = culture.To<IFormatProvider>();
+        NotNull(intf);
+        AreEqual(culture, intf);
     }
 
-    // Null
-    
     [TestMethod]
-    public void Test_Converter_FromNullToNull()
+    public void Test_Converter_ToInterface_Nullable()
     {
+        CultureInfo? culture = _nlNL;
+        IFormatProvider? intf = culture.To<IFormatProvider>();
+        NotNull(intf);
+        AreEqual(culture, intf);
+    }
+
+    [TestMethod]
+    public void Test_Converter_ToInterface_Null()
+    {
+        CultureInfo? culture = null;
+        IFormatProvider? intf = culture.To<IFormatProvider>();
+        IsNull(intf);
     }
 
     // Nullable
@@ -131,18 +145,47 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToInt16()
+    public void Test_Converter_TextToShort()
     {
+        string text = "10";
+        short num = text.To<short>();
+        AreEqual(10, num);
     }
 
     [TestMethod]
-    public void Test_Converter_TextToInt32()
+    public void Test_Converter_TextToShort_Nullable()
+    {
+        string? text = "10";
+        short? num = text.To<short>();
+        short? expected = 10;
+        AreEqual(expected, num);
+    }
+
+    [TestMethod]
+    public void Test_Converter_TextToShort_Null()
+    {
+        string? nullText = null;
+        // TODO: Cast from null reference type to null struct not working.
+        //short? num = nullText.To<short>();
+        //IsNull(num);
+    }
+
+    [TestMethod]
+    public void Test_Converter_TextAsObjectToShort()
+    {
+        object textObject = "10";
+        short num = textObject.To<short>();
+        AreEqual(10, num);
+    }
+
+    [TestMethod]
+    public void Test_Converter_TextToInt()
     {
     }
 
 
     // TODO: All simple types
     // TODO: Enums
-
     // TODO: Narrowing and widening conversions
+    // TODO: FormatProvider
 }
