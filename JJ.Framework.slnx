@@ -42,6 +42,8 @@
     <Project Path="Framework/Configuration.MSBuild/JJ.Framework.Configuration.MSBuild.csproj" />
     <Project Path="Framework/Configuration.NonSdk.Tests/JJ.Framework.Configuration.NonSdk.Tests.csproj" Id="dade7e6f-a89e-4c35-a50b-8562f3fca2b1" />
     <Project Path="Framework/Configuration.NonSdk/JJ.Framework.Configuration.NonSdk.csproj" Id="37a1cde4-c375-41a2-8268-664edb2d02e4" />
+    <Project Path="Framework/Conversion.Core.Tests/JJ.Framework.Conversion.Core.Tests.csproj" />
+    <Project Path="Framework/Conversion.Core/JJ.Framework.Conversion.Core.csproj" />
     <Project Path="Framework/Exceptions.Core/JJ.Framework.Exceptions.Core.csproj" />
     <Project Path="Framework/Existence.Core.Tests.Bool/JJ.Framework.Existence.Core.Tests.Bool.csproj" />
     <Project Path="Framework/Existence.Core.Tests.BoolToText/JJ.Framework.Existence.Core.Tests.BoolToText.csproj" />

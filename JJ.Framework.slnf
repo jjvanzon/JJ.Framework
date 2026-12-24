@@ -31,6 +31,8 @@
       "Framework\\Configuration.MSBuild\\JJ.Framework.Configuration.MSBuild.csproj",
       "Framework\\Configuration.NonSdk.Tests\\JJ.Framework.Configuration.NonSdk.Tests.csproj",
       "Framework\\Configuration.NonSdk\\JJ.Framework.Configuration.NonSdk.csproj",
+      "Framework\\Conversion.Core.Tests\\JJ.Framework.Conversion.Core.Tests.csproj",
+      "Framework\\Conversion.Core\\JJ.Framework.Conversion.Core.csproj",
       "Framework\\Exceptions.Core\\JJ.Framework.Exceptions.Core.csproj",
       "Framework\\Existence.Core.Tests.BoolToText\\JJ.Framework.Existence.Core.Tests.BoolToText.csproj",
       "Framework\\Existence.Core.Tests.Bool\\JJ.Framework.Existence.Core.Tests.Bool.csproj",
