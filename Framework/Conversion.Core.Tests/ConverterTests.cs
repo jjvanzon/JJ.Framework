@@ -6,6 +6,7 @@ namespace JJ.Framework.Conversion.Core.Tests;
 [TestClass]
 public class ConverterTests
 {
+    private const double DELTA = 0.0000001;
     private static readonly CultureInfo _nlNL = CultureInfo.GetCultureInfo("nl-NL");
 
     // Object
@@ -487,39 +488,91 @@ public class ConverterTests
 
     #endif
 
+    // Text to Float
+
+    [TestMethod]
+    public void Test_Converter_TextToFloat()
+    {
+        string text = "120";
+        float num = text.To<float>();
+        AreEqual(120, num);
+    }
+    
+    [TestMethod]
+    public void Test_Converter_TextAsObjectToFloat()
+    {
+        object textObj = "-123.45e-1";
+        float num = textObj.To<float>();
+        AreEqual(-12.345f, num);
+    }
+    
+    [TestMethod]
+    public void Test_Converter_TextToFloat_Nullable()
+    {
+        string? text = "135.79";
+        float? num = text.To<float>();
+        AreEqual(135.79f, num);
+    }
+
+    // Text to Double
+
+    [TestMethod]
+    public void Test_Converter_TextToDouble()
+    {
+        string text = "130";
+        double num = text.To<double>();
+        AreEqual(130, num);
+    }
+    
+    [TestMethod]
+    public void Test_Converter_TextAsObjectToDouble()
+    {
+        object textObj = "-131.23e-1";
+        double num = textObj.To<double>();
+        AreEqual(-13.123, num);
+    }
+    
+    [TestMethod]
+    public void Test_Converter_TextToDouble_Nullable()
+    {
+        string? text = "132.98";
+        double? num = text.To<double>();
+        AreEqual(132.98, num);
+    }
+
     // Text to Decimal
 
     [TestMethod]
     public void Test_Converter_TextToDecimal()
     {
-        string text = "110";
+        string text = "140";
         decimal num = text.To<decimal>();
-        AreEqual(110, num);
+        AreEqual(140, num);
     }
     
     [TestMethod]
     public void Test_Converter_TextAsObjectToDecimal()
     {
-        object textObj = "-111.23";
+        object textObj = "-141.23";
         decimal num = textObj.To<decimal>();
-        AreEqual(-111.23m, num);
+        AreEqual(-141.23m, num);
     }
 
     [TestMethod]
     public void Test_Converter_TextToDecimal_Nullable()
     {
-        string? text = "567.8901";
+        string? text = "142.241";
         decimal? num = text.To<decimal>();
-        AreEqual(567.8901m, num);
+        AreEqual(142.241m, num);
     }
 
     // TODO: Higher and lower bittage for higher .NET versions.
-    // TODO: All simple types
+    // TODO: Boolean, Char, Guid, DateTime, TimeSpan
     // TODO: Enums
-    // TODO: Chars
-    // TODO: All sorts of texty types
+    // TODO: Additional texty types
+    // TODO: Additional timey types
     // TODO: More nullables and nulls
     // TODO: Empty string and white space input to null or non-null (exception).
     // TODO: Narrowing and widening conversions
-    // TODO: Adding FormatProvider
+    // TODO: Using FormatProvider parameter
 }

@@ -67,7 +67,7 @@ public static class Converter
             // Use IConvertible
             if (source is IConvertible)
             {
-                return Convert.ChangeType(source, destType);
+                return Convert.ChangeType(source, destType, formatProvider);
             }
 
             // No more options
