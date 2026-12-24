@@ -359,8 +359,7 @@ public class ConverterTests
     // TODO: Chars
     // TODO: All sorts of texty types
     // TODO: More nullables and nulls
-    // TODO: Empty string and white space input to non-null (exception) or null.
-    // TODO:
+    // TODO: Empty string and white space input to null or non-null (exception).
     // TODO: Narrowing and widening conversions
     // TODO: Adding FormatProvider
 }

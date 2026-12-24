@@ -1,4 +1,6 @@
 ﻿// ReSharper disable UseSymbolAlias
+#pragma warning disable IDE0002 // Static qualifier
+
 namespace JJ.Framework.Conversion.Core;
 
 /// <inheritdoc cref="_converter" />
@@ -6,7 +8,6 @@ public static class Converter
 {
     // TODO: Types as parameters
     // TODO: <T1, T2> variant.
-    // TODO: With IFormatProvider
     // TODO: Non-nullable variants somehow
     // TODO: Struct variants somehow
 
@@ -15,6 +16,11 @@ public static class Converter
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
     public static TDest? To<TDest>(object? source)
+        => To<TDest>(source, _defaultFormatProvider);
+    
+    /// <inheritdoc cref="_to" />
+    [return: NotNullIfNotNull(nameof(source))]
+    public static TDest? To<TDest>(object? source, IFormatProvider formatProvider)
     {
         Type destType = typeof(TDest);
 
@@ -36,7 +42,7 @@ public static class Converter
             // Parse
             if (source is string str)
             {
-                return (TDest)Parse(str, destType)!;
+                return (TDest)Converter.Parse(str, destType, formatProvider)!;
             }
 
             // Convert to object
@@ -67,9 +73,6 @@ public static class Converter
                 $"Value could not be converted from {sourceType.FullName} to {destType.FullName}.", ex);
         }
     }
-
-    private static object? Parse(string input, Type type)
-        => Parse(input, type, _defaultFormatProvider);
 
     private static object? Parse(string input, Type type, IFormatProvider formatProvider)
     {
