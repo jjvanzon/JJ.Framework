@@ -61,6 +61,12 @@
     <None Include="JJ.Framework.Persistence.NonSdk.csproj.DotSettings" />
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Configuration.Core\JJ.Framework.Configuration.Core.csproj">
+      <Project>{41451708-300f-d279-50d3-3e92eb823901}</Project>
+      <Name>JJ.Framework.Configuration.Core</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

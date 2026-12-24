@@ -427,7 +427,7 @@ namespace JJ.Framework.Persistence.Tests
 
         private ConfigurationSection GetConfiguration()
         {
-            return CustomConfigurationManager.GetSection<ConfigurationSection>("jj.framework.persistence.tests");
+            return CustomConfigManagerCore.GetSection<ConfigurationSection>("jj.framework.persistence.tests");
         }
 
         /*

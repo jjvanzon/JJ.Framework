@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Text;
+using JJ.Framework.Configuration.Core;
 using JJ.Framework.Persistence;
 using JJ.Framework.Reflection;
 
@@ -10,6 +11,11 @@ namespace JJ.Framework.Persistence.Legacy
 {
     public static class PersistenceConfigurationHelper
     {
+        public static PersistenceConfiguration GetPersistenceConfiguration()
+        {
+            return CustomConfigManagerCore.GetSection<PersistenceConfiguration>();
+        }
+
         // Windows Phone 8 does not support System.Configuration, 
         // so dynamically reference JJ.Framework.Configuration.
 
@@ -18,7 +24,8 @@ namespace JJ.Framework.Persistence.Legacy
         //{
         //    return CustomConfigurationManager.GetSection<PersistenceConfiguration>();
         //}
-
+        
+        /*
         private const string JJ_FRAMEWORK_CONFIGURATION_ASSEMBLY_STRING = "JJ.Framework.Configuration";
         private const string CUSTOM_CONFIGURATION_MANAGER_TYPE_STRING = "JJ.Framework.Configuration.CustomConfigurationManager";
         private const string GET_SECTION_METHOD_NAME = "GetSection";
@@ -56,5 +63,6 @@ namespace JJ.Framework.Persistence.Legacy
                 return _persistenceConfiguration;
             }
         }
+        */
     }
 }
