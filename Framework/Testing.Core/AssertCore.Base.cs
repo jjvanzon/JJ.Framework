@@ -1,5 +1,5 @@
 ﻿// ReSharper disable RedundantBoolCompare
-
+// ReSharper disable UseSymbolAlias
 namespace JJ.Framework.Testing.Core;
 
 public static partial class AssertCore
@@ -47,8 +47,8 @@ public static partial class AssertCore
         // Same ToString? Include Type info.
         if (expectedDescriptor == actualDescriptor)
         {
-            if (expected != null) expectedDescriptor = $"{expected.GetType()} " + expectedDescriptor;
-            if (actual   != null) actualDescriptor   = $"{actual  .GetType()} " + actualDescriptor;
+            if (expected != null) expectedDescriptor = FormatType(expected) + " " + expectedDescriptor;
+            if (actual   != null) actualDescriptor   = FormatType(actual)   + " " + actualDescriptor;
         }
 
         expectedDescriptor = "Expected: " + expectedDescriptor;
@@ -58,6 +58,17 @@ public static partial class AssertCore
         return $"{methodName} failed. {joined}";
     }
 
+    private static string FormatType(object? obj)
+    {
+        Type type = obj?.GetType() ?? typeof(object);
+        return FormatType(type);
+    }
+
+    private static string FormatType(Type type)
+    {
+        return type.ToString().CutLeft("System.");
+    }
+    
     private static string GetFailureMessage(string methodName, string message)
     {
         string separator = Has(message) ? " " : "";

@@ -132,6 +132,58 @@ public class ConverterTests
     {
     }
 
+    // Text to Byte
+
+    [TestMethod]
+    public void Test_Converter_TextToByte()
+    {
+        string text = "1";
+        byte num = text.To<byte>();
+        AreEqual(1, num);
+    }
+    
+    [TestMethod]
+    public void Test_Converter_TextAsObjectToByte()
+    {
+        object textObj = "2";
+        byte num = textObj.To<byte>();
+        AreEqual(2, num);
+    }
+
+    [TestMethod]
+    public void Test_Converter_TextToByte_Nullable()
+    {
+        string? text = "3";
+        byte? num = text.To<byte>();
+        AreEqual<byte?>(3, num);
+    }
+
+    // Text to SByte
+
+    [TestMethod]
+    public void Test_Converter_TextToSByte()
+    {
+        string text = "4";
+        sbyte num = text.To<sbyte>();
+        AreEqual(4, num);
+    }
+    
+    [TestMethod]
+    public void Test_Converter_TextAsObjectToSByte()
+    {
+        object textObj = "-5";
+        sbyte num = textObj.To<sbyte>();
+        AreEqual(-5, num);
+    }
+
+    [TestMethod]
+    public void Test_Converter_TextToSByte_Nullable()
+    {
+        string? text = "6";
+        sbyte? num = text.To<sbyte>();
+        AreEqual<sbyte?>(6, num);
+    }
+
     // Text to Short
 
     [TestMethod]
@@ -297,32 +349,6 @@ public class ConverterTests
         AreEqual<ulong?>(62, num);
     }
 
-    // Text to Decimal
-
-    [TestMethod]
-    public void Test_Converter_TextToDecimal()
-    {
-        string text = "70";
-        decimal num = text.To<decimal>();
-        AreEqual(70, num);
-    }
-    
-    [TestMethod]
-    public void Test_Converter_TextAsObjectToDecimal()
-    {
-        object textObj = "-71.23";
-        decimal num = textObj.To<decimal>();
-        AreEqual(-71.23m, num);
-    }
-
-    [TestMethod]
-    public void Test_Converter_TextToDecimal_Nullable()
-    {
-        string? text = "789.012";
-        decimal? num = text.To<decimal>();
-        AreEqual(789.012m, num);
-    }
-
     // Text to Int128
 
     #if NET7_0_OR_GREATER
@@ -330,28 +356,162 @@ public class ConverterTests
     [TestMethod]
     public void Test_Converter_TextToInt128()
     {
-        string text = "60";
+        string text = "70";
         Int128 num = text.To<Int128>();
-        AreEqual(60, num);
+        AreEqual(70, num);
     }
     
     [TestMethod]
     public void Test_Converter_TextAsObjectToInt128()
     {
-        object textObj = "61";
+        object textObj = "-71";
         Int128 num = textObj.To<Int128>();
-        AreEqual(61, num);
+        AreEqual(-71, num);
     }
     
     [TestMethod]
     public void Test_Converter_TextToInt128_Nullable()
     {
-        string? text = "62";
+        string? text = "72";
         Int128? num = text.To<Int128>();
-        AreEqual(62, num);
+        AreEqual(72, num);
+    }
+
+    // Test to UInt128
+
+    [TestMethod]
+    public void Test_Converter_TextToUInt128()
+    {
+        string text = "80";
+        UInt128 num = text.To<UInt128>();
+        AreEqual<UInt128>(80, num);
+    }
+    
+    [TestMethod]
+    public void Test_Converter_TextAsObjectToUInt128()
+    {
+        object textObj = "81";
+        UInt128 num = textObj.To<UInt128>();
+        AreEqual<UInt128>(81, num);
+    }
+    
+    [TestMethod]
+    public void Test_Converter_TextToUInt128_Nullable()
+    {
+        string? text = "82";
+        UInt128? num = text.To<UInt128>();
+        AreEqual<UInt128?>(82, num);
     }
 
     #endif
+
+    // Text to IntPtr
+
+    [TestMethod]
+    public void Test_Converter_TextToIntPtr()
+    {
+        string text = "90";
+        IntPtr num = text.To<IntPtr>();
+        AreEqual((IntPtr)90, num);
+    }
+    
+    [TestMethod]
+    public void Test_Converter_TextAsObjectToIntPtr()
+    {
+        object textObj = "-91";
+        IntPtr num = textObj.To<IntPtr>();
+        AreEqual((IntPtr)(-91), num);
+    }
+
+    [TestMethod]
+    public void Test_Converter_TextToIntPtr_Nullable()
+    {
+        string? text = "92";
+        IntPtr? num = text.To<IntPtr>();
+        AreEqual((IntPtr)92, num);
+    }
+
+    // Text to UIntPtr
+
+    [TestMethod]
+    public void Test_Converter_TextToUIntPtr()
+    {
+        string text = "100";
+        UIntPtr num = text.To<UIntPtr>();
+        AreEqual((UIntPtr)100, num);
+    }
+    
+    [TestMethod]
+    public void Test_Converter_TextAsObjectToUIntPtr()
+    {
+        object textObj = "101";
+        UIntPtr num = textObj.To<UIntPtr>();
+        AreEqual((UIntPtr)101, num);
+    }
+
+    [TestMethod]
+    public void Test_Converter_TextToUIntPtr_Nullable()
+    {
+        string? text = "102";
+        UIntPtr? num = text.To<UIntPtr>();
+        AreEqual((UIntPtr)102, num);
+    }
+
+    // Text to Half
+
+    #if NET5_0_OR_GREATER
+
+    //[TestMethod]
+    //public void Test_Converter_TextToHalf()
+    //{
+    //    string text = "110";
+    //    Half num = text.To<Half>();
+    //    AreEqual(110, num);
+    //}
+    //
+    //[TestMethod]
+    //public void Test_Converter_TextAsObjectToHalf()
+    //{
+    //    object textObj = "-111.23";
+    //    Half num = textObj.To<Half>();
+    //    AreEqual(-111.23m, num);
+    //}
+    //
+    //[TestMethod]
+    //public void Test_Converter_TextToHalf_Nullable()
+    //{
+    //    string? text = "112.34";
+    //    Half? num = text.To<Half>();
+    //    AreEqual(112.34, num);
+    //}
+
+    #endif
+
+    // Text to Decimal
+
+    [TestMethod]
+    public void Test_Converter_TextToDecimal()
+    {
+        string text = "110";
+        decimal num = text.To<decimal>();
+        AreEqual(110, num);
+    }
+    
+    [TestMethod]
+    public void Test_Converter_TextAsObjectToDecimal()
+    {
+        object textObj = "-111.23";
+        decimal num = textObj.To<decimal>();
+        AreEqual(-111.23m, num);
+    }
+
+    [TestMethod]
+    public void Test_Converter_TextToDecimal_Nullable()
+    {
+        string? text = "567.8901";
+        decimal? num = text.To<decimal>();
+        AreEqual(567.8901m, num);
+    }
 
     // TODO: Higher and lower bittage for higher .NET versions.
     // TODO: All simple types

@@ -111,22 +111,38 @@ public static class Converter
             return new Guid(input);
         }
 
+        #if NET5_0_OR_GREATER
+
+        if (type == typeof(Half))
+        {
+           return Half.Parse(input, formatProvider);
+        }
+
+        #endif
+
         #if NET7_0_OR_GREATER
+
         if (type == typeof(Int128))
         {
            return Int128.Parse(input, formatProvider);
         }
+
+        if (type == typeof(UInt128))
+        {
+           return UInt128.Parse(input, formatProvider);
+        }
+
         #endif
 
         if (type == typeof(IntPtr))
         {
-            int number = Int32.Parse(input);
+            int number = int.Parse(input);
             return new IntPtr(number);
         }
 
         if (type == typeof(UIntPtr))
         {
-            uint number = UInt32.Parse(input);
+            uint number = uint.Parse(input);
             return new UIntPtr(number);
         }
 
