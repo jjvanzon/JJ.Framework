@@ -6,7 +6,6 @@ namespace JJ.Framework.Conversion.Core;
 /// <inheritdoc cref="_converter" />
 public static class Converter
 {
-    // TODO: Types as parameters
     // TODO: <T1, T2> variant.
     // TODO: Non-nullable variants somehow
     // TODO: Struct variants somehow
@@ -16,13 +15,25 @@ public static class Converter
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
     public static TDest? To<TDest>(object? source)
-        => To<TDest>(source, _defaultFormatProvider);
+        => (TDest?)To(source, typeof(TDest), _defaultFormatProvider);
+
+    /// <inheritdoc cref="_to" />
+    [return: NotNullIfNotNull(nameof(source))]
+    public static object? To(object? source, Type destType)
+        => To(source, destType, _defaultFormatProvider);
     
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
     public static TDest? To<TDest>(object? source, IFormatProvider formatProvider)
+        => (TDest?)To(source, typeof(TDest), formatProvider);
+    
+    /// <inheritdoc cref="_to" />
+    [return: NotNullIfNotNull(nameof(source))]
+    public static object? To(object? source, Type destType, IFormatProvider formatProvider)
     {
-        Type destType = typeof(TDest);
+        ThrowIfNull(destType);
+
+        Type? sourceType = null;
 
         try
         {
@@ -30,31 +41,33 @@ public static class Converter
             if (source == null) 
             {
                 // TODO: Does not work between structs and reference types e.g. object? => short?
-                return (TDest?)(object?)null;
+                return null;
+            }
+            
+            // Convert to object
+            if (destType == typeof(object))
+            {
+                return source;
             }
 
+            sourceType = source.GetType();
+
             // Convert to base or interface
-            if (source is TDest dest)
+            if (destType.IsAssignableFrom(sourceType))
             {
-                return dest;
+                return source;
             }
 
             // Parse
             if (source is string str)
             {
-                return (TDest)Converter.Parse(str, destType, formatProvider)!;
-            }
-
-            // Convert to object
-            if (destType == typeof(object))
-            {
-                return (TDest)source;
+                return Converter.Parse(str, destType, formatProvider)!;
             }
 
             // Use IConvertible
             if (source is IConvertible)
             {
-                return (TDest)Convert.ChangeType(source, destType);
+                return Convert.ChangeType(source, destType);
             }
 
             // No more options
@@ -62,12 +75,7 @@ public static class Converter
         }
         catch (Exception ex)
         {
-            Type sourceType = typeof(object);
-           
-            if (source != null)
-            {
-                sourceType = source.GetType();
-            }
+            sourceType ??= typeof(object);
                 
             throw new Exception(
                 $"Value could not be converted from {sourceType.FullName} to {destType.FullName}.", ex);
