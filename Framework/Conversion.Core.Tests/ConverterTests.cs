@@ -566,7 +566,6 @@ public class ConverterTests
         AreEqual(142.241m, num);
     }
 
-    // TODO: Higher and lower bittage for higher .NET versions.
     // TODO: Boolean, Char, Guid, DateTime, TimeSpan
     // TODO: Enums
     // TODO: Additional texty types
@@ -574,5 +573,7 @@ public class ConverterTests
     // TODO: More nullables and nulls
     // TODO: Empty string and white space input to null or non-null (exception).
     // TODO: Narrowing and widening conversions
+    // TODO: To Text.
+    // TODO: Between incompatible types.
     // TODO: Using FormatProvider parameter
 }

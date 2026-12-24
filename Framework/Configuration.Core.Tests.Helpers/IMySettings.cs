@@ -3,4 +3,8 @@
 public interface IMySettings
 {
     int MySetting { get; }
+    bool MyBool { get; }
+    decimal MyDecimal { get; }
+    int? MyNull { get; }
+    TimeSpan MyTimeSpan { get; }
 }

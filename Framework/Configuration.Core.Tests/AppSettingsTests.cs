@@ -46,6 +46,19 @@ public class AppSettingsTests
         AreEqual(10, val);
     }
 
+    [TestMethod]
+    public void Test_AppSettingsCore_VariousTypes()
+    {
+        IsTrue  (             AppSettingsCore<IMySettings>.Get(x => x.MyBool   ));
+        AreEqual(123.456m,    AppSettingsCore<IMySettings>.Get(x => x.MyDecimal));
+        IsNull  (             AppSettingsCore<IMySettings>.Get(x => x.MyNull   ));
+        TimeSpan myTimeSpan = AppSettingsCore<IMySettings>.Get(x => x.MyTimeSpan);
+        AreEqual(12,  myTimeSpan.Hours);
+        AreEqual(34,  myTimeSpan.Minutes);
+        AreEqual(56,  myTimeSpan.Seconds);
+        AreEqual(789, myTimeSpan.Milliseconds);
+    }
+
     // Impossible syntaxes:
     
     // int val = CustomConfigManagerCore.AppSettings.Get<ISettings>(x => x.MySetting);

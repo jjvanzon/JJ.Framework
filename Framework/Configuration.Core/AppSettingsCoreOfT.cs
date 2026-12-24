@@ -7,14 +7,8 @@ public static class AppSettingsCore<TInterface>
     public static TValue Get<TValue>(Expression<Func<TInterface, TValue>> expression)
     {
         string name = ExpressionHelper.GetName(expression);
-        string stringValue = AppSettingsCore.Get(name);
-        TValue value = ConvertValue<TValue>(stringValue);
+        string text = AppSettingsCore.Get(name);
+        TValue value = text.To<TValue>();
         return value;
-    }
-
-    private static TValue ConvertValue<TValue>(object input)
-    {
-        //return ConversionHelper.ConvertValue<TValue>(stringValue);
-        return (TValue)Convert.ChangeType(input, typeof(TValue));
     }
 }

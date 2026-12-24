@@ -7,6 +7,7 @@ global using System.Xml.Serialization;
 global using System.Diagnostics.CodeAnalysis;
 global using JJ.Framework.Exceptions.Core;
 global using JJ.Framework.Existence.Core;
+global using JJ.Framework.Conversion.Core;
 global using JJ.Framework.Reflection.Legacy;
 global using JJ.Framework.Xml.Legacy;
 global using JJ.Framework.Configuration.Core.docs;
