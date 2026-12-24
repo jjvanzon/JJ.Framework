@@ -11,13 +11,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="JJ.Framework.Common.Core" Version="5.4.7949" />
-    <PackageReference Include="JJ.Framework.Common.Legacy" Version="0.262.7949" />
-    <PackageReference Include="JJ.Framework.IO.Core" Version="5.4.7949" />
-    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7949" />
-    <PackageReference Include="JJ.Framework.Testing.Legacy" Version="0.262.7949" />
+    <PackageReference Include="JJ.Framework.Common.Core" Version="5.4.7981" />
+    <PackageReference Include="JJ.Framework.Common.Legacy" Version="0.262.7981" />
+    <PackageReference Include="JJ.Framework.IO.Core" Version="5.4.7981" />
+    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7981" />
+    <PackageReference Include="JJ.Framework.Testing.Legacy" Version="0.262.7981" />
     <PackageReference Include="MSTest" Version="3.6.3" />
-    <PackageReference Include="JJ.Framework.PlatformCompatibility.Core" Version="5.4.7949" />
+    <PackageReference Include="JJ.Framework.PlatformCompatibility.Core" Version="5.4.7981" />
   </ItemGroup>
 
   <Import Project="..\SharedProject.Core\JJ.Framework.SharedProject.Core.projitems" Label="Shared" />
