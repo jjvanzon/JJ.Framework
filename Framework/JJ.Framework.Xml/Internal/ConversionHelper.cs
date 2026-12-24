@@ -31,7 +31,7 @@ namespace JJ.Framework.Xml.Legacy.Internal
 
             if (type == typeof(TimeSpan))
             {
-                return TimeSpan.Parse(input);
+                return TimeSpan.Parse(input, _culture);
             }
 
             if (type == typeof(Guid))

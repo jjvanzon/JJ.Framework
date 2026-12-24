@@ -10,10 +10,14 @@ public static class Converter
     // TODO: Non-nullable variants somehow
     // TODO: Struct variants somehow
 
+    private static readonly IFormatProvider _defaultFormatProvider = CultureInfo.GetCultureInfo("en-US");
+
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
     public static TDest? To<TDest>(object? source)
     {
+        Type destType = typeof(TDest);
+
         try
         {
             // Convert null to null
@@ -29,21 +33,10 @@ public static class Converter
                 return dest;
             }
 
-            Type destType = typeof(TDest);
-
             // Parse
             if (source is string str)
             {
-
-                // Enums
-                if (destType.IsSubclassOf(typeof(Enum))) // TODO: Isn't there an IsEnum property we can use?
-                {
-                    return (TDest)Enum.Parse(destType, str);
-                }
-
-                // TODO: Nullable types, other specifics.
- 
-                return (TDest)Convert.ChangeType(source, destType);
+                return (TDest)Parse(str, destType)!;
             }
 
             // Convert to object
@@ -71,7 +64,61 @@ public static class Converter
             }
                 
             throw new Exception(
-                $"Value could not be converted from {sourceType.FullName} to {typeof(TDest).FullName}.", ex);
+                $"Value could not be converted from {sourceType.FullName} to {destType.FullName}.", ex);
         }
+    }
+
+    private static object? Parse(string input, Type type)
+        => Parse(input, type, _defaultFormatProvider);
+
+    private static object? Parse(string input, Type type, IFormatProvider formatProvider)
+    {
+        ThrowIfNull(formatProvider);
+
+        Type? underlying = Nullable.GetUnderlyingType(type);
+        if (underlying != null)
+        {
+            if (IsNullOrWhiteSpace(input))
+            {
+                return null;
+            }
+            type = underlying;
+        }
+
+        if (type.IsEnum)
+        {
+            return Enum.Parse(type, input);
+        }
+
+        if (type == typeof(TimeSpan))
+        {
+            return TimeSpan.Parse(input, formatProvider);
+        }
+
+        if (type == typeof(Guid))
+        {
+            return new Guid(input);
+        }
+
+        #if NET7_0_OR_GREATER
+        if (type == typeof(Int128))
+        {
+           return Int128.Parse(input, formatProvider);
+        }
+        #endif
+
+        if (type == typeof(IntPtr))
+        {
+            int number = Int32.Parse(input);
+            return new IntPtr(number);
+        }
+
+        if (type == typeof(UIntPtr))
+        {
+            uint number = UInt32.Parse(input);
+            return new UIntPtr(number);
+        }
+
+        return Convert.ChangeType(input, type, formatProvider);
     }
 }
