@@ -1,9 +1,12 @@
 ﻿global using System;
 global using System.Collections.Generic;
 global using System.Linq;
-global using System.Text;
 global using System.Xml.Serialization;
 global using JJ.Framework.Common.Legacy;
 global using JJ.Framework.Reflection.Legacy;
+global using JJ.Framework.Logging.Core.docs;
+global using JJ.Framework.Logging.Core.Mappers;
 global using static JJ.Framework.SharedProject.Core.NoTrimReasons;
 global using ImplicAttribute = JetBrains.Annotations.UsedImplicitlyAttribute;
+global using static JJ.Framework.Existence.Core.FilledInHelper;
+global using static JJ.Framework.Configuration.Core.CustomConfigManagerCore;

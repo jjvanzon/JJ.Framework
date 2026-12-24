@@ -41,6 +41,8 @@
     <File Path="README.MD" />
     <File Path="RELEASE-NOTES.MD" />
   </Folder>
+  <Project Path="Framework/Configuration.Core.Package.Tests.Helpers/JJ.Framework.Configuration.Core.Package.Tests.Helpers.csproj" />
+  <Project Path="Framework/Configuration.Core.Package.Tests/JJ.Framework.Configuration.Core.Package.Tests.csproj" />
   <Project Path="Framework/Configuration.Core.Tests.Helpers/JJ.Framework.Configuration.Core.Tests.Helpers.csproj" />
   <Project Path="Framework/Configuration.Core.Tests.Serial/JJ.Framework.Configuration.Core.Tests.Serial.csproj" />
   <Project Path="Framework/Configuration.Core.Tests/JJ.Framework.Configuration.Core.Tests.csproj" />

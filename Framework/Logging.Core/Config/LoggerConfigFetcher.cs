@@ -1,9 +1,4 @@
-﻿using JJ.Framework.Logging.Core.docs;
-using JJ.Framework.Logging.Core.Mappers;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-using static JJ.Framework.Configuration.Legacy.CustomConfigurationManager;
-
-namespace JJ.Framework.Logging.Core.Config
+﻿namespace JJ.Framework.Logging.Core.Config
 {
     public static class LoggerConfigFetcher
     {
