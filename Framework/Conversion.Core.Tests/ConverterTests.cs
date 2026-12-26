@@ -15,7 +15,7 @@ public class ConverterTests
     // Object
 
     [TestMethod]
-    public void Test_Converter_ReferenceTypeToObject()
+    public void Test_Conversion_ReferenceTypeToObject()
     {
         CultureInfo culture = _nlNL;
         object obj = culture.To<object>();
@@ -24,7 +24,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_ReferenceTypeToObject_Nullable()
+    public void Test_Conversion_ReferenceTypeToObject_Nullable()
     {
         CultureInfo? culture = _nlNL;
         object? obj = culture.To<object>();
@@ -33,7 +33,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_ReferenceTypeToObject_Null()
+    public void Test_Conversion_ReferenceTypeToObject_Null()
     {
         CultureInfo? culture = null;
         object? obj = culture.To<object>();
@@ -41,24 +41,24 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_StructToObject()
+    public void Test_Conversion_StructToObject()
     {
     }
 
     [TestMethod]
-    public void Test_Converter_InterfaceToObject()
+    public void Test_Conversion_InterfaceToObject()
     {
     }
 
     [TestMethod]
-    public void Test_Converter_TextToObject()
+    public void Test_Conversion_TextToObject()
     {
         object obj = "hi".To<object>();
         AreEqual("hi", obj);
     }
 
     [TestMethod]
-    public void Test_Converter_TextToObject_Nullable()
+    public void Test_Conversion_TextToObject_Nullable()
     {
         string? text = "hi";
         object? obj = text.To<object>();
@@ -66,7 +66,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToObject_Null()
+    public void Test_Conversion_TextToObject_Null()
     {
         string? text = null;
         object? obj = text.To<object>();
@@ -74,12 +74,12 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_ToBaseClass()
+    public void Test_Conversion_ToBaseClass()
     {
     }
 
     [TestMethod]
-    public void Test_Converter_ToInterface()
+    public void Test_Conversion_ToInterface()
     {
         CultureInfo culture = _nlNL;
         IFormatProvider intf = culture.To<IFormatProvider>();
@@ -88,7 +88,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_ToInterface_Nullable()
+    public void Test_Conversion_ToInterface_Nullable()
     {
         CultureInfo? culture = _nlNL;
         IFormatProvider? intf = culture.To<IFormatProvider>();
@@ -97,7 +97,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_ToInterface_Null()
+    public void Test_Conversion_ToInterface_Null()
     {
         CultureInfo? culture = null;
         IFormatProvider? intf = culture.To<IFormatProvider>();
@@ -107,39 +107,48 @@ public class ConverterTests
     // Nullable
 
     [TestMethod]
-    public void Test_Converter_NullableReferenceTypeToNonNullable()
+    public void Test_Conversion_NullableReferenceTypeToNonNullable()
     {
     }
 
     [TestMethod]
-    public void Test_Converter_NonNullableReferenceTypeToNullable()
+    public void Test_Conversion_NonNullableReferenceTypeToNullable()
     {
     }
 
     [TestMethod]
-    public void Test_Converter_NullableStructToNonNullable()
+    public void Test_Conversion_NullableStructToNonNullable()
     {
     }
 
     [TestMethod]
-    public void Test_Converter_NonNullableStructToNullable()
+    public void Test_Conversion_NonNullableStructToNullable()
     {
     }
 
     [TestMethod]
-    public void Test_Converter_NullableInterfaceToNonNullable()
+    public void Test_Conversion_NullableInterfaceToNonNullable()
     {
     }
 
     [TestMethod]
-    public void Test_Converter_NonNullableInterfaceToNullable()
+    public void Test_Conversion_NonNullableInterfaceToNullable()
     {
+    }
+    
+    // From Text
+
+    [TestMethod]
+    public void Test_Conversion_FromText_WhiteSpace_Tolerance()
+    {
+        AreEqual(-123, " -123  \t".To<int>());
+        Throws(() => " - 1".To<int>(), "not in a correct format"); // Oops: Space after minus sign does not parse well.
     }
 
     // Text to Byte
 
     [TestMethod]
-    public void Test_Converter_TextToByte()
+    public void Test_Conversion_TextToByte()
     {
         string text = "1";
         byte num = text.To<byte>();
@@ -147,7 +156,7 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextAsObjectToByte()
+    public void Test_Conversion_TextAsObjectToByte()
     {
         object? textObj = "2";
         byte num = textObj.To<byte>();
@@ -155,7 +164,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToByte_Nullable()
+    public void Test_Conversion_TextToByte_Nullable()
     {
         string? text = "3";
         byte? num = text.To<byte?>();
@@ -165,7 +174,7 @@ public class ConverterTests
     // Text to SByte
 
     [TestMethod]
-    public void Test_Converter_TextToSByte()
+    public void Test_Conversion_TextToSByte()
     {
         string text = "4";
         sbyte num = text.To<sbyte>();
@@ -173,7 +182,7 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextAsObjectToSByte()
+    public void Test_Conversion_TextAsObjectToSByte()
     {
         object? textObj = "-5";
         sbyte num = textObj.To<sbyte>();
@@ -181,7 +190,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToSByte_Nullable()
+    public void Test_Conversion_TextToSByte_Nullable()
     {
         string? text = "6";
         sbyte? num = text.To<sbyte?>();
@@ -191,7 +200,7 @@ public class ConverterTests
     // Text to Short
 
     [TestMethod]
-    public void Test_Converter_TextToShort()
+    public void Test_Conversion_TextToShort()
     {
         string text = "10";
         short num = text.To<short>();
@@ -199,7 +208,7 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextAsObjectToShort()
+    public void Test_Conversion_TextAsObjectToShort()
     {
         object? textObj = "-11";
         short num = textObj.To<short>();
@@ -207,7 +216,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToShort_Nullable()
+    public void Test_Conversion_TextToShort_Nullable()
     {
         string? text = "-12";
         short? num = text.To<short?>();
@@ -215,7 +224,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToShort_Nully()
+    public void Test_Conversion_TextToShort_Nully()
     {
         IsNull(_nullText.To<short?>());
         IsNull(_empty   .To<short?>());
@@ -223,7 +232,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToShort_NullToNotNull_Exception()
+    public void Test_Conversion_TextToShort_NullToNotNull_Exception()
     {
         string? nullText = null;
         // TODO: No clear Exception message.
@@ -233,7 +242,7 @@ public class ConverterTests
     // Text to UShort
 
     [TestMethod]
-    public void Test_Converter_TextToUShort()
+    public void Test_Conversion_TextToUShort()
     {
         string text = "20";
         ushort num = text.To<ushort>();
@@ -241,7 +250,7 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextAsObjectToUShort()
+    public void Test_Conversion_TextAsObjectToUShort()
     {
         object? textObj = "21";
         ushort num = textObj.To<ushort>();
@@ -249,7 +258,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToUShort_Nullable()
+    public void Test_Conversion_TextToUShort_Nullable()
     {
         string? text = "22";
         ushort? num = text.To<ushort?>();
@@ -257,7 +266,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToUShort_Nully()
+    public void Test_Conversion_TextToUShort_Nully()
     {
         IsNull(_nullText.To<ushort?>());
         IsNull(_empty   .To<ushort?>());
@@ -267,7 +276,7 @@ public class ConverterTests
     // Text to Int
 
     [TestMethod]
-    public void Test_Converter_TextToInt()
+    public void Test_Conversion_TextToInt()
     {
         string text = "30";
         int num = text.To<int>();
@@ -275,7 +284,7 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextAsObjectToInt()
+    public void Test_Conversion_TextAsObjectToInt()
     {
         object? textObj = "-31";
         int num = textObj.To<int>();
@@ -283,7 +292,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToInt_Nullable()
+    public void Test_Conversion_TextToInt_Nullable()
     {
         string? text = "-32";
         int? num = text.To<int?>();
@@ -291,7 +300,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToInt_Nully()
+    public void Test_Conversion_TextToInt_Nully()
     {
         IsNull(_nullText.To<int?>());
         IsNull(_empty   .To<int?>());
@@ -301,7 +310,7 @@ public class ConverterTests
     // Text to UInt
 
     [TestMethod]
-    public void Test_Converter_TextToUInt()
+    public void Test_Conversion_TextToUInt()
     {
         string text = "40";
         uint num = text.To<uint>();
@@ -309,7 +318,7 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextAsObjectToUInt()
+    public void Test_Conversion_TextAsObjectToUInt()
     {
         object? textObj = "41";
         uint num = textObj.To<uint>();
@@ -317,7 +326,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToUInt_Nullable()
+    public void Test_Conversion_TextToUInt_Nullable()
     {
         string? text = "42";
         uint? num = text.To<uint?>();
@@ -325,7 +334,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToUInt_Nully()
+    public void Test_Conversion_TextToUInt_Nully()
     {
         IsNull(_nullText.To<uint?>());
         IsNull(_empty   .To<uint?>());
@@ -335,7 +344,7 @@ public class ConverterTests
     // Text to Long
 
     [TestMethod]
-    public void Test_Converter_TextToLong()
+    public void Test_Conversion_TextToLong()
     {
         string text = "50";
         long num = text.To<long>();
@@ -343,7 +352,7 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextAsObjectToLong()
+    public void Test_Conversion_TextAsObjectToLong()
     {
         object? textObj = "-51";
         long num = textObj.To<long>();
@@ -351,7 +360,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToLong_Nullable()
+    public void Test_Conversion_TextToLong_Nullable()
     {
         string? text = "52";
         long? num = text.To<long?>();
@@ -359,7 +368,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToLong_Nully()
+    public void Test_Conversion_TextToLong_Nully()
     {
         IsNull(_nullText.To<long?>());
         IsNull(_empty   .To<long?>());
@@ -369,7 +378,7 @@ public class ConverterTests
     // Text to ULong
 
     [TestMethod]
-    public void Test_Converter_TextToULong()
+    public void Test_Conversion_TextToULong()
     {
         string text = "60";
         ulong num = text.To<ulong>();
@@ -377,7 +386,7 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextAsObjectToULong()
+    public void Test_Conversion_TextAsObjectToULong()
     {
         object? textObj = "61";
         ulong num = textObj.To<ulong>();
@@ -385,7 +394,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToULong_Nullable()
+    public void Test_Conversion_TextToULong_Nullable()
     {
         string? text = "62";
         ulong? num = text.To<ulong?>();
@@ -393,7 +402,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToULong_Nully()
+    public void Test_Conversion_TextToULong_Nully()
     {
         IsNull(_nullText.To<ulong?>());
         IsNull(_empty   .To<ulong?>());
@@ -405,7 +414,7 @@ public class ConverterTests
     #if NET7_0_OR_GREATER
 
     [TestMethod]
-    public void Test_Converter_TextToInt128()
+    public void Test_Conversion_TextToInt128()
     {
         string text = "70";
         Int128 num = text.To<Int128>();
@@ -413,7 +422,7 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextAsObjectToInt128()
+    public void Test_Conversion_TextAsObjectToInt128()
     {
         object? textObj = "-71";
         Int128 num = textObj.To<Int128>();
@@ -421,7 +430,7 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextToInt128_Nullable()
+    public void Test_Conversion_TextToInt128_Nullable()
     {
         string? text = "72";
         Int128? num = text.To<Int128?>();
@@ -429,7 +438,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToInt128_Nully()
+    public void Test_Conversion_TextToInt128_Nully()
     {
         IsNull(_nullText.To<Int128?>());
         IsNull(_empty   .To<Int128?>());
@@ -439,7 +448,7 @@ public class ConverterTests
     // Test to UInt128
 
     [TestMethod]
-    public void Test_Converter_TextToUInt128()
+    public void Test_Conversion_TextToUInt128()
     {
         string text = "80";
         UInt128 num = text.To<UInt128>();
@@ -447,7 +456,7 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextAsObjectToUInt128()
+    public void Test_Conversion_TextAsObjectToUInt128()
     {
         object? textObj = "81";
         UInt128 num = textObj.To<UInt128>();
@@ -455,7 +464,7 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextToUInt128_Nullable()
+    public void Test_Conversion_TextToUInt128_Nullable()
     {
         string? text = "82";
         UInt128? num = text.To<UInt128?>();
@@ -463,7 +472,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToUInt128_Nully()
+    public void Test_Conversion_TextToUInt128_Nully()
     {
         IsNull(_nullText.To<UInt128?>());
         IsNull(_empty   .To<UInt128?>());
@@ -475,7 +484,7 @@ public class ConverterTests
     // Text to IntPtr
 
     [TestMethod]
-    public void Test_Converter_TextToIntPtr()
+    public void Test_Conversion_TextToIntPtr()
     {
         string text = "90";
         nint num = text.To<nint>();
@@ -483,7 +492,7 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextAsObjectToIntPtr()
+    public void Test_Conversion_TextAsObjectToIntPtr()
     {
         object? textObj = "-91";
         nint num = textObj.To<IntPtr>();
@@ -491,7 +500,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToIntPtr_Nullable()
+    public void Test_Conversion_TextToIntPtr_Nullable()
     {
         string? text = "92";
         nint? num = text.To<nint?>();
@@ -499,7 +508,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToIntPtr_Nully()
+    public void Test_Conversion_TextToIntPtr_Nully()
     {
         IsNull(_nullText.To<nint?>());
         IsNull(_empty   .To<nint?>());
@@ -509,7 +518,7 @@ public class ConverterTests
     // Text to UIntPtr
 
     [TestMethod]
-    public void Test_Converter_TextToUIntPtr()
+    public void Test_Conversion_TextToUIntPtr()
     {
         string text = "100";
         nuint num = text.To<nuint>();
@@ -517,7 +526,7 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextAsObjectToUIntPtr()
+    public void Test_Conversion_TextAsObjectToUIntPtr()
     {
         object? textObj = "101";
         nuint num = textObj.To<nuint>();
@@ -525,7 +534,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToUIntPtr_Nullable()
+    public void Test_Conversion_TextToUIntPtr_Nullable()
     {
         string? text = "102";
         nuint? num = text.To<nuint?>();
@@ -533,7 +542,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToUIntPtr_Nully()
+    public void Test_Conversion_TextToUIntPtr_Nully()
     {
         IsNull(_nullText.To<nuint?>());
         IsNull(_empty   .To<nuint?>());
@@ -547,7 +556,7 @@ public class ConverterTests
     // TODO: Trouble parsing
 
     //[TestMethod]
-    //public void Test_Converter_TextToHalf()
+    //public void Test_Conversion_TextToHalf()
     //{
     //    string text = "110";
     //    Half num = text.To<Half>();
@@ -555,7 +564,7 @@ public class ConverterTests
     //}
     //
     //[TestMethod]
-    //public void Test_Converter_TextAsObjectToHalf()
+    //public void Test_Conversion_TextAsObjectToHalf()
     //{
     //    object? textObj = "-111.23";
     //    Half num = textObj.To<Half>();
@@ -563,7 +572,7 @@ public class ConverterTests
     //}
     //
     //[TestMethod]
-    //public void Test_Converter_TextToHalf_Nullable()
+    //public void Test_Conversion_TextToHalf_Nullable()
     //{
     //    string? text = "112.34";
     //    Half? num = text.To<Half>();
@@ -571,7 +580,7 @@ public class ConverterTests
     //}
 
     [TestMethod]
-    public void Test_Converter_TextToHalf_Nully()
+    public void Test_Conversion_TextToHalf_Nully()
     {
         IsNull(_nullText.To<Half?>());
         IsNull(_empty   .To<Half?>());
@@ -583,7 +592,7 @@ public class ConverterTests
     // Text to Float
 
     [TestMethod]
-    public void Test_Converter_TextToFloat()
+    public void Test_Conversion_TextToFloat()
     {
         string text = "120";
         float num = text.To<float>();
@@ -591,7 +600,7 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextAsObjectToFloat()
+    public void Test_Conversion_TextAsObjectToFloat()
     {
         object? textObj = "-123.45e-1";
         float num = textObj.To<float>();
@@ -599,7 +608,7 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextToFloat_Nullable()
+    public void Test_Conversion_TextToFloat_Nullable()
     {
         string? text = "135.79";
         float? num = text.To<float?>();
@@ -607,7 +616,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToFloat_Nully()
+    public void Test_Conversion_TextToFloat_Nully()
     {
         IsNull(_nullText.To<float?>());
         IsNull(_empty   .To<float?>());
@@ -617,7 +626,7 @@ public class ConverterTests
     // Text to Double
 
     [TestMethod]
-    public void Test_Converter_TextToDouble()
+    public void Test_Conversion_TextToDouble()
     {
         string text = "130";
         double num = text.To<double>();
@@ -625,7 +634,7 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextAsObjectToDouble()
+    public void Test_Conversion_TextAsObjectToDouble()
     {
         object? textObj = "-131.23e-1";
         double num = textObj.To<double>();
@@ -633,7 +642,7 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextToDouble_Nullable()
+    public void Test_Conversion_TextToDouble_Nullable()
     {
         string? text = "132.98";
         double? num = text.To<double?>();
@@ -641,7 +650,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToDouble_Nully()
+    public void Test_Conversion_TextToDouble_Nully()
     {
         IsNull(_nullText.To<double?>());
         IsNull(_empty   .To<double?>());
@@ -651,7 +660,7 @@ public class ConverterTests
     // Text to Decimal
 
     [TestMethod]
-    public void Test_Converter_TextToDecimal()
+    public void Test_Conversion_TextToDecimal()
     {
         string text = "140";
         decimal num = text.To<decimal>();
@@ -659,7 +668,7 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextAsObjectToDecimal()
+    public void Test_Conversion_TextAsObjectToDecimal()
     {
         object? textObj = "-141.23";
         decimal num = textObj.To<decimal>();
@@ -667,7 +676,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToDecimal_Nullable()
+    public void Test_Conversion_TextToDecimal_Nullable()
     {
         string? text = "142.241";
         decimal? num = text.To<decimal?>();
@@ -675,7 +684,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToDecimal_Nully()
+    public void Test_Conversion_TextToDecimal_Nully()
     {
         IsNull(_nullText.To<decimal?>());
         IsNull(_empty   .To<decimal?>());
@@ -685,7 +694,7 @@ public class ConverterTests
     // Text to Bool
 
     [TestMethod]
-    public void Test_Converter_TextToBool()
+    public void Test_Conversion_TextToBool()
     {
         string text = "True";
         bool num = text.To<bool>();
@@ -693,23 +702,23 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Converter_TextAsObjectToBool()
+    public void Test_Conversion_TextAsObjectToBool()
     {
         object? textObj = "false";
-        bool num = textObj.To<bool>();
-        AreEqual(false, num);
+        bool val = textObj.To<bool>();
+        AreEqual(false, val);
     }
 
     [TestMethod]
-    public void Test_Converter_TextToBool_Nullable()
+    public void Test_Conversion_TextToBool_Nullable()
     {
         string? text = "true";
-        bool? num = text.To<bool?>();
-        AreEqual(true, num);
+        bool? val = text.To<bool?>();
+        AreEqual(true, val);
     }
 
     [TestMethod]
-    public void Test_Converter_TextToBool_Nully()
+    public void Test_Conversion_TextToBool_Nully()
     {
         IsNull(_nullText.To<bool?>());
         IsNull(_empty   .To<bool?>());
@@ -719,31 +728,31 @@ public class ConverterTests
     // Text to Guid
 
     [TestMethod]
-    public void Test_Converter_TextToGuid()
+    public void Test_Conversion_TextToGuid()
     {
         string text = "123456890ABCDEF0123456789ABCDEF0";
-        Guid num = text.To<Guid>();
-        AreEqual(new Guid(text), num);
+        Guid val = text.To<Guid>();
+        AreEqual(new Guid(text), val);
     }
     
     [TestMethod]
-    public void Test_Converter_TextAsObjectToGuid()
+    public void Test_Conversion_TextAsObjectToGuid()
     {
         object? textObj = "{ECC55B00-EC78-49C3-B371-493608F97FA6}";
-        Guid num = textObj.To<Guid>();
-        AreEqual(new Guid($"{textObj}"), num);
+        Guid val = textObj.To<Guid>();
+        AreEqual(new Guid($"{textObj}"), val);
     }
 
     [TestMethod]
-    public void Test_Converter_TextToGuid_Nullable()
+    public void Test_Conversion_TextToGuid_Nullable()
     {
         string? text = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE";
-        Guid? num = text.To<Guid?>();
-        AreEqual(new Guid(text), num);
+        Guid? val = text.To<Guid?>();
+        AreEqual(new Guid(text), val);
     }
 
     [TestMethod]
-    public void Test_Converter_TextToGuid_Nully()
+    public void Test_Conversion_TextToGuid_Nully()
     {
         IsNull(_nullText.To<Guid?>());
         IsNull(_empty   .To<Guid?>());
@@ -751,7 +760,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Converter_TextToGuid_Zeroes()
+    public void Test_Conversion_TextToGuid_Zeroes()
     {
         AreEqual(Guid.Empty, "00000000-0000-0000-0000-000000000000".To<Guid>());
         AreEqual(Guid.Empty, "0".To<Guid>());
@@ -760,14 +769,13 @@ public class ConverterTests
 
 
     [TestMethod]
-    public void Test_Converter_TextToGuid_WhiteSpaceAndPunctuation_Tolerated()
+    public void Test_Conversion_TextToGuid_WhiteSpace_AndCertainPunctuation_Tolerated()
     {
-        // TODO: Ignoring all punctuation is a bit excessive. * should probably be rejected. { - , etc. (Guid-native characters) can be ignored.
-        AreEqual(new Guid("123456890ABCDEF0123456789ABCDEF0"), "\t 12-34-56-  890*AB-C--DEF-012--34-5678--9A-}}BCDEF0}".To<Guid>());
+        AreEqual(new Guid("123456890ABCDEF0123456789ABCDEF0"), "\t 12-34-56-  890AB-C--DEF-012--34-5678--9A-}}BCDEF0}".To<Guid>());
     }
 
     [TestMethod]
-    public void Test_Converter_TextToGuid_NotEnoughDigits_Exception()
+    public void Test_Conversion_TextToGuid_DigitCountWrong_Exception()
     {
         Throws(() => "12345"                                .To<Guid>(), "wrong amount of digits");
         Throws(() => "100000000000000"                      .To<Guid>(), "wrong amount of digits");
@@ -776,9 +784,58 @@ public class ConverterTests
         Throws(() => "123456890ABCDEF0123456789ABCDEF0 1234".To<Guid>(), "wrong amount of digits");
     }
 
-    // TODO: Always trim white space around values.
+    // Text to Enum
 
+    [TestMethod]
+    public void Test_Conversion_TextToEnum()
+    {
+        AreEqual(Undefined, "Undefined".To<TestEnum>());
+        AreEqual(Undefined, "0"        .To<TestEnum>());
+        AreEqual(Enum1,     "Enum1"    .To<TestEnum>());
+        AreEqual(Enum1,     "1"        .To<TestEnum>());
+        AreEqual(Enum2,     "Enum2"    .To<TestEnum>());
+        AreEqual(Enum2,     "2"        .To<TestEnum>());
+    }
+    
+    [TestMethod]
+    public void Test_Conversion_TextAsObjectToEnum()
+    {
+        object? text = "1";
+        AreEqual(Enum1, text.To<TestEnum>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToEnum_Nullable()
+    {
+        string? text = "Enum2";
+        TestEnum? val = text.To<TestEnum?>();
+        AreEqual(Enum2, val);
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToEnum_Nully()
+    {
+        IsNull(_nullText.To<TestEnum?>());
+        IsNull(_empty   .To<TestEnum?>());
+        IsNull(_space   .To<TestEnum?>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToEnum_WhiteSpace_Lenience()
+    {
+        AreEqual(Enum1, " Enum1 \t".To<TestEnum>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToEnum_WrongValue_Throws()
+    {
+        Throws(() => "Wrong".To<TestEnum>());
+        Throws(() => "3".To<TestEnum>(), "TestEnum value 3 not valid");
+    }
+
+    // TODO: White space tolerance test for each target type.
     // TODO: Enums
+    // TODO: Number format lenience (2.0 to int; AreEqual(Enum2, "2.0".To<TestEnum>());
     // TODO: DateTime, TimeSpan
     // TODO: Additional timey types
     // TODO: Char and other texty types
@@ -788,5 +845,9 @@ public class ConverterTests
     // TODO: To Text.
     // TODO: Between non-null types.
     // TODO: Between incompatible types.
+    // TODO: Between other compatible types, e.g. Enum 0 => something. int => enum
+    // TODO: ToText
     // TODO: Using FormatProvider parameter
+    // TODO: Conversion to type if it has a constructor taking the input value (as text).
+    // TODO: Go by "overview of conversions" and see how they're suppored.
 }
