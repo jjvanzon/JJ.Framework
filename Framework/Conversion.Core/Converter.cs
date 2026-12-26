@@ -1,4 +1,6 @@
 ﻿// ReSharper disable UseSymbolAlias
+
+
 #pragma warning disable IDE0002 // Static qualifier
 
 namespace JJ.Framework.Conversion.Core;
@@ -10,7 +12,7 @@ public static class Converter
     // TODO: Non-nullable variants somehow
     // TODO: Struct variants somehow
 
-    private static readonly IFormatProvider _defaultFormatProvider = CultureInfo.GetCultureInfo("en-US");
+    private static readonly IFormatProvider _defaultFormatProvider = GetCultureInfo("en-US");
 
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
@@ -33,53 +35,40 @@ public static class Converter
     {
         ThrowIfNull(destType);
 
-        Type? sourceType = null;
-
-        try
+        // Convert null to null
+        if (source == null) 
         {
-            // Convert null to null
-            if (source == null) 
-            {
-                // TODO: Does not work between structs and reference types e.g. object? => short?
-                return null;
-            }
+            // TODO: Does not work between structs and reference types e.g. object? => short?
+            return null;
+        }
             
-            // Convert to object
-            if (destType == typeof(object))
-            {
-                return source;
-            }
-
-            sourceType = source.GetType();
-
-            // Convert to base or interface
-            if (destType.IsAssignableFrom(sourceType))
-            {
-                return source;
-            }
-
-            // Parse
-            if (source is string str)
-            {
-                return Converter.Parse(str, destType, formatProvider)!;
-            }
-
-            // Use IConvertible
-            if (source is IConvertible)
-            {
-                return Convert.ChangeType(source, destType, formatProvider);
-            }
-
-            // No more options
-            throw new Exception("Conversion not possible.");
-        }
-        catch (Exception ex)
+        // Convert to object
+        if (destType == typeof(object))
         {
-            sourceType ??= typeof(object);
-                
-            throw new Exception(
-                $"Value could not be converted from {sourceType.FullName} to {destType.FullName}.", ex);
+            return source;
         }
+
+        Type sourceType = source.GetType();
+
+        // Convert to base or interface
+        if (destType.IsAssignableFrom(sourceType))
+        {
+            return source;
+        }
+
+        // Parse
+        if (source is string str)
+        {
+            return Converter.Parse(str, destType, formatProvider)!;
+        }
+
+        // Use IConvertible
+        if (source is IConvertible)
+        {
+            return Convert.ChangeType(source, destType, formatProvider);
+        }
+
+        throw new Exception($"Value could not be converted from {sourceType.FullName} to {destType.FullName}.");
     }
 
     private static object? Parse(string input, Type type, IFormatProvider formatProvider)
@@ -108,7 +97,7 @@ public static class Converter
 
         if (type == typeof(Guid))
         {
-            return new Guid(input);
+            return ParseGuid(input);
         }
 
         #if NET5_0_OR_GREATER
@@ -148,4 +137,44 @@ public static class Converter
 
         return Convert.ChangeType(input, type, formatProvider);
     }
+
+    private static Guid ParseGuid(string input)
+    {
+        input = StripGuid(input);
+        
+        ThrowIf(IsNullOrWhiteSpace(input));
+
+        if (input.All(x => x == '0')) return Guid.Empty;
+
+        if (input.Length != 32)
+        {
+            throw new Exception("Guid with wrong amount of digits. Leading or trailing zeroes are required.");
+        }
+
+        return new Guid(input);
+    }
+
+    private static string StripGuid(string? input)
+    {
+        if (input == null) 
+            return "";
+
+        var outChars = new char[input.Length];
+
+        int j = 0;
+        for (int i = 0; i < input.Length; i++)
+        {
+            char chr = input[i];
+
+            if (char.IsPunctuation(chr) ||
+                char.IsWhiteSpace(chr))
+                continue;
+
+            outChars[j] = chr;
+            j++;
+        }
+
+        return new string(outChars, 0, j);
+    }
+
 }
