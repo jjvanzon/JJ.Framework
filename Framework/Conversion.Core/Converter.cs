@@ -1,6 +1,5 @@
 ﻿// ReSharper disable UseSymbolAlias
 
-
 #pragma warning disable IDE0002 // Static qualifier
 
 namespace JJ.Framework.Conversion.Core;
@@ -9,20 +8,20 @@ namespace JJ.Framework.Conversion.Core;
 public static class Converter
 {
     // TODO: <T1, T2> variant.
-    // TODO: Non-nullable variants somehow
-    // TODO: Struct variants somehow
-
-    private static readonly IFormatProvider _defaultFormatProvider = GetCultureInfo("en-US");
+    // TODO: Distinguish nullable and non-nullable variants somehow.
+    // TODO: Struct variants somehow.
+    // TODO: Prevent boxing / unboxing
+    // TODO: Literally implement <T> variants instead of delegating to (slower) Type-based ones (even when 2 copies of logic are required).
 
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
     public static TDest? To<TDest>(object? source)
-        => (TDest?)To(source, typeof(TDest), _defaultFormatProvider);
+        => (TDest?)To(source, typeof(TDest), GetCurrentCulture());
 
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
     public static object? To(object? source, Type destType)
-        => To(source, destType, _defaultFormatProvider);
+        => To(source, destType, GetCurrentCulture());
     
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
@@ -87,7 +86,7 @@ public static class Converter
 
         if (type.IsEnum)
         {
-            return Enum.Parse(type, input);
+            return ParseEnum(input, type);
         }
 
         if (type == typeof(TimeSpan))
@@ -138,6 +137,16 @@ public static class Converter
         return Convert.ChangeType(input, type, formatProvider);
     }
 
+    private static object ParseEnum(string input, Type type)
+    {
+        object val = Enum.Parse(type, input);
+        if (!Enum.IsDefined(type, val))
+        {
+            throw new Exception($"{type.Name} value {val} not valid.");
+        }
+        return val;
+    }
+
     private static Guid ParseGuid(string input)
     {
         input = StripGuid(input);
@@ -166,7 +175,10 @@ public static class Converter
         {
             char chr = input[i];
 
-            if (char.IsPunctuation(chr) ||
+            if (chr == '-' ||
+                chr == '{' ||
+                chr == '}' ||
+                chr == '.' ||
                 char.IsWhiteSpace(chr))
                 continue;
 
