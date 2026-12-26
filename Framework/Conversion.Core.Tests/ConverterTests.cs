@@ -564,20 +564,20 @@ public class ConverterTests
     //}
     //
     //[TestMethod]
-    //public void Test_Conversion_TextAsObjectToHalf()
+    //public void Test_Conversion_TextAsObjectToHalf() => WithEnUS(() =>
     //{
     //    object? textObj = "-111.23";
     //    Half num = textObj.To<Half>();
     //    AreEqual(-111.23m, num);
-    //}
+    //});
     //
     //[TestMethod]
-    //public void Test_Conversion_TextToHalf_Nullable()
+    //public void Test_Conversion_TextToHalf_Nullable() => WithEnUS(() =>
     //{
     //    string? text = "112.34";
     //    Half? num = text.To<Half>();
     //    AreEqual(112.34, num);
-    //}
+    //});
 
     [TestMethod]
     public void Test_Conversion_TextToHalf_Nully()
@@ -600,12 +600,12 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToFloat()
+    public void Test_Conversion_TextAsObjectToFloat() => WithEnUS(() =>
     {
         object? textObj = "-123.45e-1";
         float num = textObj.To<float>();
         AreEqual(-12.345f, num);
-    }
+    });
     
     [TestMethod]
     public void Test_Conversion_TextToFloat_Nullable()
@@ -634,20 +634,20 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToDouble()
+    public void Test_Conversion_TextAsObjectToDouble() => WithEnUS(() =>
     {
         object? textObj = "-131.23e-1";
         double num = textObj.To<double>();
         AreEqual(-13.123, num);
-    }
+    });
     
     [TestMethod]
-    public void Test_Conversion_TextToDouble_Nullable()
+    public void Test_Conversion_TextToDouble_Nullable() => WithEnUS(() =>
     {
         string? text = "132.98";
         double? num = text.To<double?>();
         AreEqual(132.98, num);
-    }
+    });
 
     [TestMethod]
     public void Test_Conversion_TextToDouble_Nully()
@@ -668,20 +668,20 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToDecimal()
+    public void Test_Conversion_TextAsObjectToDecimal() => WithEnUS(() =>
     {
         object? textObj = "-141.23";
         decimal num = textObj.To<decimal>();
         AreEqual(-141.23m, num);
-    }
+    });
 
     [TestMethod]
-    public void Test_Conversion_TextToDecimal_Nullable()
+    public void Test_Conversion_TextToDecimal_Nullable() => WithEnUS(() =>
     {
         string? text = "142.241";
         decimal? num = text.To<decimal?>();
         AreEqual(142.241m, num);
-    }
+    });
 
     [TestMethod]
     public void Test_Conversion_TextToDecimal_Nully()
@@ -830,24 +830,89 @@ public class ConverterTests
     public void Test_Conversion_TextToEnum_WrongValue_Throws()
     {
         Throws(() => "Wrong".To<TestEnum>());
-        Throws(() => "3".To<TestEnum>(), "TestEnum value 3 not valid");
+        Throws(() => "300".To<TestEnum>(), "TestEnum value 300 not valid");
+        Throws(() => "-1".To<TestEnum>(), "TestEnum value -1 not valid");
     }
 
-    // TODO: White space tolerance test for each target type.
-    // TODO: Enums
-    // TODO: Number format lenience (2.0 to int; AreEqual(Enum2, "2.0".To<TestEnum>());
+    // Text to DateTime
+
+    private const string DATE_TIME_TEST_TEXT = "2026-12-26 19:16:45.678";
+
+    private void AssertDateTime(DateTime? dateTime)
+    {
+        NotNull(dateTime);
+
+        // TODO: Why must I specific .Value?
+        AreEqual(2026, dateTime.Value.Year);
+        AreEqual(12,   dateTime.Value.Month);
+        AreEqual(26,   dateTime.Value.Day);
+        AreEqual(19,   dateTime.Value.Hour);
+        AreEqual(16,   dateTime.Value.Minute);
+        AreEqual(45,   dateTime.Value.Second);
+        AreEqual(678,  dateTime.Value.Millisecond);
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToDateTime() => WithEnUS(() =>
+    {
+        AssertDateTime(DATE_TIME_TEST_TEXT.To<DateTime>());
+    });
+    
+    [TestMethod]
+    public void Test_Conversion_TextAsObjectToDateTime()
+    {
+        object? textObj = DATE_TIME_TEST_TEXT;
+        DateTime val = textObj.To<DateTime>();
+        AssertDateTime(val);
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToDateTime_Nullable()
+    {
+        string? text = DATE_TIME_TEST_TEXT;
+        DateTime? val = text.To<DateTime?>();
+        AssertDateTime(val);
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToDateTime_Nully()
+    {
+        IsNull(_nullText.To<DateTime?>());
+        IsNull(_empty   .To<DateTime?>());
+        IsNull(_space   .To<DateTime?>());
+    }
+
     // TODO: DateTime, TimeSpan
     // TODO: Additional timey types
     // TODO: Char and other texty types
+    // TODO: White space tolerance test for each target type.
+
     // TODO: More nullables and nulls
+    // TODO: Number format lenience (2.0 to int; AreEqual(Enum2, "2.0".To<TestEnum>());
     // TODO: Empty string and white space input to non-null (exception).
     // TODO: Narrowing and widening conversions
     // TODO: To Text.
     // TODO: Between non-null types.
     // TODO: Between incompatible types.
-    // TODO: Between other compatible types, e.g. Enum 0 => something. int => enum
-    // TODO: ToText
+    // TODO: Between compatible types, e.g. Enum 0 => something. int => enum
     // TODO: Using FormatProvider parameter
     // TODO: Conversion to type if it has a constructor taking the input value (as text).
     // TODO: Go by "overview of conversions" and see how they're suppored.
+
+    // Helpers
+
+    private static readonly CultureInfo _enUS = CultureInfo.GetCultureInfo("en-US");
+    private void WithEnUS(Action action)
+    {
+        var org = GetCurrentCulture();
+        try
+        {
+            SetCurrentCulture(_enUS);
+            action();
+        }
+        finally
+        {
+            SetCurrentCulture(org);
+        }
+    }
 }

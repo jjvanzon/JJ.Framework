@@ -1,4 +1,5 @@
-﻿namespace JJ.Framework.Testing.Core;
+﻿// ReSharper disable UseSymbolAlias
+namespace JJ.Framework.Testing.Core;
 
 public static partial class AssertCore
 {
