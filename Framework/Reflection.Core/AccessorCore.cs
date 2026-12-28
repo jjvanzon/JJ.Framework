@@ -60,10 +60,10 @@ public partial class AccessorCore
 
     /// <inheritdoc cref="_nameexpression" />
     [TrimWarn(Bases)]
-    public T? Get<T>(Expression<Func<T>> nameLambda) => (T?)Get(GetName(nameLambda));
+    public T Get<T>(Expression<Func<T>> nameLambda) => (T)Get(GetName(nameLambda))!;
     
     [TrimWarn(Bases)]
-    public T? Get<T>([Caller] string name = "") => (T?)Get(name);
+    public T Get<T>([Caller] string name = "") => (T)Get(name)!;
     
     [TrimWarn(Bases)]
     public object? Get([Caller] string name = "")

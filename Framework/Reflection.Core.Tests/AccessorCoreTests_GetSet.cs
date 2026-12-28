@@ -8,6 +8,9 @@ namespace JJ.Framework.Reflection.Core.Tests;
 [TestClass]
 public class AccessorCoreTests_GetSet
 {
+    private static readonly string? NullText = null;
+    private static readonly bool? NullBool = null;
+
     [TestMethod]
     public void AccessorCore_GetSet()
     {
@@ -40,11 +43,18 @@ public class AccessorCoreTests_GetSet
             accessor.MyProperty2 = "Hello" + i;
             AreEqual("Hello" + i, accessor.MyProperty2);
             
+            accessor.MyProperty3 = "Hi" + i;
+            AreEqual("Hi" + i, accessor.MyProperty3);
+            accessor.MyProperty3 = null;
+            IsNull(accessor.MyProperty3);
+            
             accessor._myField1 = 20.5 + i;
             AreEqual(20.5 + i, accessor._myField1);
             
             accessor._myField2 = flag;
             AreEqual(flag, accessor._myField2);
+            accessor._myField2 = null;
+            IsNull(accessor._myField2);
             
             flag = !flag;
         }
@@ -59,11 +69,18 @@ public class AccessorCoreTests_GetSet
             accessor.Set("MyProperty2", "Hello" + i);
             AreEqual("Hello" + i, accessor.Get("MyProperty2"));
             
+            accessor.Set("MyProperty3", "Hi" + i);
+            AreEqual("Hi" + i, accessor.Get("MyProperty3"));
+            accessor.Set("MyProperty3", NullText);
+            IsNull(accessor.Get("MyProperty3"));
+            
             accessor.Set("_myField1", 20.5 + i);
             AreEqual(20.5 + i, accessor.Get("_myField1"));
             
             accessor.Set("_myField2", flag);
             AreEqual(flag, accessor.Get("_myField2"));
+            accessor.Set("_myField2", NullBool);
+            IsNull(accessor.Get("_myField2"));
             
             flag = !flag;
             i++;
@@ -74,15 +91,22 @@ public class AccessorCoreTests_GetSet
             
             accessor.Set("MyProperty1", 10 + i);
             AreEqual(10 + i, accessor.Get<int>("MyProperty1"));
-            
+
             accessor.Set("MyProperty2", "Hello" + i);
             AreEqual("Hello" + i, accessor.Get<string>("MyProperty2"));
+
+            accessor.Set("MyProperty3", "Hi" + i);
+            AreEqual("Hi" + i, accessor.Get<string?>("MyProperty3"));
+            accessor.Set("MyProperty3", NullText);
+            IsNull(accessor.Get<string?>("MyProperty3"));
             
             accessor.Set("_myField1", 20.5 + i);
             AreEqual(20.5 + i, accessor.Get<double>("_myField1"));
             
             accessor.Set("_myField2", flag);
-            AreEqual(flag, accessor.Get<bool>("_myField2"));
+            AreEqual(flag, accessor.Get<bool?>("_myField2"));
+            accessor.Set("_myField2", NullBool);
+            IsNull(accessor.Get<bool?>("_myField2"));
             
             flag = !flag;
             i++;
@@ -97,11 +121,18 @@ public class AccessorCoreTests_GetSet
             accessor.Set("MyProperty2", "Hello" + i);
             AreEqual("Hello" + i, (string)accessor.Get("MyProperty2")!);
             
+            accessor.Set("MyProperty3", "Hi" + i);
+            AreEqual("Hi" + i, (string?)accessor.Get("MyProperty3"));
+            accessor.Set("MyProperty3", NullText);
+            IsNull((string?)accessor.Get("MyProperty3"));
+            
             accessor.Set("_myField1", 20.5 + i);
             AreEqual(20.5 + i, (double)accessor.Get("_myField1")!);
             
             accessor.Set("_myField2", flag);
-            AreEqual(flag, (bool)accessor.Get("_myField2")!);
+            AreEqual(flag, (bool?)accessor.Get("_myField2")!);
+            accessor.Set("_myField2", NullBool);
+            IsNull((bool?)accessor.Get("_myField2"));
             
             flag = !flag;
             i++;
@@ -127,7 +158,13 @@ public class AccessorCoreTests_GetSet
 
         public string MyProperty2
         {
-            get => Get<string>()!;
+            get => Get<string>();
+            set => Set(value);
+        }
+
+        public string? MyProperty3
+        {
+            get => Get<string?>();
             set => Set(value);
         }
 
@@ -137,9 +174,9 @@ public class AccessorCoreTests_GetSet
             set => Set(value);
         }
 
-        public bool _myField2
+        public bool? _myField2
         {
-            get => Get<bool>();
+            get => Get<bool?>();
             set => Set(value);
         }
     }
@@ -158,15 +195,21 @@ public class AccessorCoreTests_GetSet
             set => Set(value);
         }
 
+        public string? MyProperty3
+        {
+            get => (string?)Get();
+            set => Set(value);
+        }
+
         public double _myField1
         {
             get => (double)Get()!;
             set => Set(value);
         }
 
-        public bool _myField2
+        public bool? _myField2
         {
-            get => (bool)Get()!;
+            get => (bool?)Get();
             set => Set(value);
         }
     }
@@ -181,8 +224,14 @@ public class AccessorCoreTests_GetSet
 
         public string MyProperty2
         {
-            get => Get(() => MyProperty2)!; 
+            get => Get(() => MyProperty2); 
             set => Set(() => MyProperty2, value);
+        }
+
+        public string? MyProperty3
+        {
+            get => Get(() => MyProperty3); 
+            set => Set(() => MyProperty3, value);
         }
 
         public double _myField1
@@ -191,7 +240,7 @@ public class AccessorCoreTests_GetSet
             set => Set(() => _myField1, value);
         }
 
-        public bool _myField2
+        public bool? _myField2
         {
             get => Get(() => _myField2);
             set => Set(() => _myField2, value);
@@ -208,8 +257,14 @@ public class AccessorCoreTests_GetSet
         
         public string MyProperty2
         {
-            get => Get<string>("MyProperty2")!;
+            get => Get<string>("MyProperty2");
             set => Set("MyProperty2", value);
+        }
+        
+        public string? MyProperty3
+        {
+            get => Get<string?>("MyProperty3");
+            set => Set("MyProperty3", value);
         }
         
         public double _myField1
@@ -218,9 +273,9 @@ public class AccessorCoreTests_GetSet
             set => Set("_myField1", value);
         }
         
-        public bool _myField2
+        public bool? _myField2
         {
-            get => Get<bool>("_myField2");
+            get => Get<bool?>("_myField2");
             set => Set("_myField2", value);
         }
     }
@@ -239,15 +294,21 @@ public class AccessorCoreTests_GetSet
             set => Set("MyProperty2", value);
         }
         
+        public string? MyProperty3
+        {
+            get => (string?)Get("MyProperty2");
+            set => Set("MyProperty2", value);
+        }
+        
         public double _myField1
         {
             get => (double)Get("_myField1")!;
             set => Set("_myField1", value);
         }
         
-        public bool _myField2
+        public bool? _myField2
         {
-            get => (bool)Get("_myField2")!;
+            get => (bool?)Get("_myField2");
             set => Set("_myField2", value);
         }
     }
@@ -264,7 +325,13 @@ public class AccessorCoreTests_GetSet
 
         public string MyProperty2
         {
-            get => _accessor.Get<string>()!;
+            get => _accessor.Get<string>();
+            set => _accessor.Set(value);
+        }
+
+        public string? MyProperty3
+        {
+            get => _accessor.Get<string?>();
             set => _accessor.Set(value);
         }
 
@@ -274,9 +341,9 @@ public class AccessorCoreTests_GetSet
             set => _accessor.Set(value);
         }
 
-        public bool _myField2
+        public bool? _myField2
         {
-            get => _accessor.Get<bool>();
+            get => _accessor.Get<bool?>();
             set => _accessor.Set(value);
         }
     }
@@ -297,15 +364,21 @@ public class AccessorCoreTests_GetSet
             set => _accessor.Set(value);
         }
 
+        public string? MyProperty3
+        {
+            get => (string?)_accessor.Get()!;
+            set => _accessor.Set(value);
+        }
+
         public double _myField1
         {
             get => (double)_accessor.Get()!;
             set => _accessor.Set(value);
         }
 
-        public bool _myField2
+        public bool? _myField2
         {
-            get => (bool)_accessor.Get()!;
+            get => (bool?)_accessor.Get();
             set => _accessor.Set(value);
         }
     }
@@ -322,8 +395,14 @@ public class AccessorCoreTests_GetSet
 
         public string MyProperty2
         {
-            get => _accessor.Get(() => MyProperty2)!; 
+            get => _accessor.Get(() => MyProperty2); 
             set => _accessor.Set(() => MyProperty2, value);
+        }
+
+        public string? MyProperty3
+        {
+            get => _accessor.Get(() => MyProperty3); 
+            set => _accessor.Set(() => MyProperty3, value);
         }
 
         public double _myField1
@@ -332,7 +411,7 @@ public class AccessorCoreTests_GetSet
             set => _accessor.Set(() => _myField1, value);
         }
 
-        public bool _myField2
+        public bool? _myField2
         {
             get => _accessor.Get(() => _myField2);
             set => _accessor.Set(() => _myField2, value);
@@ -351,8 +430,14 @@ public class AccessorCoreTests_GetSet
         
         public string MyProperty2
         {
-            get => _accessor.Get<string>("MyProperty2")!;
+            get => _accessor.Get<string>("MyProperty2");
             set => _accessor.Set("MyProperty2", value);
+        }
+        
+        public string? MyProperty3
+        {
+            get => _accessor.Get<string?>("MyProperty3");
+            set => _accessor.Set("MyProperty3", value);
         }
         
         public double _myField1
@@ -361,9 +446,9 @@ public class AccessorCoreTests_GetSet
             set => _accessor.Set("_myField1", value);
         }
         
-        public bool _myField2
+        public bool? _myField2
         {
-            get => _accessor.Get<bool>("_myField2");
+            get => _accessor.Get<bool?>("_myField2");
             set => _accessor.Set("_myField2", value);
         }
     }
@@ -384,32 +469,40 @@ public class AccessorCoreTests_GetSet
             set => _accessor.Set("MyProperty2", value);
         }
         
+        public string? MyProperty3
+        {
+            get => (string?)_accessor.Get("MyProperty2");
+            set => _accessor.Set("MyProperty2", value);
+        }
+        
         public double _myField1
         {
             get => (double)_accessor.Get("_myField1")!;
             set => _accessor.Set("_myField1", value);
         }
         
-        public bool _myField2
+        public bool? _myField2
         {
-            get => (bool)_accessor.Get("_myField2")!;
+            get => (bool?)_accessor.Get("_myField2")!;
             set => _accessor.Set("_myField2", value);
         }
     }
     
     private class MyClass
     {
-        private int MyProperty1 { get; set; }
-        private string MyProperty2 { get; set; } = "";
-        private double _myField1;
-        private bool _myField2;
+        private int MyProperty1 { get; set; } = 1;
+        private string MyProperty2 { get; set; } = "Init";
+        private string? MyProperty3 { get; set; } = "Init2";
+        private double _myField1 = 2;
+        private bool? _myField2;
     }
 
     private interface IMyAccessor
     {
         int MyProperty1 { get; set; }
         string MyProperty2 { get; set; }
+        string? MyProperty3 { get; set; }
         double _myField1 { get; set; }
-        bool _myField2 { get; set; }
+        bool? _myField2 { get; set; }
     }
 }
