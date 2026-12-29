@@ -200,38 +200,72 @@ public class AssertCore_Equals_Tests
 
     private class WithCustomToString
     {
-        public override string ToString() => $"{MyProp} {{{GetType().Name}}}";
-
+        public override string ToString() => MyProp;
         public string MyProp { get; set; } = "";
     }
 
     [TestMethod]
-    public void Test_AssertCore_ExpectedActualMessages_DifferentValSameType_ShowsVals()
+    public void Test_AssertCore_ExpectedActualMessages_DiffValSameType_ShowsValsNotTypes()
     {
+        const int expected = 10;
+        const int actual   = 20;
+        
+        Exception ex = Throws(() => AreEqual(expected, actual));
+
+        IsTrue(ex.Message.Contains("AreEqual failed"));
+        IsTrue(ex.Message.Contains("10"));
+        IsTrue(ex.Message.Contains("20"));
+
+        IsFalse(ex.Message.Contains("Int", caseMatters: false));
     }
 
     [TestMethod]
-    public void Test_AssertCore_ExpectedActualMessages_DifferentValDifferentType_ShowsVals()
+    public void Test_AssertCore_ExpectedActualMessages_DiffValDiffType_ShowsValsNotTypes()
     {
+        const int    expected =  30;
+        const string actual   = "40";
+        
+        Exception ex = Throws(() => AreEqual(expected, actual));
+
+        IsTrue(ex.Message.Contains("AreEqual failed"));
+        IsTrue(ex.Message.Contains("30"));
+        IsTrue(ex.Message.Contains("40"));
+
+        IsFalse(ex.Message.Contains("Int",    caseMatters: false));
+        IsFalse(ex.Message.Contains("String", caseMatters: false));
     }
 
     [TestMethod]
-    public void Test_AssertCore_ExpectedActualMessages_SameValDifferentType_ShowsValsAndTypes()
+    public void Test_AssertCore_ExpectedActualMessages_SameValDiffType_ShowsValsAndTypes()
     {
+        const int    expected =  50;
+        const string actual   = "50";
+        
+        Throws(() => AreEqual(expected, actual), "AreEqual failed", "50", "Int", "String");
     }
 
     [TestMethod]
-    public void Test_AssertCore_ExpectedActualMessages_DifferentToStringSameType_ShowsStringsAndType()
+    public void Test_AssertCore_ExpectedActualMessages_DiffToStringSameType_ShowsToStringsOnly()
     {
         var expected = new WithCustomToString { MyProp = "Obj1" };
         var actual   = new WithCustomToString { MyProp = "Obj2" };
 
-        Throws(() => AreEqual(expected, actual), "AreEqual failed", "Obj1", "Obj2", "WithCustomToString");
+        Exception ex = Throws(() => AreEqual(expected, actual));
+        
+        IsTrue(ex.Message.Contains("AreEqual failed"));
+        IsTrue(ex.Message.Contains("Obj1"));
+        IsTrue(ex.Message.Contains("Obj2"));
+
+        IsFalse(ex.Message.Contains("WithCustomToString", caseMatters: false));
     }
 
     [TestMethod]
-    public void Test_AssertCore_ExpectedActualMessages_SameToStringDifferentType_ShowsStringsAndTypes()
+    public void Test_AssertCore_ExpectedActualMessages_SameToStringDiffType_ShowsStringsAndTypes()
     {
+        //var expected = new WithCustomToString { MyProp = "Obj1" };
+        //var actual   = new WithCustomToString { MyProp = "Obj2" };
+        //
+        //Exception ex = Throws(() => AreEqual(expected, actual), "AreEqual failed", "Obj1", "Obj2", "WithCustomToString");
     }
 
     [TestMethod]
@@ -245,7 +279,7 @@ public class AssertCore_Equals_Tests
         IsTrue(ex.Message.Contains("AreEqual failed"));
         IsTrue(ex.Message.Contains("WithDefaultToString"));
 
-        IsFalse(ex.Message.Contains("Obj1"));
-        IsFalse(ex.Message.Contains("Obj2"));
+        IsFalse(ex.Message.Contains("Obj1", caseMatters: false));
+        IsFalse(ex.Message.Contains("Obj2", caseMatters: false));
     }
 }
