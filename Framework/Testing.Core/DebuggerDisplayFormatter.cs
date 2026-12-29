@@ -3,12 +3,14 @@
     internal static class DebuggerDisplayFormatter
     {
         internal static string DebuggerDisplay<T>(CaseBase<T> testCase) where T : struct
-            => "{Case} " + testCase;
+            => "{Case} " + Coalesce(testCase, "<empty>");
 
         internal static string DebuggerDisplay<T>(CaseProp<T> caseProp) where T : struct
-            => "{" + nameof(CaseProp<T>) + "} " + caseProp;
+            => "{" + nameof(CaseProp<>) + "} " + Coalesce(caseProp, "<empty>");
         
-        internal static string DebuggerDisplay<T>(NullyPair<T> values) where T : struct 
-            => "{" + nameof(NullyPair<T>) + "} " + values;
+        internal static string DebuggerDisplay<T>(NullyPair<T> values) where T : struct
+        {
+            return "{" + nameof(NullyPair<>) + "} " + Coalesce(values, "<empty>");
+        }
     }
 }
