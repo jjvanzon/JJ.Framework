@@ -3,9 +3,9 @@ namespace JJ.Framework.Testing.Core.Tests;
 [TestClass]
 public class AssertCore_Equals_Tests
 {
-    private static readonly CultureInfo _expectedCulture = InvariantCulture;
+    private static readonly CultureInfo _expectedCulture = GetCultureInfo("de-DE");
     private static readonly CultureInfo _sameCulture     = _expectedCulture;
-    private static readonly CultureInfo _actualCulture   = new("nl-NL");
+    private static readonly CultureInfo _actualCulture   = GetCultureInfo("nl-NL");
     private static readonly object      _expectedObject  = _expectedCulture;
     private static readonly object      _sameObject      = _sameCulture;
     private static readonly object      _actualObject    = _actualCulture;
@@ -189,5 +189,63 @@ public class AssertCore_Equals_Tests
         Throws(() => AreNotSame(_expectedText, _sameText),         "NotSame failed", "SameText");
         Throws(() =>    NotSame(_expectedText, _sameText, "oops"), "NotSame failed", "SameText", "oops");
         Throws(() => AreNotSame(_expectedText, _sameText, "oops"), "NotSame failed", "SameText", "oops");
+    }
+
+    // Expected/Actual Messages
+
+    private class WithDefaultToString
+    {
+        public string MyProp { get; set; } = "";
+    }
+
+    private class WithCustomToString
+    {
+        public override string ToString() => $"{MyProp} {{{GetType().Name}}}";
+
+        public string MyProp { get; set; } = "";
+    }
+
+    [TestMethod]
+    public void Test_AssertCore_ExpectedActualMessages_DifferentValSameType_ShowsVals()
+    {
+    }
+
+    [TestMethod]
+    public void Test_AssertCore_ExpectedActualMessages_DifferentValDifferentType_ShowsVals()
+    {
+    }
+
+    [TestMethod]
+    public void Test_AssertCore_ExpectedActualMessages_SameValDifferentType_ShowsValsAndTypes()
+    {
+    }
+
+    [TestMethod]
+    public void Test_AssertCore_ExpectedActualMessages_DifferentToStringSameType_ShowsStringsAndType()
+    {
+        var expected = new WithCustomToString { MyProp = "Obj1" };
+        var actual   = new WithCustomToString { MyProp = "Obj2" };
+
+        Throws(() => AreEqual(expected, actual), "AreEqual failed", "Obj1", "Obj2", "WithCustomToString");
+    }
+
+    [TestMethod]
+    public void Test_AssertCore_ExpectedActualMessages_SameToStringDifferentType_ShowsStringsAndTypes()
+    {
+    }
+
+    [TestMethod]
+    public void Test_AssertCore_ExpectedActualMessages_SameToStringSameType_ShowsSameStringAnyway()
+    {
+        var expected = new WithDefaultToString { MyProp = "Obj1" };
+        var actual   = new WithDefaultToString { MyProp = "Obj2" };
+        
+        Exception ex = Throws(() => AreEqual(expected, actual));
+
+        IsTrue(ex.Message.Contains("AreEqual failed"));
+        IsTrue(ex.Message.Contains("WithDefaultToString"));
+
+        IsFalse(ex.Message.Contains("Obj1"));
+        IsFalse(ex.Message.Contains("Obj2"));
     }
 }
