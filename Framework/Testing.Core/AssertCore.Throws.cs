@@ -146,7 +146,7 @@ public static partial class AssertCore
     public static void ThrowsOnOtherThread(Action statement)
     {
         bool exceptionWasThrown = false;
-        Action action = new Action(() =>
+        Action action = () =>
         {
             try
             {
@@ -156,7 +156,7 @@ public static partial class AssertCore
             {
                 exceptionWasThrown = true;
             }
-        });
+        };
 
         ThreadStart threadStart = new ThreadStart(action);
         Thread thread = new Thread(threadStart);
