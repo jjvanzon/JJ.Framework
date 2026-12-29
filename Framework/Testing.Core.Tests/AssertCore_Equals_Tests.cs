@@ -204,13 +204,19 @@ public class AssertCore_Equals_Tests
         public string MyProp { get; set; } = "";
     }
 
+    private class WithSameToString
+    {
+        public override string ToString() => MyProp;
+        public string MyProp { get; set; } = "";
+    }
+
     [TestMethod]
     public void Test_AssertCore_ExpectedActualMessages_DiffValSameType_ShowsValsNotTypes()
     {
         const int expected = 10;
         const int actual   = 20;
         
-        Exception ex = Throws(() => AreEqual(expected, actual));
+        Exception ex = Throws(() => AreEqual(10, 20));
 
         IsTrue(ex.Message.Contains("AreEqual failed"));
         IsTrue(ex.Message.Contains("10"));
@@ -262,10 +268,10 @@ public class AssertCore_Equals_Tests
     [TestMethod]
     public void Test_AssertCore_ExpectedActualMessages_SameToStringDiffType_ShowsStringsAndTypes()
     {
-        //var expected = new WithCustomToString { MyProp = "Obj1" };
-        //var actual   = new WithCustomToString { MyProp = "Obj2" };
-        //
-        //Exception ex = Throws(() => AreEqual(expected, actual), "AreEqual failed", "Obj1", "Obj2", "WithCustomToString");
+        var expected = new WithCustomToString { MyProp = "Obj3" };
+        var actual   = new WithSameToString   { MyProp = "Obj3" };
+        
+        Throws(() => AreEqual(expected, actual), "AreEqual failed", "Obj3", "WithCustomToString", "WithSameToString");
     }
 
     [TestMethod]
