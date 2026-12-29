@@ -1,3 +1,5 @@
+// ReSharper disable UnusedAutoPropertyAccessor.Local
+
 namespace JJ.Framework.Testing.Core.Tests;
 
 [TestClass]
@@ -216,7 +218,7 @@ public class AssertCore_Equals_Tests
         const int expected = 10;
         const int actual   = 20;
         
-        Exception ex = Throws(() => AreEqual(10, 20));
+        Exception ex = Throws(() => AreEqual(expected, actual));
 
         IsTrue(ex.Message.Contains("AreEqual failed"));
         IsTrue(ex.Message.Contains("10"));
