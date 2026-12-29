@@ -1,5 +1,6 @@
 ﻿// ReSharper disable VariableCanBeNotNullable
 // ReSharper disable ConvertToConstant.Local
+// ReSharper disable InlineTemporaryVariable
 
 namespace JJ.Framework.Conversion.Core.Tests;
 
@@ -8,6 +9,7 @@ public class ConverterTests
 {
     private const double DELTA = 0.0000001;
     private static readonly CultureInfo _nlNL = CultureInfo.GetCultureInfo("nl-NL");
+    private static readonly CultureInfo _enUS = CultureInfo.GetCultureInfo("en-US");
     private static readonly string? _nullText = null;
     private static readonly string  _empty = "";
     private static readonly string  _space = " ";
@@ -838,18 +840,19 @@ public class ConverterTests
 
     private const string DATE_TIME_TEST_TEXT = "2026-12-26 19:16:45.678";
 
-    private void AssertDateTime(DateTime? dateTime)
+    private void AssertDateTime(DateTime? nullable)
     {
-        NotNull(dateTime);
+        NotNull(nullable);
 
-        // TODO: Why must I specific .Value?
-        AreEqual(2026, dateTime.Value.Year);
-        AreEqual(12,   dateTime.Value.Month);
-        AreEqual(26,   dateTime.Value.Day);
-        AreEqual(19,   dateTime.Value.Hour);
-        AreEqual(16,   dateTime.Value.Minute);
-        AreEqual(45,   dateTime.Value.Second);
-        AreEqual(678,  dateTime.Value.Millisecond);
+        DateTime val = nullable.Value;
+
+        AreEqual(2026, val.Year);
+        AreEqual(12,   val.Month);
+        AreEqual(26,   val.Day);
+        AreEqual(19,   val.Hour);
+        AreEqual(16,   val.Minute);
+        AreEqual(45,   val.Second);
+        AreEqual(678,  val.Millisecond);
     }
 
     [TestMethod]
@@ -859,20 +862,20 @@ public class ConverterTests
     });
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToDateTime()
+    public void Test_Conversion_TextAsObjectToDateTime() => WithEnUS(() =>
     {
         object? textObj = DATE_TIME_TEST_TEXT;
         DateTime val = textObj.To<DateTime>();
         AssertDateTime(val);
-    }
+    });
 
     [TestMethod]
-    public void Test_Conversion_TextToDateTime_Nullable()
+    public void Test_Conversion_TextToDateTime_Nullable() => WithEnUS(() =>
     {
         string? text = DATE_TIME_TEST_TEXT;
         DateTime? val = text.To<DateTime?>();
         AssertDateTime(val);
-    }
+    });
 
     [TestMethod]
     public void Test_Conversion_TextToDateTime_Nully()
@@ -882,11 +885,17 @@ public class ConverterTests
         IsNull(_space   .To<DateTime?>());
     }
 
-    // TODO: DateTime, TimeSpan
-    // TODO: Additional timey types
-    // TODO: Char and other texty types
-    // TODO: White space tolerance test for each target type.
+    [TestMethod]
+    public void Test_Conversion_TextToDateTime_WhiteSpace_Lenience() => WithEnUS(() =>
+    {
+        AssertDateTime($" {DATE_TIME_TEST_TEXT} \t".To<DateTime>());
+    });
 
+    // TODO: White space tolerance test for each target type.
+    // TODO: TimeSpan
+
+    // TODO: Additional datey-timey types
+    // TODO: Char and other texty types
     // TODO: More nullables and nulls
     // TODO: Number format lenience (2.0 to int; AreEqual(Enum2, "2.0".To<TestEnum>());
     // TODO: Empty string and white space input to non-null (exception).
@@ -901,7 +910,6 @@ public class ConverterTests
 
     // Helpers
 
-    private static readonly CultureInfo _enUS = CultureInfo.GetCultureInfo("en-US");
     private void WithEnUS(Action action)
     {
         var org = GetCurrentCulture();
