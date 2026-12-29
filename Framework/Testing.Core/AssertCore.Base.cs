@@ -41,14 +41,20 @@ public static partial class AssertCore
 
     private static string GetExpectedActualMessage<T>(string methodName, T expected, T actual, string message)
     {
-        string expectedDescriptor = $"{expected?.ToString() ?? "null"}";
-        string actualDescriptor   = $"{actual?.ToString() ?? "null"}";
+        string expectedDescriptor = FormatValue(expected);
+        string actualDescriptor   = FormatValue(actual);
 
-        // Same ToString? Include Type info.
+        // Same ToString?: Include Type info...
         if (expectedDescriptor == actualDescriptor)
         {
-            if (expected != null) expectedDescriptor = FormatType(expected) + " " + expectedDescriptor;
-            if (actual   != null) actualDescriptor   = FormatType(actual)   + " " + actualDescriptor;
+            var expectedType = GetTypeOrDefault(expected);
+            var actualType   = GetTypeOrDefault(actual);
+            // ... unless it's the same too.
+            if (expectedType != actualType)
+            {
+                if (expected != null) expectedDescriptor = FormatType(expectedType) + " " + expectedDescriptor;
+                if (actual   != null) actualDescriptor   = FormatType(actualType)   + " " + actualDescriptor;
+            }
         }
 
         expectedDescriptor = "Expected: " + expectedDescriptor;
@@ -58,17 +64,15 @@ public static partial class AssertCore
         return $"{methodName} failed. {joined}";
     }
 
-    private static string FormatType(object? obj)
-    {
-        Type type = obj?.GetType() ?? typeof(object);
-        return FormatType(type);
-    }
+    private static string FormatValue<T>(T val) 
+        => $"{val?.ToString() ?? "null"}";
+
+    private static Type GetTypeOrDefault(object? obj) 
+        => obj?.GetType() ?? typeof(object);
 
     private static string FormatType(Type type)
-    {
-        return type.ToString().CutLeft("System.");
-    }
-    
+        => type.ToString().CutLeft("System.");
+
     private static string GetFailureMessage(string methodName, string message)
     {
         string separator = Has(message) ? " " : "";
