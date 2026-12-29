@@ -157,7 +157,7 @@ public static class Converter
 
         if (input.Length != 32)
         {
-            throw new Exception("Guid with wrong amount of digits. Leading or trailing zeroes are required.");
+            throw new Exception("Guid with wrong amount of digits.");
         }
 
         return new Guid(input);
