@@ -1,3 +1,4 @@
+global using System.Linq;
 global using Microsoft.VisualStudio.TestTools.UnitTesting;
 global using JJ.Framework.Common.Legacy;
 global using static JJ.Framework.Testing.Core.AssertCore;
