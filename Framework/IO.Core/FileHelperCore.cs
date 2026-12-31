@@ -166,6 +166,7 @@
         
         public static string GetExtension(string filePath, int maxExtensionLength)
         {
+            // ReSharper disable once NullCoalescingConditionIsAlwaysNotNullAccordingToAPIContract
             filePath ??= "";
             if (!Has(filePath)) return filePath;
             string extension = Path.GetExtension(filePath);

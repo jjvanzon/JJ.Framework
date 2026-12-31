@@ -1,8 +1,10 @@
+// Run tests
 bool success = 
-RunTests<CommonTitlesFormatterTestsEx>() &&
 RunTests<CommonTitlesTestsEx>() &&
+RunTests<CommonTitlesFormatterTestsEx>() &&
 RunTests<MyResourceTests>() &&
 RunTests<StringResourceTesterTestsEx>();
 
 WriteLine("Done.");
+
 if (!success) Exit(1);

@@ -3,9 +3,18 @@
   <PropertyGroup>
     <Version>0.262.0</Version>
     <OutputType>Exe</OutputType>
-    <TargetFrameworks Condition="$(IsNCrunch)">net10.0</TargetFrameworks> <!-- NCrunch TrimTest 1 TFM -->
+    <TargetFrameworks Condition="$(IsNCrunch)">net11.0;net10.0</TargetFrameworks> <!-- NCrunch TrimTest 2 TFMs -->
+    <!--<SatelliteResourceLanguages>nl-NL;en-US</SatelliteResourceLanguages>--> <!-- Temporary for testing. -->
   </PropertyGroup>
 
+  <!-- Temporary for testing -->
+  <!--
+  <PropertyGroup>
+    <AutoPublish>True</AutoPublish> 
+    <AutoTrimTest>True</AutoTrimTest>
+  </PropertyGroup>
+  -->
+  
   <ItemGroup>
     <Compile Include="..\StringResources.Legacy.Tests\**\*.cs" Link="%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Remove="..\StringResources.Legacy.Tests\obj\**" />
@@ -25,6 +34,7 @@
   <ItemGroup>
     <TrimmerRootDescriptor Include="Linker.xml" />
     <TrimmerRootAssembly Include="nCrunch.TestRuntime.DotNetCore" />
+    <!--<TrimmerRootAssembly Include="JJ.Framework.StringResources.Legacy" />--> <!-- Temporary for testing. -->
   </ItemGroup>
 
 </Project>

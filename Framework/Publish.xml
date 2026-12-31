@@ -1,26 +1,44 @@
 <Project>
   <PropertyGroup Condition="$(IsTrimTest)">
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
-    <SelfContained>True</SelfContained>
-    <PublishReadyToRun>True</PublishReadyToRun>
+    <!--<SelfContained>True</SelfContained>-->
+    <!--<PublishReadyToRun>True</PublishReadyToRun>-->
+  </PropertyGroup>
+  
+  <PropertyGroup Condition="$(IsTrimTest) And $(IsNet11)">
+    <!--<PublishTrimmed>True</PublishTrimmed>-->
+    <PublishAot>True</PublishAot>
+    <!--<PublishSingleFile>True</PublishSingleFile>-->
+
+    <!--<PublishSelfContained >True</PublishSelfContained >-->
+    <!--<PublishReadyToRun>True</PublishReadyToRun>-->
   </PropertyGroup>
   
   <PropertyGroup Condition="$(IsTrimTest) And ($(IsNet9) Or $(IsNet10))">
     <PublishTrimmed>True</PublishTrimmed>
     <PublishAot>True</PublishAot>
     <PublishSingleFile>True</PublishSingleFile>
+
+    <SelfContained>True</SelfContained>
+    <PublishReadyToRun>True</PublishReadyToRun>
   </PropertyGroup>
 
   <PropertyGroup Condition="$(IsTrimTest) And $(IsNet8)">
     <PublishTrimmed>True</PublishTrimmed>
     <PublishAot>True</PublishAot>
     <!--<PublishSingleFile>True</PublishSingleFile>-->
+
+    <SelfContained>True</SelfContained>
+    <PublishReadyToRun>True</PublishReadyToRun>
   </PropertyGroup>
 
   <PropertyGroup Condition="$(IsTrimTest) And ($(IsNet6) Or $(IsNet7))">
     <PublishTrimmed>True</PublishTrimmed>
     <!--<PublishAot>True</PublishAot>-->
     <PublishSingleFile>True</PublishSingleFile>
+
+    <SelfContained>True</SelfContained>
+    <PublishReadyToRun>True</PublishReadyToRun>
   </PropertyGroup>
 
   <PropertyGroup Condition="$(IsTrimTest) And $(IsNet5)">
@@ -43,7 +61,7 @@
     <MSBuild Condition="!$(IsNCrunch)" Targets="Publish" 
              Projects="$(MSBuildProjectFile)" Properties="NoBuild=true" />
 
-    <MSBuild Condition="$(IsNCrunch) And ($(IsNet9) Or $(IsNet10))" Targets="Publish"
+    <MSBuild Condition="$(IsNCrunch) And ($(IsNet9) Or $(IsNet10) Or $(IsNet11))" Targets="Publish"
              Projects="$(MSBuildProjectFile)" Properties="NoBuild=true;RuntimeIdentifier=win-x64;SelfContained=true;PublishTrimmed=true;PublishAot=true;PublishSingleFile=true;PublishReadyToRun=true" />
 
     <MSBuild Condition="$(IsNCrunch) And $(IsNet8)" Targets="Publish"

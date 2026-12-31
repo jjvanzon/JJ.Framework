@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Version>0.262.$(BuildNum)</Version>
-    <TargetFrameworks Condition="$(IsNCrunch)">net10.0;netstandard2.1;netstandard2.0</TargetFrameworks> <!-- NCrunch Libs 3 TFMs -->
+    <TargetFrameworks Condition="$(IsNCrunch)">net11.0;net10.0;netstandard2.1;netstandard2.0</TargetFrameworks> <!-- NCrunch Libs 3 TFMs -->
     <Description>Lightweight IO utilities | CsvReader | string/stream/byte[] conversions | reading/writing structs to streams</Description>
     <PackageTags>io csv csvreader stream streamhelper encoding conversion bytes string readstruct writestruct</PackageTags>
     <RepositoryUrl>https://github.com/jjvanzon/JJ.Framework/tree/main/Framework/JJ.Framework.IO</RepositoryUrl>
@@ -17,7 +17,7 @@
     <WarningsAsErrors>$(WarningsAsErrors);CA1062</WarningsAsErrors><!-- API surface nulls -->
   </PropertyGroup>
 
-  <PropertyGroup Condition="$(IsNet8) Or $(IsNet9) Or $(IsNet10)">
+  <PropertyGroup Condition="$(IsNet8) Or $(IsNet9) Or $(IsNet10) Or $(IsNet11)">
     <IsAotCompatible>True</IsAotCompatible>
   </PropertyGroup>
   <PropertyGroup Condition="$(IsNet6) Or $(IsNet7)">

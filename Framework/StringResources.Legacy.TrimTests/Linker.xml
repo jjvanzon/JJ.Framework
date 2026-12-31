@@ -5,4 +5,7 @@
       <method name="&lt;Main&gt;$" />
     </type>
   </assembly>
+  <type fullname="JJ.Framework.StringResources.Legacy.TrimTests.Untrimmer" preserve="all">
+    <method name="Untrim" />
+  </type>
 </linker>

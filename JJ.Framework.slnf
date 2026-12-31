@@ -29,8 +29,6 @@
       "Framework\\Configuration.Legacy.Tests.TestHostConfig\\JJ.Framework.Configuration.Legacy.Tests.TestHostConfig.csproj",
       "Framework\\Configuration.Legacy.Tests.WebConfig\\JJ.Framework.Configuration.Legacy.Tests.WebConfig.csproj",
       "Framework\\Configuration.MSBuild\\JJ.Framework.Configuration.MSBuild.csproj",
-      "Framework\\Configuration.NonSdk.Tests\\JJ.Framework.Configuration.NonSdk.Tests.csproj",
-      "Framework\\Configuration.NonSdk\\JJ.Framework.Configuration.NonSdk.csproj",
       "Framework\\Conversion.Core.Tests\\JJ.Framework.Conversion.Core.Tests.csproj",
       "Framework\\Conversion.Core\\JJ.Framework.Conversion.Core.csproj",
       "Framework\\Exceptions.Core\\JJ.Framework.Exceptions.Core.csproj",

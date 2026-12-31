@@ -19,6 +19,7 @@
     <IsNet8>$(TargetFramework.Equals('net8.0'))</IsNet8>
     <IsNet9>$(TargetFramework.Equals('net9.0'))</IsNet9>
     <IsNet10>$(TargetFramework.Equals('net10.0'))</IsNet10>
+    <IsNet11>$(TargetFramework.Equals('net11.0'))</IsNet11>
     <IsOuterBuild>True</IsOuterBuild>
     <IsOuterBuild Condition="'$(TargetFramework)'!=''">False</IsOuterBuild>
     <IsInnerBuild>False</IsInnerBuild>
@@ -36,11 +37,9 @@
   </PropertyGroup>
 
   <!-- Diagnostics -->
-  <!--
   <Target Name="JJ_Framework_Vars_BuildType" BeforeTargets="Build">
     <Message Text="$(MSBuildProjectName) > IsCore = $(IsCore) | IsLegacy = $(IsLegacy) | IsNonSdk = $(IsNonSdk) | IsTest = $(IsTest) | IsTrimTest = $(IsTrimTest)" Importance="High" />
     <Message Text="$(MSBuildProjectName) > IsOuterBuild = $(IsOuterBuild) | IsInnerBuild = $(IsInnerBuild) | IsNCrunch = $(IsNCrunch)  | IsAzurePipelines = $(IsAzurePipelines) | AutoTrimTest = $(AutoTrimTest)" Importance="High" />
-    <Message Condition="'$(IsInnerBuild)'=='True'" Text="$(MSBuildProjectName) > IsNet5 = $(IsNet5) | IsNet6 = $(IsNet6) | IsNet7 = $(IsNet7) | IsNet8 = $(IsNet8) | IsNet9 = $(IsNet9) | IsNet10 = $(IsNet10)" Importance="High" />
+    <Message Condition="'$(IsInnerBuild)'=='True'" Text="$(MSBuildProjectName) > IsNet5 = $(IsNet5) | IsNet6 = $(IsNet6) | IsNet7 = $(IsNet7) | IsNet8 = $(IsNet8) | IsNet9 = $(IsNet9) | IsNet10 = $(IsNet10) | IsNet11 = $(IsNet11)" Importance="High" />
   </Target>
-  -->
 </Project>
