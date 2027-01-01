@@ -142,13 +142,17 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToByte()
     {
-        string text = "1";
-        byte num = text.To<byte>();
-        AreEqual(1, num);
+        AreEqual(1, "1".To<byte>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToByte_NonGeneric()
+    {
+        AreEqual(1, (byte)"1".To(typeof(byte)));
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToByte()
+    public void Test_Conversion_TextToByte_TextAsObj()
     {
         object? textObj = "2";
         byte num = textObj.To<byte>();
@@ -168,13 +172,17 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToSByte()
     {
-        string text = "5";
-        sbyte num = text.To<sbyte>();
-        AreEqual(5, num);
+        AreEqual(5, "5".To<sbyte>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToSByte_NonGeneric()
+    {
+        AreEqual(5, (sbyte)"5".To(typeof(sbyte)));
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToSByte()
+    public void Test_Conversion_TextToSByte_TextAsObj()
     {
         object? textObj = "-6";
         sbyte num = textObj.To<sbyte>();
@@ -194,13 +202,17 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToShort()
     {
-        string text = "10";
-        short num = text.To<short>();
-        AreEqual(10, num);
+        AreEqual(10, "10".To<short>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToShort_NonGeneric()
+    {
+        AreEqual(10, (short)"10".To(typeof(short)));
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToShort()
+    public void Test_Conversion_TextToShort_TextAsObj()
     {
         object? textObj = "-11";
         short num = textObj.To<short>();
@@ -215,26 +227,22 @@ public class ConverterTests
         AreEqual<short?>(-12, num);
     }
 
-    [TestMethod]
-    public void Test_Conversion_TextToShort_NullToNotNull_Exception()
-    {
-        string? nullText = null;
-        // TODO: No clear Exception message.
-        //short? num = nullText.To<short>();
-    }
-
     // Text to UShort
 
     [TestMethod]
     public void Test_Conversion_TextToUShort()
     {
-        string text = "20";
-        ushort num = text.To<ushort>();
-        AreEqual(20, num);
+        AreEqual(20, "20".To<ushort>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToUShort_NonGeneric()
+    {
+        AreEqual(20, (ushort)"20".To(typeof(ushort)));
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToUShort()
+    public void Test_Conversion_TextToUShort_TextAsObj()
     {
         object? textObj = "21";
         ushort num = textObj.To<ushort>();
@@ -254,13 +262,17 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToInt()
     {
-        string text = "30";
-        int num = text.To<int>();
-        AreEqual(30, num);
+        AreEqual(30, "30".To<int>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToInt_NonGeneric()
+    {
+        AreEqual(30, (int)"30".To(typeof(int)));
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToInt()
+    public void Test_Conversion_TextToInt_TextAsObj()
     {
         object? textObj = "-31";
         int num = textObj.To<int>();
@@ -280,13 +292,17 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToUInt()
     {
-        string text = "40";
-        uint num = text.To<uint>();
-        AreEqual<uint>(40, num);
+        AreEqual<uint>(40, "40".To<uint>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToUInt_NonGeneric()
+    {
+        AreEqual<uint>(40, (uint)"40".To(typeof(uint)));
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToUInt()
+    public void Test_Conversion_TextToUInt_TextAsObj()
     {
         object? textObj = "41";
         uint num = textObj.To<uint>();
@@ -306,13 +322,17 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToLong()
     {
-        string text = "50";
-        long num = text.To<long>();
-        AreEqual(50, num);
+        AreEqual(50, "50".To<long>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToLong_NonGeneric()
+    {
+        AreEqual(50, (long)"50".To(typeof(long)));
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToLong()
+    public void Test_Conversion_TextToLong_TextAsObj()
     {
         object? textObj = "-51";
         long num = textObj.To<long>();
@@ -332,13 +352,17 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToULong()
     {
-        string text = "60";
-        ulong num = text.To<ulong>();
-        AreEqual<ulong>(60, num);
+        AreEqual<ulong>(60, "60".To<ulong>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToULong_NonGeneric()
+    {
+        AreEqual<ulong>(60, (ulong)"60".To(typeof(ulong)));
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToULong()
+    public void Test_Conversion_TextToULong_TextAsObj()
     {
         object? textObj = "61";
         ulong num = textObj.To<ulong>();
@@ -360,13 +384,17 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToInt128()
     {
-        string text = "70";
-        Int128 num = text.To<Int128>();
-        AreEqual(70, num);
+        AreEqual(70, "70".To<Int128>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToInt128_NonGeneric()
+    {
+        AreEqual(70, (Int128)"70".To(typeof(Int128)));
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToInt128()
+    public void Test_Conversion_TextToInt128_TextAsObj()
     {
         object? textObj = "-71";
         Int128 num = textObj.To<Int128>();
@@ -386,13 +414,17 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToUInt128()
     {
-        string text = "80";
-        UInt128 num = text.To<UInt128>();
-        AreEqual<UInt128>(80, num);
+        AreEqual<UInt128>(80, "80".To<UInt128>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToUInt128_NonGeneric()
+    {
+        AreEqual<UInt128>(80, (UInt128)"80".To(typeof(UInt128)));
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToUInt128()
+    public void Test_Conversion_TextToUInt128_TextAsObj()
     {
         object? textObj = "81";
         UInt128 num = textObj.To<UInt128>();
@@ -414,13 +446,17 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToIntPtr()
     {
-        string text = "90";
-        nint num = text.To<nint>();
-        AreEqual((nint)90, num);
+        AreEqual((nint)90, "90".To<nint>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToIntPtr_NonGeneric()
+    {
+        AreEqual((nint)90, (nint)"90".To(typeof(nint)));
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToIntPtr()
+    public void Test_Conversion_TextToIntPtr_TextAsObj()
     {
         object? textObj = "-91";
         nint num = textObj.To<IntPtr>();
@@ -440,13 +476,17 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToUIntPtr()
     {
-        string text = "100";
-        nuint num = text.To<nuint>();
-        AreEqual((nuint)100, num);
+        AreEqual((nuint)100, "100".To<nuint>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToUIntPtr_NonGeneric()
+    {
+        AreEqual((nuint)100, (nuint)"100".To(typeof(nuint)));
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToUIntPtr()
+    public void Test_Conversion_TextToUIntPtr_TextAsObj()
     {
         object? textObj = "101";
         nuint num = textObj.To<nuint>();
@@ -468,13 +508,17 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToHalf()
     {
-        string text = "1.1";
-        Half num = text.To<Half>();
-        AreEqual((Half)1.1, num);
+        AreEqual((Half)1.1, "1.1".To<Half>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToHalf_NonGeneric()
+    {
+        AreEqual((Half)1.1, (Half)"1.1".To(typeof(Half)));
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToHalf() => WithEnUS(() =>
+    public void Test_Conversion_TextToHalf_TextAsObj() => WithEnUS(() =>
     {
         object? textObj = "-111.2";
         Half num = textObj.To<Half>();
@@ -496,13 +540,17 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToFloat()
     {
-        string text = "120";
-        float num = text.To<float>();
-        AreEqual(120, num);
+        AreEqual(120, "120".To<float>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToFloat_NonGeneric()
+    {
+        AreEqual(120, (float)"120".To(typeof(float)));
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToFloat() => WithEnUS(() =>
+    public void Test_Conversion_TextToFloat_TextAsObj() => WithEnUS(() =>
     {
         object? textObj = "-121.23e-1";
         float num = textObj.To<float>();
@@ -522,13 +570,17 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToDouble()
     {
-        string text = "130";
-        double num = text.To<double>();
-        AreEqual(130, num);
+        AreEqual(130, "130".To<double>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToDouble_NonGeneric()
+    {
+        AreEqual(130, (double)"130".To(typeof(double)));
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToDouble() => WithEnUS(() =>
+    public void Test_Conversion_TextToDouble_TextAsObj() => WithEnUS(() =>
     {
         object? textObj = "-131.23e-1";
         double num = textObj.To<double>();
@@ -548,13 +600,17 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToDecimal()
     {
-        string text = "140";
-        decimal num = text.To<decimal>();
-        AreEqual(140, num);
+        AreEqual(140, "140".To<decimal>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToDecimal_NonGeneric()
+    {
+        AreEqual(140, (decimal)"140".To(typeof(decimal)));
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToDecimal() => WithEnUS(() =>
+    public void Test_Conversion_TextToDecimal_TextAsObj() => WithEnUS(() =>
     {
         object? textObj = "-141.23";
         decimal num = textObj.To<decimal>();
@@ -574,13 +630,17 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToBool()
     {
-        string text = "True";
-        bool num = text.To<bool>();
-        AreEqual(true, num);
+        AreEqual(true, "True".To<bool>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToBool_NonGeneric()
+    {
+        AreEqual(true, (bool)"True".To(typeof(bool)));
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToBool()
+    public void Test_Conversion_TextToBool_TextAsObj()
     {
         object? textObj = "false";
         bool val = textObj.To<bool>();
@@ -601,12 +661,18 @@ public class ConverterTests
     public void Test_Conversion_TextToGuid()
     {
         string text = "123456890ABCDEF0123456789ABCDEF0";
-        Guid val = text.To<Guid>();
-        AreEqual(new Guid(text), val);
+        AreEqual(new Guid(text), text.To<Guid>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToGuid_NonGeneric()
+    {
+        string text = "123456890ABCDEF0123456789ABCDEF0";
+        AreEqual(new Guid(text), (Guid)text.To(typeof(Guid)));
     }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToGuid()
+    public void Test_Conversion_TextToGuid_TextAsObj()
     {
         object? textObj = "{ECC55B00-EC78-49C3-B371-493608F97FA6}";
         Guid val = textObj.To<Guid>();
@@ -628,7 +694,6 @@ public class ConverterTests
         AreEqual(Guid.Empty, "0".To<Guid>());
         AreEqual(Guid.Empty, "000000".To<Guid>());
     }
-
 
     [TestMethod]
     public void Test_Conversion_TextToGuid_WhiteSpace_AndCertainPunctuation_Tolerated()
@@ -658,9 +723,20 @@ public class ConverterTests
         AreEqual(Enum2,     "Enum2"    .To<TestEnum>());
         AreEqual(Enum2,     "2"        .To<TestEnum>());
     }
+
+    [TestMethod]
+    public void Test_Conversion_TextToEnum_NonGeneric()
+    {
+        AreEqual(Undefined, (TestEnum)"Undefined".To(typeof(TestEnum)));
+        AreEqual(Undefined, (TestEnum)"0"        .To(typeof(TestEnum)));
+        AreEqual(Enum1,     (TestEnum)"Enum1"    .To(typeof(TestEnum)));
+        AreEqual(Enum1,     (TestEnum)"1"        .To(typeof(TestEnum)));
+        AreEqual(Enum2,     (TestEnum)"Enum2"    .To(typeof(TestEnum)));
+        AreEqual(Enum2,     (TestEnum)"2"        .To(typeof(TestEnum)));
+    }
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToEnum()
+    public void Test_Conversion_TextToEnum_TextAsObj()
     {
         object? text = "1";
         AreEqual(Enum1, text.To<TestEnum>());
@@ -693,9 +769,15 @@ public class ConverterTests
     {
         AssertDateTime(DATE_TIME_TEST_TEXT.To<DateTime>());
     });
+
+    [TestMethod]
+    public void Test_Conversion_TextToDateTime_NonGeneric() => WithEnUS(() =>
+    {
+        AssertDateTime((DateTime)DATE_TIME_TEST_TEXT.To(typeof(DateTime)));
+    });
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToDateTime() => WithEnUS(() =>
+    public void Test_Conversion_TextToDateTime_TextAsObj() => WithEnUS(() =>
     {
         object? textObj = DATE_TIME_TEST_TEXT;
         DateTime val = textObj.To<DateTime>();
@@ -736,9 +818,15 @@ public class ConverterTests
     {
         AssertDateTimeOffset(DATE_TIME_TEST_TEXT.To<DateTimeOffset>());
     });
+
+    [TestMethod]
+    public void Test_Conversion_TextToDateTimeOffset_NonGeneric() => WithEnUS(() =>
+    {
+        AssertDateTimeOffset((DateTimeOffset)DATE_TIME_TEST_TEXT.To(typeof(DateTimeOffset)));
+    });
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToDateTimeOffset() => WithEnUS(() =>
+    public void Test_Conversion_TextToDateTimeOffset_TextAsObj() => WithEnUS(() =>
     {
         object? textObj = DATE_TIME_TEST_TEXT;
         DateTimeOffset val = textObj.To<DateTimeOffset>();
@@ -779,9 +867,15 @@ public class ConverterTests
     {
         AssertTimeSpan(TIME_TEST_TEXT.To<TimeSpan>());
     });
+
+    [TestMethod]
+    public void Test_Conversion_TextToTimeSpan_NonGeneric() => WithEnUS(() =>
+    {
+        AssertTimeSpan((TimeSpan)TIME_TEST_TEXT.To(typeof(TimeSpan)));
+    });
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToTimeSpan() => WithEnUS(() =>
+    public void Test_Conversion_TextToTimeSpan_TextAsObj() => WithEnUS(() =>
     {
         object? textObj = TIME_TEST_TEXT;
         TimeSpan val = textObj.To<TimeSpan>();
@@ -823,7 +917,13 @@ public class ConverterTests
     });
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToDateOnly() => WithEnUS(() =>
+    public void Test_Conversion_TextToDateOnly_NonGeneric() => WithEnUS(() =>
+    {
+        AssertDateOnly((DateOnly)DATE_TEST_TEXT.To(typeof(DateOnly)));
+    });
+    
+    [TestMethod]
+    public void Test_Conversion_TextToDateOnly_TextAsObj() => WithEnUS(() =>
     {
         object? textObj = DATE_TEST_TEXT;
         DateOnly val = textObj.To<DateOnly>();
@@ -858,7 +958,13 @@ public class ConverterTests
     });
     
     [TestMethod]
-    public void Test_Conversion_TextAsObjectToTimeOnly() => WithEnUS(() =>
+    public void Test_Conversion_TextToTimeOnly_NonGeneric() => WithEnUS(() =>
+    {
+        AssertTimeOnly((TimeOnly)TIME_TEST_TEXT.To(typeof(TimeOnly)));
+    });
+    
+    [TestMethod]
+    public void Test_Conversion_TextToTimeOnly_TextAsObj() => WithEnUS(() =>
     {
         object? textObj = TIME_TEST_TEXT;
         TimeOnly val = textObj.To<TimeOnly>();
@@ -892,6 +998,8 @@ public class ConverterTests
     #endif
 
     // Edge Cases
+
+    // TODO: Non-Generic Variants
 
     [TestMethod]
     public void Test_Conversion_TextToSimpleType_Nullies()
@@ -940,10 +1048,65 @@ public class ConverterTests
         }
     }
 
+    [TestMethod]
+    public void Test_Conversion_TextToSimpleType_Nullies_NonGeneric()
+    {
+        string?[] nullies = [ null, "", " "];
+
+        foreach (string? nully in nullies)
+        {
+            // Integers
+            IsNull(nully.To(typeof(byte          ?)));
+            IsNull(nully.To(typeof(sbyte         ?)));
+            IsNull(nully.To(typeof(short         ?)));
+            IsNull(nully.To(typeof(ushort        ?)));
+            IsNull(nully.To(typeof(int           ?)));
+            IsNull(nully.To(typeof(uint          ?)));
+            IsNull(nully.To(typeof(long          ?)));
+            IsNull(nully.To(typeof(ulong         ?)));
+            IsNull(nully.To(typeof(nint          ?)));
+            IsNull(nully.To(typeof(nuint         ?)));
+            #if NET7_0_OR_GREATER         
+            IsNull(nully.To(typeof(Int128        ?)));
+            IsNull(nully.To(typeof(UInt128       ?)));
+            #endif                        
+
+            // Non-Integers
+            #if NET6_0_OR_GREATER         
+            IsNull(nully.To(typeof(Half          ?)));
+            #endif
+            IsNull(nully.To(typeof(float         ?)));
+            IsNull(nully.To(typeof(double        ?)));
+            IsNull(nully.To(typeof(decimal       ?)));
+
+            // Date/Time
+            IsNull(nully.To(typeof(DateTime      ?)));
+            IsNull(nully.To(typeof(DateTimeOffset?)));
+            IsNull(nully.To(typeof(TimeSpan      ?)));
+            #if NET6_0_OR_GREATER
+            IsNull(nully.To(typeof(DateOnly      ?)));
+            IsNull(nully.To(typeof(TimeOnly      ?)));
+            #endif
+
+            // Other
+            IsNull(nully.To(typeof(bool          ?)));
+            IsNull(nully.To(typeof(Guid          ?)));
+            IsNull(nully.To(typeof(TestEnum      ?)));
+        }
+    }
+    
+    [TestMethod]
+    public void Test_Conversion_TextToShort_NullToNotNull_Exception()
+    {
+        string? nullText = null;
+        // TODO: No clear Exception message.
+        //short? num = nullText.To<short>();
+    }
+
     // ReSharper disable RedundantTypeArgumentsOfMethod
 
     [TestMethod]
-    public void Test_Conversion_TextToIntegerTypes_DecimalZeroes_Allowed()
+    public void Test_Conversion_TextToIntegerTypes_DecimalZeroesAllowed()
     {
         AreEqual<sbyte   >(-1, "-1.0".To<sbyte  >());
         AreEqual<byte    >( 1,  "1.0".To<byte   >());
@@ -965,7 +1128,7 @@ public class ConverterTests
     // ReSharper restore RedundantTypeArgumentsOfMethod
 
     [TestMethod]
-    public void Test_Conversion_TextToIntegerTypes_Fractions_Exception()
+    public void Test_Conversion_TextToIntegerTypes_FractionsException()
     {
         Throws(() =>  "1.1" .To<sbyte  >());
         Throws(() =>  "2.2" .To<byte   >());
@@ -987,7 +1150,7 @@ public class ConverterTests
     // ReSharper disable RedundantTypeArgumentsOfMethod
 
     [TestMethod]
-    public void Test_Conversion_TextToSimpleType_WhiteSpace_Tolerated() => WithEnUS(() =>
+    public void Test_Conversion_TextToSimpleType_WhiteSpaceTolerated() => WithEnUS(() =>
     {
         // Integer
         AreEqual<byte    >(   4, " 0 4\n"  .To<byte   >());
