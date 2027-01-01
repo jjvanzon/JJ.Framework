@@ -89,9 +89,26 @@ public static class Converter
             return ParseEnum(input, type);
         }
 
+        if (type == typeof(DateTime))
+        {
+            return DateTime.Parse(input, formatProvider);
+        }
+
+        input = RemoveWhiteSpace(input); 
+
         if (type == typeof(TimeSpan))
         {
             return TimeSpan.Parse(input, formatProvider);
+        }
+
+        if (type == typeof(bool))
+        {
+            return bool.Parse(input);
+        }
+
+        if (type == typeof(decimal))
+        {
+            return decimal.Parse(input, NumberStyles.Any, formatProvider);
         }
 
         if (type == typeof(Guid))
@@ -189,4 +206,26 @@ public static class Converter
         return new string(outChars, 0, j);
     }
 
+    // TODO: Move to Text.Core
+    private static string RemoveWhiteSpace(string? input)
+    {
+        if (input == null) 
+            return "";
+
+        var outChars = new char[input.Length];
+
+        int j = 0;
+        for (int i = 0; i < input.Length; i++)
+        {
+            char chr = input[i];
+
+            if (char.IsWhiteSpace(chr))
+                continue;
+
+            outChars[j] = chr;
+            j++;
+        }
+
+        return new string(outChars, 0, j);
+    }
 }
