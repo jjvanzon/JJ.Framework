@@ -137,13 +137,6 @@ public class ConverterTests
     
     // From Text
 
-    [TestMethod]
-    public void Test_Conversion_FromText_WhiteSpace_Tolerance()
-    {
-        AreEqual(-123, " -123  \t".To<int>());
-        AreEqual(-1, " - 1".To<int>());
-    }
-
     // Text to Byte
 
     [TestMethod]
@@ -168,13 +161,6 @@ public class ConverterTests
         string? text = "3";
         byte? num = text.To<byte?>();
         AreEqual<byte?>(3, num);
-    }
-    
-    [TestMethod]
-    public void Test_Conversion_TextToByte_WhiteSpace_Tolerant()
-    {
-        AreEqual<byte >(4, " 0 4\n".To<byte >());
-        AreEqual<byte?>(4, "   4\r".To<byte?>());
     }
 
     // Text to SByte
@@ -202,13 +188,6 @@ public class ConverterTests
         sbyte? num = text.To<sbyte?>();
         AreEqual<sbyte?>(7, num);
     }
-    
-    [TestMethod]
-    public void Test_Conversion_TextToSByte_WhiteSpace_Tolerant()
-    {
-        AreEqual<sbyte >(-8, " - 8\t".To<sbyte >());
-        AreEqual<sbyte?>(-8, " - 8\n".To<sbyte?>());
-    }
 
     // Text to Short
 
@@ -234,13 +213,6 @@ public class ConverterTests
         string? text = "-12";
         short? num = text.To<short?>();
         AreEqual<short?>(-12, num);
-    }
-    
-    [TestMethod]
-    public void Test_Conversion_TextToShort_WhiteSpace_Tolerant()
-    {
-        AreEqual<short >(-13, " - 13\r".To<short >());
-        AreEqual<short?>(-13, " - 13\t".To<short?>());
     }
 
     [TestMethod]
@@ -276,13 +248,6 @@ public class ConverterTests
         ushort? num = text.To<ushort?>();
         AreEqual<ushort?>(22, num);
     }
-    
-    [TestMethod]
-    public void Test_Conversion_TextToUShort_WhiteSpace_Tolerant()
-    {
-        AreEqual<ushort >(23, " 0 23\n".To<ushort >());
-        AreEqual<ushort?>(23, " 0 23\r".To<ushort?>());
-    }
 
     // Text to Int
 
@@ -308,13 +273,6 @@ public class ConverterTests
         string? text = "-32";
         int? num = text.To<int?>();
         AreEqual(-32, num);
-    }
-        
-    [TestMethod]
-    public void Test_Conversion_TextToInt_WhiteSpace_Tolerant()
-    {
-        AreEqual(-33, " - 33\t".To<int >());
-        AreEqual(-33, " - 33\n".To<int?>());
     }
 
     // Text to UInt
@@ -342,13 +300,6 @@ public class ConverterTests
         uint? num = text.To<uint?>();
         AreEqual<uint?>(42, num);
     }
-        
-    [TestMethod]
-    public void Test_Conversion_TextToUInt_WhiteSpace_Tolerant()
-    {
-        AreEqual<uint >(43, " 0 43\r".To<uint >());
-        AreEqual<uint?>(43, " 0 43\t".To<uint?>());
-    }
 
     // Text to Long
 
@@ -375,13 +326,6 @@ public class ConverterTests
         long? num = text.To<long?>();
         AreEqual(52, num);
     }
-        
-    [TestMethod]
-    public void Test_Conversion_TextToLong_WhiteSpace_Tolerant()
-    {
-        AreEqual(-53, " - 53\n".To<long >());
-        AreEqual(-53, " - 53\r".To<long?>());
-    }
 
     // Text to ULong
 
@@ -407,13 +351,6 @@ public class ConverterTests
         string? text = "62";
         ulong? num = text.To<ulong?>();
         AreEqual<ulong?>(62, num);
-    }
-        
-    [TestMethod]
-    public void Test_Conversion_TextToULong_WhiteSpace_Tolerant()
-    {
-        AreEqual<ulong >(63, " 6 3\t".To<ulong >());
-        AreEqual<ulong?>(63, " 6 3\n".To<ulong?>());
     }
 
     // Text to Int128
@@ -443,13 +380,6 @@ public class ConverterTests
         Int128? num = text.To<Int128?>();
         AreEqual(72, num);
     }
-            
-    [TestMethod]
-    public void Test_Conversion_TextToInt128_WhiteSpace_Tolerant()
-    {
-        AreEqual(-73, " - 7 3\r".To<Int128 >());
-        AreEqual(-73, " - 7 3\t".To<Int128?>());
-    }
 
     // Test to UInt128
 
@@ -475,13 +405,6 @@ public class ConverterTests
         string? text = "82";
         UInt128? num = text.To<UInt128?>();
         AreEqual<UInt128?>(82, num);
-    }
-            
-    [TestMethod]
-    public void Test_Conversion_TextToUInt128_WhiteSpace_Tolerant()
-    {
-        AreEqual<UInt128 >(83, " 8 3\n".To<UInt128 >());
-        AreEqual<UInt128?>(83, " 8 3\r".To<UInt128?>());
     }
 
     #endif
@@ -511,13 +434,6 @@ public class ConverterTests
         nint? num = text.To<nint?>();
         AreEqual((nint)92, num);
     }
-            
-    [TestMethod]
-    public void Test_Conversion_TextToIntPtr_WhiteSpace_Tolerant()
-    {
-        AreEqual(-93, " - 9 3\t".To<nint >());
-        AreEqual(-93, " - 9 3\n".To<nint?>());
-    }
 
     // Text to UIntPtr
 
@@ -543,13 +459,6 @@ public class ConverterTests
         string? text = "102";
         nuint? num = text.To<nuint?>();
         AreEqual((nuint)102, num);
-    }
-            
-    [TestMethod]
-    public void Test_Conversion_TextToUIntPtr_WhiteSpace_Tolerant()
-    {
-        AreEqual<nuint >(103, " 1 03\r".To<nuint >());
-        AreEqual<nuint?>(103, " 10 3\t".To<nuint?>());
     }
 
     // Text to Half
@@ -580,13 +489,6 @@ public class ConverterTests
         AreEqual((Half)12.3, num);
     });
 
-    [TestMethod]
-    public void Test_Conversion_TextToHalf_WhiteSpace_Tolerant()
-    {
-        AreEqual((Half )(-113.45), " - 11 3 . 45\n".To<Half >());
-        AreEqual((Half?)(-113.45), " - 1 13 . 45\r".To<Half?>());
-    }
-
     #endif
 
     // Text to Float
@@ -613,13 +515,6 @@ public class ConverterTests
         string? text = "122.98";
         float? num = text.To<float?>();
         AreEqual(122.98f, num);
-    });
-    
-    [TestMethod]
-    public void Test_Conversion_TextToFloat_WhiteSpace_Tolerant() => WithEnUS(() =>
-    {
-        AreEqual(-123.45e-3f, " -123 .4 5e -3\t".To<float >());
-        AreEqual(-123.45e-3f, " - 123.45 e -3\n".To<float?>());
     });
 
     // Text to Double
@@ -648,13 +543,6 @@ public class ConverterTests
         AreEqual(132.98, num);
     });
 
-    [TestMethod]
-    public void Test_Conversion_TextToDouble_WhiteSpace_Tolerant() => WithEnUS(() =>
-    {
-        AreEqual(-133.45e-4, " -133 . 45e-4 \r".To<double>());
-        AreEqual(-133.45e-4, " -133.45 e -4\t".To<double?>());
-    });
-
     // Text to Decimal
 
     [TestMethod]
@@ -681,13 +569,6 @@ public class ConverterTests
         AreEqual(1.42567m, num);
     });
 
-    [TestMethod]
-    public void Test_Conversion_TextToDecimal_WhiteSpace_Tolerant() => WithEnUS(() =>
-    {
-        AreEqual(-143.56e-7m, " -143 . 56 e -7\n".To<decimal>());
-        AreEqual(-143.56e-7m, " - 143.56e-7\r".To<decimal?>());
-    });
-
     // Text to Bool
 
     [TestMethod]
@@ -712,14 +593,6 @@ public class ConverterTests
         string? text = "true";
         bool? val = text.To<bool?>();
         AreEqual(true, val);
-    }
-
-    [TestMethod]
-    public void Test_Conversion_TextToBool_WhiteSpace_Tolerant() 
-    {
-        AreEqual(true, " TRUE \t".To<bool>());
-        AreEqual(false, " False \n".To<bool?>());
-        AreEqual(true,  "T R U E".To<bool>());
     }
 
     // Text to Guid
@@ -800,12 +673,6 @@ public class ConverterTests
         TestEnum? val = text.To<TestEnum?>();
         AreEqual(Enum2, val);
     }
-                
-    [TestMethod]
-    public void Test_Conversion_TextToEnum_WhiteSpace_Tolerant()
-    {
-        AreEqual(Enum1, " Enum1 \t".To<TestEnum>());
-    }
 
     [TestMethod]
     public void Test_Conversion_TextToEnum_WrongValue_Throws()
@@ -839,12 +706,6 @@ public class ConverterTests
         string? text = DATE_TIME_TEST_TEXT;
         DateTime? val = text.To<DateTime?>();
         AssertDateTime(val);
-    });
-
-    [TestMethod]
-    public void Test_Conversion_TextToDateTime_WhiteSpace_Tolerant() => WithEnUS(() =>
-    {
-        AssertDateTime(" 2026-12-26  19:16:45.6789012 \n".To<DateTime>());
     });
 
     private void AssertDateTime(DateTime? nullable)
@@ -890,12 +751,6 @@ public class ConverterTests
         string? text = TIME_SPAN_TEST_TEXT;
         TimeSpan? val = text.To<TimeSpan?>();
         AssertTimeSpan(val);
-    });
-
-    [TestMethod]
-    public void Test_Conversion_TextToTimeSpan_WhiteSpace_Tolerant() => WithEnUS(() =>
-    {
-        AssertTimeSpan(" 19: 16: 45 .678 901 2 \r".To<TimeSpan>());
     });
 
     private void AssertTimeSpan(TimeSpan? nullable)
@@ -952,7 +807,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Conversion_IntegerTypesToText_DecimalZeroes_Allowed()
+    public void Test_Conversion_TextToIntegerTypes_DecimalZeroes_Allowed()
     {
         AreEqual<sbyte   >(-1, "-1.0".To<sbyte  >());
         AreEqual<byte    >( 1,  "1.0".To<byte   >());
@@ -968,11 +823,11 @@ public class ConverterTests
         AreEqual<Int128  >(-1, "-1.0".To<Int128 >());
         AreEqual<UInt128 >( 1,  "1.0".To<UInt128>());
         #endif
-        AreEqual((TestEnum)1, "1.0".To<TestEnum>());
+        AreEqual((TestEnum) 1, "1.0".To<TestEnum>());
     }
 
     [TestMethod]
-    public void Test_Conversion_IntegerTypesToText_Fractions_Exception()
+    public void Test_Conversion_TextToIntegerTypes_Fractions_Exception()
     {
         Throws(() =>  "1.1" .To<sbyte  >());
         Throws(() =>  "2.2" .To<byte   >());
@@ -990,13 +845,67 @@ public class ConverterTests
         #endif
         Throws(() => "1.1".To<TestEnum>());
     }
+            
+    [TestMethod]
+    public void Test_Conversion_TextToSimpleType_WhiteSpace_Tolerant() => WithEnUS(() =>
+    {
+        // Integer
+        AreEqual<byte    >(   4, " 0 4\n"  .To<byte   >());
+        AreEqual<byte?   >(   4, "   4\r"  .To<byte?  >());
+        AreEqual<sbyte   >(  -8, " - 8\t"  .To<sbyte  >());
+        AreEqual<sbyte?  >(  -8, " - 8\n"  .To<sbyte? >());
+        AreEqual<short   >( -13, " - 13\r" .To<short  >());
+        AreEqual<short?  >( -13, " - 13\t" .To<short? >());
+        AreEqual<ushort  >(  23, " 0 23\n" .To<ushort >());
+        AreEqual<ushort? >(  23, " 0 23\r" .To<ushort?>());
+        AreEqual<int     >( -33, " - 33\t" .To<int    >());
+        AreEqual<int?    >( -33, " - 33\n" .To<int?   >());
+        AreEqual<uint    >(  43, " 0 43\r" .To<uint   >());
+        AreEqual<uint?   >(  43, " 0 43\t" .To<uint?  >());
+        AreEqual<long    >( -53, " - 53\n" .To<long   >());
+        AreEqual<long?   >( -53, " - 53\r" .To<long?  >());
+        AreEqual<ulong   >(  63, " 6 3\t"  .To<ulong  >());
+        AreEqual<ulong?  >(  63, " 6 3\n"  .To<ulong? >());
+        #if NET7_0_OR_GREATER
+        AreEqual<Int128  >( -73, " - 7 3\r".To<Int128  >());
+        AreEqual<Int128? >( -73, " - 7 3\t".To<Int128? >());
+        AreEqual<UInt128 >(  83, " 8 3\n"  .To<UInt128 >());
+        AreEqual<UInt128?>(  83, " 8 3\r"  .To<UInt128?>());
+        #endif
+        AreEqual<nint    >( -93, " - 9 3\t".To<nint    >());
+        AreEqual<nint?   >( -93, " - 9 3\n".To<nint?   >());
+        AreEqual<nuint   >( 103, " 1 03\r" .To<nuint   >());
+        AreEqual<nuint?  >( 103, " 10 3\t" .To<nuint?  >());
+
+        // Non-Integer
+        #if NET6_0_OR_GREATER
+        AreEqual((Half   )(-113.45),    " - 11 3 . 45\n"   .To<Half    >());
+        AreEqual((Half?  )(-113.45),    " - 1 13 . 45\r"   .To<Half?   >());
+        #endif
+        AreEqual<float   >(-123.45e-3f, " -123 .4 5e -3\t" .To<float   >());
+        AreEqual<float?  >(-123.45e-3f, " - 123.45 e -3\n" .To<float?  >());
+        AreEqual<double  >(-133.45e-4,  " -133 . 45e-4 \r" .To<double  >());
+        AreEqual<double? >(-133.45e-4,  " -133.45 e -4\t"  .To<double? >());
+        AreEqual<decimal >(-143.56e-7m, " -143 . 56 e -7\n".To<decimal >());
+        AreEqual<decimal?>(-143.56e-7m, " - 143.56e-7\r"   .To<decimal?>());
+
+        // Date/Time
+        AssertDateTime(" 2026-12-26  19:16:45.6789012 \n".To<DateTime>());
+        AssertTimeSpan(" 19: 16: 45 .678 901 2 \r".To<TimeSpan>());
+
+        // Other Types
+        AreEqual(true,  " TRUE \t" .To<bool>());
+        AreEqual(false, " False \n".To<bool?>());
+        AreEqual(true,  "T R U E"  .To<bool>());
+        AreEqual(Enum1, " Enum1 \t".To<TestEnum>());
+    });
 
 
-    // TODO: Check all the NumberStyles explicitly.
     // TODO: Additional date-timey types
     // TODO: Char and other texty types
     // TODO: More nullables and nulls
     // TODO: Empty string and white space input to non-null (exception).
+    // TODO: Check all the NumberStyles explicitly.
     // TODO: Narrowing and widening conversions
     // TODO: To Text.
     // TODO: Between non-null types.
