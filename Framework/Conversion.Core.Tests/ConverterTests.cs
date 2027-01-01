@@ -10,9 +10,6 @@ public class ConverterTests
     private const double DELTA = 0.0000001;
     private static readonly CultureInfo _nlNL = CultureInfo.GetCultureInfo("nl-NL");
     private static readonly CultureInfo _enUS = CultureInfo.GetCultureInfo("en-US");
-    private static readonly string? _nullText = null;
-    private static readonly string  _empty = "";
-    private static readonly string  _space = " ";
 
     // Object
 
@@ -913,72 +910,36 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToSimpleType_Nullies()
     {
-        IsNull(_nullText.To<byte?>());
-        IsNull(_empty   .To<byte?>());
-        IsNull(_space   .To<byte?>());
-        IsNull(_nullText.To<sbyte?>());
-        IsNull(_empty   .To<sbyte?>());
-        IsNull(_space   .To<sbyte?>());
-        IsNull(_nullText.To<short?>());
-        IsNull(_empty   .To<short?>());
-        IsNull(_space   .To<short?>());
-        IsNull(_nullText.To<ushort?>());
-        IsNull(_empty   .To<ushort?>());
-        IsNull(_space   .To<ushort?>());
-        IsNull(_nullText.To<int?>());
-        IsNull(_empty   .To<int?>());
-        IsNull(_space   .To<int?>());
-        IsNull(_nullText.To<uint?>());
-        IsNull(_empty   .To<uint?>());
-        IsNull(_space   .To<uint?>());
-        IsNull(_nullText.To<long?>());
-        IsNull(_empty   .To<long?>());
-        IsNull(_space   .To<long?>());
-        IsNull(_nullText.To<ulong?>());
-        IsNull(_empty   .To<ulong?>());
-        IsNull(_space   .To<ulong?>());
-        IsNull(_nullText.To<nint?>());
-        IsNull(_empty   .To<nint?>());
-        IsNull(_space   .To<nint?>());
-        IsNull(_nullText.To<nuint?>());
-        IsNull(_empty   .To<nuint?>());
-        IsNull(_space   .To<nuint?>());
-        #if NET7_0_OR_GREATER
-        IsNull(_nullText.To<Int128?>());
-        IsNull(_empty   .To<Int128?>());
-        IsNull(_space   .To<Int128?>());
-        IsNull(_nullText.To<UInt128?>());
-        IsNull(_empty   .To<UInt128?>());
-        IsNull(_space   .To<UInt128?>());
-        #endif
-        #if NET6_0_OR_GREATER
-        IsNull(_nullText.To<Half?>());
-        IsNull(_empty   .To<Half?>());
-        IsNull(_space   .To<Half?>());
-        #endif
-        IsNull(_nullText.To<float?>());
-        IsNull(_empty   .To<float?>());
-        IsNull(_space   .To<float?>());
-        IsNull(_nullText.To<double?>());
-        IsNull(_empty   .To<double?>());
-        IsNull(_space   .To<double?>());
-        IsNull(_nullText.To<decimal?>());
-        IsNull(_empty   .To<decimal?>());
-        IsNull(_space   .To<decimal?>());
-        IsNull(_nullText.To<bool?>());
-        IsNull(_empty   .To<bool?>());
-        IsNull(_nullText.To<Guid?>());
-        IsNull(_empty   .To<Guid?>());
-        IsNull(_space   .To<Guid?>());
-        IsNull(_nullText.To<TestEnum?>());
-        IsNull(_empty   .To<TestEnum?>());
-        IsNull(_space   .To<TestEnum?>());
-        IsNull(_nullText.To<DateTime?>());
-        IsNull(_empty   .To<DateTime?>());
-        IsNull(_space   .To<DateTime?>());
-        IsNull(_nullText.To<TimeSpan?>());
-        IsNull(_empty   .To<TimeSpan?>());
-        IsNull(_space   .To<TimeSpan?>());
+        string?[] nullies = [ null, "", " "];
+
+        foreach (string? nully in nullies)
+        {
+            IsNull(nully.To<byte    ?>());
+            IsNull(nully.To<sbyte   ?>());
+            IsNull(nully.To<short   ?>());
+            IsNull(nully.To<ushort  ?>());
+            IsNull(nully.To<int     ?>());
+            IsNull(nully.To<uint    ?>());
+            IsNull(nully.To<long    ?>());
+            IsNull(nully.To<ulong   ?>());
+            IsNull(nully.To<nint    ?>());
+            IsNull(nully.To<nuint   ?>());
+            #if NET7_0_OR_GREATER
+            IsNull(nully.To<Int128  ?>());
+            IsNull(nully.To<UInt128 ?>());
+            #endif
+            #if NET6_0_OR_GREATER
+            IsNull(nully.To<Half    ?>());
+            #endif
+            IsNull(nully.To<float   ?>());
+            IsNull(nully.To<double  ?>());
+            IsNull(nully.To<decimal ?>());
+            IsNull(nully.To<bool    ?>());
+            IsNull(nully.To<Guid    ?>());
+            IsNull(nully.To<TestEnum?>());
+            IsNull(nully.To<DateTime?>());
+            IsNull(nully.To<TimeSpan?>());
+        }
     }
 
     [TestMethod]
