@@ -976,21 +976,6 @@ public class ConverterTests
 
     private const string DATE_TIME_TEST_TEXT = "2026-12-26 19:16:45.678";
 
-    private void AssertDateTime(DateTime? nullable)
-    {
-        NotNull(nullable);
-
-        DateTime val = nullable.Value;
-
-        AreEqual(2026, val.Year);
-        AreEqual(12,   val.Month);
-        AreEqual(26,   val.Day);
-        AreEqual(19,   val.Hour);
-        AreEqual(16,   val.Minute);
-        AreEqual(45,   val.Second);
-        AreEqual(678,  val.Millisecond);
-    }
-
     [TestMethod]
     public void Test_Conversion_TextToDateTime() => WithEnUS(() =>
     {
@@ -1027,10 +1012,77 @@ public class ConverterTests
         AssertDateTime($" {DATE_TIME_TEST_TEXT} \t".To<DateTime>());
     });
 
+    private void AssertDateTime(DateTime? nullable)
+    {
+        NotNull(nullable);
+
+        DateTime val = nullable.Value;
+
+        AreEqual(2026, val.Year);
+        AreEqual(12,   val.Month);
+        AreEqual(26,   val.Day);
+        AreEqual(19,   val.Hour);
+        AreEqual(16,   val.Minute);
+        AreEqual(45,   val.Second);
+        AreEqual(678,  val.Millisecond);
+    }
+
+    // Text to TimeSpan
+
+    private const string TIME_SPAN_TEST_TEXT = "19:16:45.678";
+
+    [TestMethod]
+    public void Test_Conversion_TextToTimeSpan() => WithEnUS(() =>
+    {
+        AssertTimeSpan(TIME_SPAN_TEST_TEXT.To<TimeSpan>());
+    });
+    
+    [TestMethod]
+    public void Test_Conversion_TextAsObjectToTimeSpan() => WithEnUS(() =>
+    {
+        object? textObj = TIME_SPAN_TEST_TEXT;
+        TimeSpan val = textObj.To<TimeSpan>();
+        AssertTimeSpan(val);
+    });
+
+    [TestMethod]
+    public void Test_Conversion_TextToTimeSpan_Nullable() => WithEnUS(() =>
+    {
+        string? text = TIME_SPAN_TEST_TEXT;
+        TimeSpan? val = text.To<TimeSpan?>();
+        AssertTimeSpan(val);
+    });
+
+    [TestMethod]
+    public void Test_Conversion_TextToTimeSpan_Nully()
+    {
+        IsNull(_nullText.To<TimeSpan?>());
+        IsNull(_empty   .To<TimeSpan?>());
+        IsNull(_space   .To<TimeSpan?>());
+    }
+
+    [TestMethod]
+    public void Test_Conversion_TextToTimeSpan_WhiteSpace_Tolerant() => WithEnUS(() =>
+    {
+        AssertTimeSpan(" 19: 16: 45 .678 \t".To<TimeSpan>());
+    });
+
+    private void AssertTimeSpan(TimeSpan? nullable)
+    {
+        NotNull(nullable);
+
+        TimeSpan val = nullable.Value;
+
+        AreEqual(19,   val.Hours);
+        AreEqual(16,   val.Minutes);
+        AreEqual(45,   val.Seconds);
+        AreEqual(678,  val.Milliseconds);
+    }
+
+    // TODO: Test micro and nano seconds for DateTimey types.
     // TODO: Solve Half parsing
     // TODO: Check all the NumberStyles explicitly.
-    // TODO: TimeSpan
-    // TODO: Additional datey-timey types
+    // TODO: Additional date-timey types
     // TODO: Char and other texty types
     // TODO: More nullables and nulls
     // TODO: Number format lenience (2.0 to int; AreEqual(Enum2, "2.0".To<TestEnum>());
