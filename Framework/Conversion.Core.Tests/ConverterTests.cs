@@ -174,14 +174,6 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Conversion_TextToByte_Nully()
-    {
-        IsNull(_nullText.To<byte?>());
-        IsNull(_empty   .To<byte?>());
-        IsNull(_space   .To<byte?>());
-    }
-    
-    [TestMethod]
     public void Test_Conversion_TextToByte_WhiteSpace_Tolerant()
     {
         AreEqual<byte >(4, " 0 4\n".To<byte >());
@@ -215,14 +207,6 @@ public class ConverterTests
     }
     
     [TestMethod]
-    public void Test_Conversion_TextToSByte_Nully()
-    {
-        IsNull(_nullText.To<sbyte?>());
-        IsNull(_empty   .To<sbyte?>());
-        IsNull(_space   .To<sbyte?>());
-    }
-    
-    [TestMethod]
     public void Test_Conversion_TextToSByte_WhiteSpace_Tolerant()
     {
         AreEqual<sbyte >(-8, " - 8\t".To<sbyte >());
@@ -253,14 +237,6 @@ public class ConverterTests
         string? text = "-12";
         short? num = text.To<short?>();
         AreEqual<short?>(-12, num);
-    }
-
-    [TestMethod]
-    public void Test_Conversion_TextToShort_Nully()
-    {
-        IsNull(_nullText.To<short?>());
-        IsNull(_empty   .To<short?>());
-        IsNull(_space   .To<short?>());
     }
     
     [TestMethod]
@@ -303,14 +279,6 @@ public class ConverterTests
         ushort? num = text.To<ushort?>();
         AreEqual<ushort?>(22, num);
     }
-
-    [TestMethod]
-    public void Test_Conversion_TextToUShort_Nully()
-    {
-        IsNull(_nullText.To<ushort?>());
-        IsNull(_empty   .To<ushort?>());
-        IsNull(_space   .To<ushort?>());
-    }
     
     [TestMethod]
     public void Test_Conversion_TextToUShort_WhiteSpace_Tolerant()
@@ -343,14 +311,6 @@ public class ConverterTests
         string? text = "-32";
         int? num = text.To<int?>();
         AreEqual(-32, num);
-    }
-
-    [TestMethod]
-    public void Test_Conversion_TextToInt_Nully()
-    {
-        IsNull(_nullText.To<int?>());
-        IsNull(_empty   .To<int?>());
-        IsNull(_space   .To<int?>());
     }
         
     [TestMethod]
@@ -385,14 +345,6 @@ public class ConverterTests
         uint? num = text.To<uint?>();
         AreEqual<uint?>(42, num);
     }
-
-    [TestMethod]
-    public void Test_Conversion_TextToUInt_Nully()
-    {
-        IsNull(_nullText.To<uint?>());
-        IsNull(_empty   .To<uint?>());
-        IsNull(_space   .To<uint?>());
-    }
         
     [TestMethod]
     public void Test_Conversion_TextToUInt_WhiteSpace_Tolerant()
@@ -426,14 +378,6 @@ public class ConverterTests
         long? num = text.To<long?>();
         AreEqual(52, num);
     }
-
-    [TestMethod]
-    public void Test_Conversion_TextToLong_Nully()
-    {
-        IsNull(_nullText.To<long?>());
-        IsNull(_empty   .To<long?>());
-        IsNull(_space   .To<long?>());
-    }
         
     [TestMethod]
     public void Test_Conversion_TextToLong_WhiteSpace_Tolerant()
@@ -466,14 +410,6 @@ public class ConverterTests
         string? text = "62";
         ulong? num = text.To<ulong?>();
         AreEqual<ulong?>(62, num);
-    }
-
-    [TestMethod]
-    public void Test_Conversion_TextToULong_Nully()
-    {
-        IsNull(_nullText.To<ulong?>());
-        IsNull(_empty   .To<ulong?>());
-        IsNull(_space   .To<ulong?>());
     }
         
     [TestMethod]
@@ -510,14 +446,6 @@ public class ConverterTests
         Int128? num = text.To<Int128?>();
         AreEqual(72, num);
     }
-
-    [TestMethod]
-    public void Test_Conversion_TextToInt128_Nully()
-    {
-        IsNull(_nullText.To<Int128?>());
-        IsNull(_empty   .To<Int128?>());
-        IsNull(_space   .To<Int128?>());
-    }
             
     [TestMethod]
     public void Test_Conversion_TextToInt128_WhiteSpace_Tolerant()
@@ -550,14 +478,6 @@ public class ConverterTests
         string? text = "82";
         UInt128? num = text.To<UInt128?>();
         AreEqual<UInt128?>(82, num);
-    }
-
-    [TestMethod]
-    public void Test_Conversion_TextToUInt128_Nully()
-    {
-        IsNull(_nullText.To<UInt128?>());
-        IsNull(_empty   .To<UInt128?>());
-        IsNull(_space   .To<UInt128?>());
     }
             
     [TestMethod]
@@ -594,14 +514,6 @@ public class ConverterTests
         nint? num = text.To<nint?>();
         AreEqual((nint)92, num);
     }
-
-    [TestMethod]
-    public void Test_Conversion_TextToIntPtr_Nully()
-    {
-        IsNull(_nullText.To<nint?>());
-        IsNull(_empty   .To<nint?>());
-        IsNull(_space   .To<nint?>());
-    }
             
     [TestMethod]
     public void Test_Conversion_TextToIntPtr_WhiteSpace_Tolerant()
@@ -634,14 +546,6 @@ public class ConverterTests
         string? text = "102";
         nuint? num = text.To<nuint?>();
         AreEqual((nuint)102, num);
-    }
-
-    [TestMethod]
-    public void Test_Conversion_TextToUIntPtr_Nully()
-    {
-        IsNull(_nullText.To<nuint?>());
-        IsNull(_empty   .To<nuint?>());
-        IsNull(_space   .To<nuint?>());
     }
             
     [TestMethod]
@@ -680,14 +584,6 @@ public class ConverterTests
     });
 
     [TestMethod]
-    public void Test_Conversion_TextToHalf_Nully()
-    {
-        IsNull(_nullText.To<Half?>());
-        IsNull(_empty   .To<Half?>());
-        IsNull(_space   .To<Half?>());
-    }
-
-    [TestMethod]
     public void Test_Conversion_TextToHalf_WhiteSpace_Tolerant()
     {
         AreEqual((Half )(-113.45), " - 11 3 . 45\n".To<Half >());
@@ -721,15 +617,7 @@ public class ConverterTests
         float? num = text.To<float?>();
         AreEqual(122.98f, num);
     });
-
-    [TestMethod]
-    public void Test_Conversion_TextToFloat_Nully()
-    {
-        IsNull(_nullText.To<float?>());
-        IsNull(_empty   .To<float?>());
-        IsNull(_space   .To<float?>());
-    }
-
+    
     [TestMethod]
     public void Test_Conversion_TextToFloat_WhiteSpace_Tolerant() => WithEnUS(() =>
     {
@@ -762,14 +650,6 @@ public class ConverterTests
         double? num = text.To<double?>();
         AreEqual(132.98, num);
     });
-
-    [TestMethod]
-    public void Test_Conversion_TextToDouble_Nully()
-    {
-        IsNull(_nullText.To<double?>());
-        IsNull(_empty   .To<double?>());
-        IsNull(_space   .To<double?>());
-    }
 
     [TestMethod]
     public void Test_Conversion_TextToDouble_WhiteSpace_Tolerant() => WithEnUS(() =>
@@ -805,14 +685,6 @@ public class ConverterTests
     });
 
     [TestMethod]
-    public void Test_Conversion_TextToDecimal_Nully()
-    {
-        IsNull(_nullText.To<decimal?>());
-        IsNull(_empty   .To<decimal?>());
-        IsNull(_space   .To<decimal?>());
-    }
-
-    [TestMethod]
     public void Test_Conversion_TextToDecimal_WhiteSpace_Tolerant() => WithEnUS(() =>
     {
         AreEqual(-143.56e-7m, " -143 . 56 e -7\n".To<decimal>());
@@ -843,14 +715,6 @@ public class ConverterTests
         string? text = "true";
         bool? val = text.To<bool?>();
         AreEqual(true, val);
-    }
-
-    [TestMethod]
-    public void Test_Conversion_TextToBool_Nully()
-    {
-        IsNull(_nullText.To<bool?>());
-        IsNull(_empty   .To<bool?>());
-        IsNull(_space   .To<bool?>());
     }
 
     [TestMethod]
@@ -885,14 +749,6 @@ public class ConverterTests
         string? text = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE";
         Guid? val = text.To<Guid?>();
         AreEqual(new Guid(text), val);
-    }
-
-    [TestMethod]
-    public void Test_Conversion_TextToGuid_Nully()
-    {
-        IsNull(_nullText.To<Guid?>());
-        IsNull(_empty   .To<Guid?>());
-        IsNull(_space   .To<Guid?>());
     }
 
     [TestMethod]
@@ -947,15 +803,7 @@ public class ConverterTests
         TestEnum? val = text.To<TestEnum?>();
         AreEqual(Enum2, val);
     }
-
-    [TestMethod]
-    public void Test_Conversion_TextToEnum_Nully()
-    {
-        IsNull(_nullText.To<TestEnum?>());
-        IsNull(_empty   .To<TestEnum?>());
-        IsNull(_space   .To<TestEnum?>());
-    }
-
+                
     [TestMethod]
     public void Test_Conversion_TextToEnum_WhiteSpace_Tolerant()
     {
@@ -995,14 +843,6 @@ public class ConverterTests
         DateTime? val = text.To<DateTime?>();
         AssertDateTime(val);
     });
-
-    [TestMethod]
-    public void Test_Conversion_TextToDateTime_Nully()
-    {
-        IsNull(_nullText.To<DateTime?>());
-        IsNull(_empty   .To<DateTime?>());
-        IsNull(_space   .To<DateTime?>());
-    }
 
     [TestMethod]
     public void Test_Conversion_TextToDateTime_WhiteSpace_Tolerant() => WithEnUS(() =>
@@ -1052,14 +892,6 @@ public class ConverterTests
     });
 
     [TestMethod]
-    public void Test_Conversion_TextToTimeSpan_Nully()
-    {
-        IsNull(_nullText.To<TimeSpan?>());
-        IsNull(_empty   .To<TimeSpan?>());
-        IsNull(_space   .To<TimeSpan?>());
-    }
-
-    [TestMethod]
     public void Test_Conversion_TextToTimeSpan_WhiteSpace_Tolerant() => WithEnUS(() =>
     {
         AssertTimeSpan(" 19: 16: 45 .678 \r".To<TimeSpan>());
@@ -1078,6 +910,76 @@ public class ConverterTests
     }
 
     // Edge Cases
+    [TestMethod]
+    public void Test_Conversion_TextToSimpleType_Nullies()
+    {
+        IsNull(_nullText.To<byte?>());
+        IsNull(_empty   .To<byte?>());
+        IsNull(_space   .To<byte?>());
+        IsNull(_nullText.To<sbyte?>());
+        IsNull(_empty   .To<sbyte?>());
+        IsNull(_space   .To<sbyte?>());
+        IsNull(_nullText.To<short?>());
+        IsNull(_empty   .To<short?>());
+        IsNull(_space   .To<short?>());
+        IsNull(_nullText.To<ushort?>());
+        IsNull(_empty   .To<ushort?>());
+        IsNull(_space   .To<ushort?>());
+        IsNull(_nullText.To<int?>());
+        IsNull(_empty   .To<int?>());
+        IsNull(_space   .To<int?>());
+        IsNull(_nullText.To<uint?>());
+        IsNull(_empty   .To<uint?>());
+        IsNull(_space   .To<uint?>());
+        IsNull(_nullText.To<long?>());
+        IsNull(_empty   .To<long?>());
+        IsNull(_space   .To<long?>());
+        IsNull(_nullText.To<ulong?>());
+        IsNull(_empty   .To<ulong?>());
+        IsNull(_space   .To<ulong?>());
+        IsNull(_nullText.To<nint?>());
+        IsNull(_empty   .To<nint?>());
+        IsNull(_space   .To<nint?>());
+        IsNull(_nullText.To<nuint?>());
+        IsNull(_empty   .To<nuint?>());
+        IsNull(_space   .To<nuint?>());
+        #if NET7_0_OR_GREATER
+        IsNull(_nullText.To<Int128?>());
+        IsNull(_empty   .To<Int128?>());
+        IsNull(_space   .To<Int128?>());
+        IsNull(_nullText.To<UInt128?>());
+        IsNull(_empty   .To<UInt128?>());
+        IsNull(_space   .To<UInt128?>());
+        #endif
+        #if NET6_0_OR_GREATER
+        IsNull(_nullText.To<Half?>());
+        IsNull(_empty   .To<Half?>());
+        IsNull(_space   .To<Half?>());
+        #endif
+        IsNull(_nullText.To<float?>());
+        IsNull(_empty   .To<float?>());
+        IsNull(_space   .To<float?>());
+        IsNull(_nullText.To<double?>());
+        IsNull(_empty   .To<double?>());
+        IsNull(_space   .To<double?>());
+        IsNull(_nullText.To<decimal?>());
+        IsNull(_empty   .To<decimal?>());
+        IsNull(_space   .To<decimal?>());
+        IsNull(_nullText.To<bool?>());
+        IsNull(_empty   .To<bool?>());
+        IsNull(_nullText.To<Guid?>());
+        IsNull(_empty   .To<Guid?>());
+        IsNull(_space   .To<Guid?>());
+        IsNull(_nullText.To<TestEnum?>());
+        IsNull(_empty   .To<TestEnum?>());
+        IsNull(_space   .To<TestEnum?>());
+        IsNull(_nullText.To<DateTime?>());
+        IsNull(_empty   .To<DateTime?>());
+        IsNull(_space   .To<DateTime?>());
+        IsNull(_nullText.To<TimeSpan?>());
+        IsNull(_empty   .To<TimeSpan?>());
+        IsNull(_space   .To<TimeSpan?>());
+    }
 
     [TestMethod]
     public void Test_Conversion_IntegerTypesToText_DecimalZeroes_Allowed()
