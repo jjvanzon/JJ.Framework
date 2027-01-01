@@ -283,6 +283,52 @@ public static class StringHelperCore
         return new string(stripped.ToArray()).Normalize(FormC);
     }
 
+    /// <inheritdoc cref="_removewhitespace" />
+    public static string RemoveWhiteSpace(string? input)
+    {
+        if (input == null) 
+            return "";
+
+        var outChars = new char[input.Length];
+
+        int j = 0;
+        for (int i = 0; i < input.Length; i++)
+        {
+            char chr = input[i];
+
+            if (char.IsWhiteSpace(chr))
+                continue;
+
+            outChars[j] = chr;
+            j++;
+        }
+
+        return new string(outChars, 0, j);
+    }
+
+    /// <inheritdoc cref="_removepunctuation" />
+    public static string RemovePunctuation(string? input)
+    {
+        if (input == null) 
+            return "";
+
+        var outChars = new char[input.Length];
+
+        int j = 0;
+        for (int i = 0; i < input.Length; i++)
+        {
+            char chr = input[i];
+
+            if (char.IsPunctuation(chr))
+                continue;
+
+            outChars[j] = chr;
+            j++;
+        }
+
+        return new string(outChars, 0, j);
+    }
+
     // Basics
     
     /// <inheritdoc cref="_trim" />

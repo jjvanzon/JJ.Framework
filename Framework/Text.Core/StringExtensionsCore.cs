@@ -38,6 +38,10 @@ public static class StringExtensionsCore
     public static bool   EndsWithPunctuation(this string?  text, bool ignoreWhiteSpace = true) => StringHelperCore.EndsWithPunctuation(text, ignoreWhiteSpace);
     /// <inheritdoc cref="_removeaccents" />
     public static string RemoveAccents      (this string?  input) => StringHelperCore.RemoveAccents(input);
+    /// <inheritdoc cref="_removewhitespace" />
+    public static string RemoveWhiteSpace   (this string?  input) => StringHelperCore.RemoveWhiteSpace(input);
+    /// <inheritdoc cref="_removepunctuation" />
+    public static string RemovePunctuation  (this string?  input) => StringHelperCore.RemovePunctuation(input);
 
     // Basics
     

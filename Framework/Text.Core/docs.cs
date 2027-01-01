@@ -204,12 +204,6 @@ public struct _withblankline;
 public struct _endswithpunctuation;
 
 /// <summary>
-/// Replaces accented characters in the string (é, ñ, ü) with their unaccented equivalents (e, n, u).
-/// Intended for normalization before search, sorting or comparison.
-/// </summary>
-public struct _removeaccents;
-
-/// <summary>
 /// <para>
 /// Overload of <c>String.Trim</c> that takes a string to trim off,
 /// instead of just a char.
@@ -224,6 +218,24 @@ public struct _removeaccents;
 /// </para>
 /// </summary>
 public struct _trim;
+
+/// <summary>
+/// Replaces accented characters in the string (é, ñ, ü) with their unaccented equivalents (e, n, u).
+/// Intended for normalization before search, sorting or comparison.
+/// </summary>
+public struct _removeaccents;
+
+/// <summary>
+/// Removes all punctuation characters from a given text,
+/// leaving only the other characters, like letters and numbers.
+/// </summary>
+public struct _removepunctuation;
+
+/// <summary>
+/// Removes all whitespace characters from a given text,
+/// leaving only the other characters, like letters and numbers and punctuation characters.
+/// </summary>
+public struct _removewhitespace;
 
 /// <summary>
 /// Syntax sugar for original string.Replace method,
