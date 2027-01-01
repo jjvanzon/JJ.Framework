@@ -817,7 +817,7 @@ public class ConverterTests
 
     // Text to DateTime
 
-    private const string DATE_TIME_TEST_TEXT = "2026-12-26 19:16:45.678";
+    private const string DATE_TIME_TEST_TEXT = "2026-12-26 19:16:45.6789012";
 
     [TestMethod]
     public void Test_Conversion_TextToDateTime() => WithEnUS(() =>
@@ -844,7 +844,7 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToDateTime_WhiteSpace_Tolerant() => WithEnUS(() =>
     {
-        AssertDateTime(" 2026-12-26  19:16:45.678 \n".To<DateTime>());
+        AssertDateTime(" 2026-12-26  19:16:45.6789012 \n".To<DateTime>());
     });
 
     private void AssertDateTime(DateTime? nullable)
@@ -860,11 +860,15 @@ public class ConverterTests
         AreEqual(16,   val.Minute);
         AreEqual(45,   val.Second);
         AreEqual(678,  val.Millisecond);
+        #if NET7_0_OR_GREATER
+        AreEqual(901,  val.Microseconds);
+        AreEqual(200,  val.Nanoseconds);
+        #endif
     }
 
     // Text to TimeSpan
 
-    private const string TIME_SPAN_TEST_TEXT = "19:16:45.678";
+    private const string TIME_SPAN_TEST_TEXT = "19:16:45.6789012";
 
     [TestMethod]
     public void Test_Conversion_TextToTimeSpan() => WithEnUS(() =>
@@ -891,7 +895,7 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToTimeSpan_WhiteSpace_Tolerant() => WithEnUS(() =>
     {
-        AssertTimeSpan(" 19: 16: 45 .678 \r".To<TimeSpan>());
+        AssertTimeSpan(" 19: 16: 45 .678 901 2 \r".To<TimeSpan>());
     });
 
     private void AssertTimeSpan(TimeSpan? nullable)
@@ -904,9 +908,14 @@ public class ConverterTests
         AreEqual(16,   val.Minutes);
         AreEqual(45,   val.Seconds);
         AreEqual(678,  val.Milliseconds);
+        #if NET7_0_OR_GREATER
+        AreEqual(901,  val.Microseconds);
+        AreEqual(200,  val.Nanoseconds);
+        #endif
     }
 
     // Edge Cases
+
     [TestMethod]
     public void Test_Conversion_TextToSimpleType_Nullies()
     {
@@ -982,9 +991,9 @@ public class ConverterTests
         Throws(() => "1.1".To<TestEnum>());
     }
 
+
     // TODO: Check all the NumberStyles explicitly.
     // TODO: Additional date-timey types
-    // TODO: Test micro and nano seconds for DateTimey types.
     // TODO: Char and other texty types
     // TODO: More nullables and nulls
     // TODO: Empty string and white space input to non-null (exception).
