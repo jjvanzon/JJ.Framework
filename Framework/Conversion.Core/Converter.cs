@@ -73,7 +73,7 @@ public static class Converter
         }
 
         if (type.IsEnum)
-            return ParseEnum(input, type);
+            return ParseEnum(input, type, formatProvider);
 
         if (type == typeof(Guid))
             return ParseGuid(input);
@@ -126,31 +126,43 @@ public static class Converter
         #if NET7_0_OR_GREATER
 
         if (type == typeof(Int128))
-           return Int128.Parse(input, NumberStyles.Any, formatProvider);
+           return Int128.Parse(input, Any, formatProvider);
 
         if (type == typeof(UInt128))
-           return UInt128.Parse(input, NumberStyles.Any, formatProvider);
+           return UInt128.Parse(input, Any, formatProvider);
 
         #endif
 
         if (type == typeof(IntPtr))
         {
-            int number = int.Parse(input, Any, formatProvider);
+            long number = long.Parse(input, Any, formatProvider);
             return new IntPtr(number);
         }
 
         if (type == typeof(UIntPtr))
         {
-            uint number = uint.Parse(input, Any, formatProvider);
+            ulong number = ulong.Parse(input, Any, formatProvider);
             return new UIntPtr(number);
         }
 
         return Convert.ChangeType(input, type, formatProvider);
     }
 
-    private static object ParseEnum(string input, Type type)
+    private static object ParseEnum(string input, Type type, IFormatProvider formatProvider)
     {
-        object val = Enum.Parse(type, input);
+        // Remove trailing zeroes and other number formatting not accepted by Enum.Parse
+        try
+        {
+            // TODO: Don't try-catch. Use tolerant form yet to program
+            decimal underlyingVal = input.To<decimal>(formatProvider); // Decimal fits all possible underlying integral enum types.
+            input = underlyingVal.ToString("0.############################", formatProvider); // Removes number styles not accepted by Enum.Parse.
+        }
+        catch
+        {
+            // Ignore
+        }
+
+        object val = Enum.Parse(type, input, ignoreCase: true);
         if (!Enum.IsDefined(type, val))
         {
             throw new Exception($"{type.Name} value {val} not valid.");

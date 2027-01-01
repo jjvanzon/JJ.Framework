@@ -7,4 +7,19 @@ public static class ConverterExtensions
     [return: NotNullIfNotNull(nameof(source))]
     public static TDest? To<TDest>(this object? source)
         => Converter.To<TDest>(source);
+
+    /// <inheritdoc cref="_to" />
+    [return: NotNullIfNotNull(nameof(source))]
+    public static TDest? To<TDest>(this object? source, IFormatProvider formatProvider)
+        => Converter.To<TDest>(source, formatProvider);
+
+    /// <inheritdoc cref="_to" />
+    [return: NotNullIfNotNull(nameof(source))]
+    public static object? To(this object? source, Type destType)
+        => Converter.To(source, destType);
+
+    /// <inheritdoc cref="_to" />
+    [return: NotNullIfNotNull(nameof(source))]
+    public static object? To(this object? source, Type destType, IFormatProvider formatProvider)
+        => Converter.To(source, destType, formatProvider);
 }

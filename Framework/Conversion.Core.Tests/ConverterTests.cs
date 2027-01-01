@@ -1080,28 +1080,45 @@ public class ConverterTests
     // Edge Cases
 
     [TestMethod]
-    public void Test_Conversion_IntegerTypesToText_AllowDecimalZeroes()
+    public void Test_Conversion_IntegerTypesToText_DecimalZeroes_Allowed()
     {
-        AreEqual<byte    >(1, "1.0".To<byte   >());
-        AreEqual<sbyte   >(1, "1.0".To<sbyte  >());
-        AreEqual<short   >(1, "1.0".To<short  >());
-        AreEqual<ushort  >(1, "1.0".To<ushort >());
-        AreEqual<int     >(1, "1.0".To<int    >());
-        AreEqual<uint    >(1, "1.0".To<uint   >());
-        AreEqual<long    >(1, "1.0".To<long   >());
-        AreEqual<ulong   >(1, "1.0".To<ulong  >());
-        AreEqual<nint    >(1, "1.0".To<nint   >());
-        AreEqual<nuint   >(1, "1.0".To<nuint  >());
+        AreEqual<sbyte   >(-1, "-1.0".To<sbyte  >());
+        AreEqual<byte    >( 1,  "1.0".To<byte   >());
+        AreEqual<short   >(-1, "-1.0".To<short  >());
+        AreEqual<ushort  >( 1,  "1.0".To<ushort >());
+        AreEqual<int     >(-1, "-1.0".To<int    >());
+        AreEqual<uint    >( 1,  "1.0".To<uint   >());
+        AreEqual<long    >(-1, "-1.0".To<long   >());
+        AreEqual<ulong   >( 1,  "1.0".To<ulong  >());
+        AreEqual<nint    >(-1, "-1.0".To<nint   >());
+        AreEqual<nuint   >( 1,  "1.0".To<nuint  >());
         #if NET7_0_OR_GREATER
-        AreEqual<Int128  >(1, "1.0".To<Int128 >());
-        AreEqual<Int128  >(1, "1.0".To<Int128 >());
-        AreEqual<UInt128 >(1, "1.0".To<UInt128>());
-        AreEqual<UInt128 >(1, "1.0".To<UInt128>());
+        AreEqual<Int128  >(-1, "-1.0".To<Int128 >());
+        AreEqual<UInt128 >( 1,  "1.0".To<UInt128>());
         #endif
-        //AreEqual((TestEnum)1, "1.0".To<TestEnum>()); // TODO
+        AreEqual((TestEnum)1, "1.0".To<TestEnum>());
     }
 
-    // TODO: Number format lenience (2.0 to int; AreEqual(Enum2, "2.0".To<TestEnum>());
+    [TestMethod]
+    public void Test_Conversion_IntegerTypesToText_Fractions_Exception()
+    {
+        Throws(() =>  "1.1" .To<sbyte  >());
+        Throws(() =>  "2.2" .To<byte   >());
+        Throws(() =>  "3.3" .To<short  >());
+        Throws(() =>  "4.4" .To<ushort >());
+        Throws(() =>  "5.5" .To<int    >());
+        Throws(() =>  "6.6" .To<uint   >());
+        Throws(() =>  "7.7" .To<long   >());
+        Throws(() =>  "8.8" .To<ulong  >());
+        Throws(() =>  "9.9" .To<nint   >());
+        Throws(() => "10.10".To<nuint  >());
+        #if NET7_0_OR_GREATER
+        Throws(() => "11.11".To<Int128 >());
+        Throws(() => "12.12".To<UInt128>());
+        #endif
+        Throws(() => "1.1".To<TestEnum>());
+    }
+
     // TODO: Check all the NumberStyles explicitly.
     // TODO: Additional date-timey types
     // TODO: Test micro and nano seconds for DateTimey types.
