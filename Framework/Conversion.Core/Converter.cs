@@ -1,5 +1,4 @@
 ﻿// ReSharper disable UseSymbolAlias
-
 #pragma warning disable IDE0002 // Static qualifier
 
 namespace JJ.Framework.Conversion.Core;
@@ -12,6 +11,7 @@ public static class Converter
     // TODO: Struct variants somehow.
     // TODO: Prevent boxing / unboxing
     // TODO: Literally implement <T> variants instead of delegating to (slower) Type-based ones (even when 2 copies of logic are required).
+    // TODO: Allow explicit number styles parameters.
 
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
@@ -36,36 +36,25 @@ public static class Converter
 
         // Convert null to null
         if (source == null) 
-        {
-            // TODO: Does not work between structs and reference types e.g. object? => short?
-            return null;
-        }
+            return null; // TODO: Does not work between structs and reference types e.g. object? => short?
             
         // Convert to object
         if (destType == typeof(object))
-        {
             return source;
-        }
 
         Type sourceType = source.GetType();
 
         // Convert to base or interface
         if (destType.IsAssignableFrom(sourceType))
-        {
             return source;
-        }
 
         // Parse
         if (source is string str)
-        {
             return Converter.Parse(str, destType, formatProvider)!;
-        }
 
         // Use IConvertible
         if (source is IConvertible)
-        {
             return Convert.ChangeType(source, destType, formatProvider);
-        }
 
         throw new Exception($"Value could not be converted from {sourceType.FullName} to {destType.FullName}.");
     }
