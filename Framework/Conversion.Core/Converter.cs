@@ -78,76 +78,81 @@ public static class Converter
         if (underlying != null)
         {
             if (IsNullOrWhiteSpace(input))
-            {
                 return null;
-            }
+            
             type = underlying;
         }
 
         if (type.IsEnum)
-        {
             return ParseEnum(input, type);
-        }
+
+        if (type == typeof(Guid))
+            return ParseGuid(input);
 
         if (type == typeof(DateTime))
-        {
             return DateTime.Parse(input, formatProvider);
-        }
 
         input = RemoveWhiteSpace(input); 
 
+        if (type == typeof(byte))
+            return byte.Parse(input, Any, formatProvider);
+
+        if (type == typeof(sbyte))
+            return sbyte.Parse(input, Any, formatProvider);
+
+        if (type == typeof(short))
+            return short.Parse(input, Any, formatProvider);
+
+        if (type == typeof(ushort))
+            return ushort.Parse(input, Any, formatProvider);
+
+        if (type == typeof(int))
+            return int.Parse(input, Any, formatProvider);
+
+        if (type == typeof(uint))
+            return uint.Parse(input, Any, formatProvider);
+
+        if (type == typeof(long))
+            return long.Parse(input, Any, formatProvider);
+
+        if (type == typeof(ulong))
+            return ulong.Parse(input, Any, formatProvider);
+
         if (type == typeof(TimeSpan))
-        {
             return TimeSpan.Parse(input, formatProvider);
-        }
 
         if (type == typeof(bool))
-        {
             return bool.Parse(input);
-        }
 
         if (type == typeof(decimal))
-        {
-            return decimal.Parse(input, NumberStyles.Any, formatProvider);
-        }
-
-        if (type == typeof(Guid))
-        {
-            return ParseGuid(input);
-        }
+            return decimal.Parse(input, Any, formatProvider);
 
         #if NET5_0_OR_GREATER
 
         if (type == typeof(Half))
-        {
            return Half.Parse(input, formatProvider);
-        }
 
         #endif
 
         #if NET7_0_OR_GREATER
 
         if (type == typeof(Int128))
-        {
-           return Int128.Parse(input, formatProvider);
-        }
+           return Int128.Parse(input, NumberStyles.Any, formatProvider);
 
         if (type == typeof(UInt128))
-        {
-           return UInt128.Parse(input, formatProvider);
-        }
+           return UInt128.Parse(input, NumberStyles.Any, formatProvider);
 
         #endif
 
         if (type == typeof(IntPtr))
         {
-            int number = int.Parse(input);
+            int number = int.Parse(input, Any, formatProvider);
             return new IntPtr(number);
         }
 
         if (type == typeof(UIntPtr))
         {
-            uint number = uint.Parse(input);
+            uint number = uint.Parse(input, Any, formatProvider);
             return new UIntPtr(number);
         }
 
