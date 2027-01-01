@@ -81,6 +81,9 @@ public static class Converter
         if (type == typeof(DateTime))
             return DateTime.Parse(input, formatProvider);
 
+        if (type == typeof(DateTimeOffset))
+            return DateTimeOffset.Parse(input, formatProvider);
+
         input = RemoveWhiteSpace(input); 
 
         if (type == typeof(byte))
@@ -107,22 +110,6 @@ public static class Converter
         if (type == typeof(ulong))
             return ulong.Parse(input, Any, formatProvider);
 
-        if (type == typeof(TimeSpan))
-            return TimeSpan.Parse(input, formatProvider);
-
-        if (type == typeof(bool))
-            return bool.Parse(input);
-
-        if (type == typeof(decimal))
-            return decimal.Parse(input, Any, formatProvider);
-
-        #if NET5_0_OR_GREATER
-
-        if (type == typeof(Half))
-           return Half.Parse(input, formatProvider);
-
-        #endif
-
         #if NET7_0_OR_GREATER
 
         if (type == typeof(Int128))
@@ -132,6 +119,32 @@ public static class Converter
            return UInt128.Parse(input, Any, formatProvider);
 
         #endif
+
+        #if NET5_0_OR_GREATER
+
+        if (type == typeof(Half))
+           return Half.Parse(input, formatProvider);
+
+        #endif
+
+        if (type == typeof(decimal))
+            return decimal.Parse(input, Any, formatProvider);
+
+        if (type == typeof(TimeSpan))
+            return TimeSpan.Parse(input, formatProvider);
+
+        #if NET6_0_OR_GREATER
+
+        if (type == typeof(DateOnly))
+            return DateOnly.Parse(input, formatProvider);
+
+        if (type == typeof(TimeOnly))
+            return TimeOnly.Parse(input,  formatProvider);
+
+        #endif
+
+        if (type == typeof(bool))
+            return bool.Parse(input);
 
         if (type == typeof(IntPtr))
         {

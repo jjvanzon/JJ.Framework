@@ -684,7 +684,9 @@ public class ConverterTests
 
     // Text to DateTime
 
-    private const string DATE_TIME_TEST_TEXT = "2026-12-26 19:16:45.6789012";
+    private const string DATE_TEST_TEXT = "2026-12-26";
+    private const string TIME_TEST_TEXT = "19:16:45.6789012";
+    private const string DATE_TIME_TEST_TEXT = $"{DATE_TEST_TEXT} {TIME_TEST_TEXT}";
 
     [TestMethod]
     public void Test_Conversion_TextToDateTime() => WithEnUS(() =>
@@ -727,20 +729,61 @@ public class ConverterTests
         #endif
     }
 
-    // Text to TimeSpan
+    // Test to DateTimeOffset
 
-    private const string TIME_SPAN_TEST_TEXT = "19:16:45.6789012";
+    [TestMethod]
+    public void Test_Conversion_TextToDateTimeOffset() => WithEnUS(() =>
+    {
+        AssertDateTimeOffset(DATE_TIME_TEST_TEXT.To<DateTimeOffset>());
+    });
+    
+    [TestMethod]
+    public void Test_Conversion_TextAsObjectToDateTimeOffset() => WithEnUS(() =>
+    {
+        object? textObj = DATE_TIME_TEST_TEXT;
+        DateTimeOffset val = textObj.To<DateTimeOffset>();
+        AssertDateTimeOffset(val);
+    });
+
+    [TestMethod]
+    public void Test_Conversion_TextToDateTimeOffset_Nullable() => WithEnUS(() =>
+    {
+        string? text = DATE_TIME_TEST_TEXT;
+        DateTimeOffset? val = text.To<DateTimeOffset?>();
+        AssertDateTimeOffset(val);
+    });
+
+    private void AssertDateTimeOffset(DateTimeOffset? nullable)
+    {
+        NotNull(nullable);
+
+        DateTimeOffset val = nullable.Value;
+
+        AreEqual(2026, val.Year);
+        AreEqual(12,   val.Month);
+        AreEqual(26,   val.Day);
+        AreEqual(19,   val.Hour);
+        AreEqual(16,   val.Minute);
+        AreEqual(45,   val.Second);
+        AreEqual(678,  val.Millisecond);
+        #if NET7_0_OR_GREATER
+        AreEqual(901,  val.Microsecond);
+        AreEqual(200,  val.Nanosecond);
+        #endif
+    }
+
+    // Text to TimeSpan
 
     [TestMethod]
     public void Test_Conversion_TextToTimeSpan() => WithEnUS(() =>
     {
-        AssertTimeSpan(TIME_SPAN_TEST_TEXT.To<TimeSpan>());
+        AssertTimeSpan(TIME_TEST_TEXT.To<TimeSpan>());
     });
     
     [TestMethod]
     public void Test_Conversion_TextAsObjectToTimeSpan() => WithEnUS(() =>
     {
-        object? textObj = TIME_SPAN_TEST_TEXT;
+        object? textObj = TIME_TEST_TEXT;
         TimeSpan val = textObj.To<TimeSpan>();
         AssertTimeSpan(val);
     });
@@ -748,7 +791,7 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToTimeSpan_Nullable() => WithEnUS(() =>
     {
-        string? text = TIME_SPAN_TEST_TEXT;
+        string? text = TIME_TEST_TEXT;
         TimeSpan? val = text.To<TimeSpan?>();
         AssertTimeSpan(val);
     });
@@ -769,6 +812,85 @@ public class ConverterTests
         #endif
     }
 
+    #if NET6_0_OR_GREATER
+    
+    // Text to DateOnly
+    
+    [TestMethod]
+    public void Test_Conversion_TextToDateOnly() => WithEnUS(() =>
+    {
+        AssertDateOnly(DATE_TEST_TEXT.To<DateOnly>());
+    });
+    
+    [TestMethod]
+    public void Test_Conversion_TextAsObjectToDateOnly() => WithEnUS(() =>
+    {
+        object? textObj = DATE_TEST_TEXT;
+        DateOnly val = textObj.To<DateOnly>();
+        AssertDateOnly(val);
+    });
+
+    [TestMethod]
+    public void Test_Conversion_TextToDateOnly_Nullable() => WithEnUS(() =>
+    {
+        string? text = DATE_TEST_TEXT;
+        DateOnly? val = text.To<DateOnly?>();
+        AssertDateOnly(val);
+    });
+
+    private void AssertDateOnly(DateOnly? nullable)
+    {
+        NotNull(nullable);
+
+        DateOnly val = nullable.Value;
+
+        AreEqual(2026, val.Year);
+        AreEqual(12,   val.Month);
+        AreEqual(26,   val.Day);
+    }
+
+    // Text to TimeOnly
+    
+    [TestMethod]
+    public void Test_Conversion_TextToTimeOnly() => WithEnUS(() =>
+    {
+        AssertTimeOnly(TIME_TEST_TEXT.To<TimeOnly>());
+    });
+    
+    [TestMethod]
+    public void Test_Conversion_TextAsObjectToTimeOnly() => WithEnUS(() =>
+    {
+        object? textObj = TIME_TEST_TEXT;
+        TimeOnly val = textObj.To<TimeOnly>();
+        AssertTimeOnly(val);
+    });
+
+    [TestMethod]
+    public void Test_Conversion_TextToTimeOnly_Nullable() => WithEnUS(() =>
+    {
+        string? text = TIME_TEST_TEXT;
+        TimeOnly? val = text.To<TimeOnly?>();
+        AssertTimeOnly(val);
+    });
+
+    private void AssertTimeOnly(TimeOnly? nullable)
+    {
+        NotNull(nullable);
+
+        TimeOnly val = nullable.Value;
+
+        AreEqual(19,   val.Hour);
+        AreEqual(16,   val.Minute);
+        AreEqual(45,   val.Second);
+        AreEqual(678,  val.Millisecond);
+        #if NET7_0_OR_GREATER
+        AreEqual(901,  val.Microsecond);
+        AreEqual(200,  val.Nanosecond);
+        #endif
+    }
+
+    #endif
+
     // Edge Cases
 
     [TestMethod]
@@ -778,33 +900,47 @@ public class ConverterTests
 
         foreach (string? nully in nullies)
         {
-            IsNull(nully.To<byte    ?>());
-            IsNull(nully.To<sbyte   ?>());
-            IsNull(nully.To<short   ?>());
-            IsNull(nully.To<ushort  ?>());
-            IsNull(nully.To<int     ?>());
-            IsNull(nully.To<uint    ?>());
-            IsNull(nully.To<long    ?>());
-            IsNull(nully.To<ulong   ?>());
-            IsNull(nully.To<nint    ?>());
-            IsNull(nully.To<nuint   ?>());
-            #if NET7_0_OR_GREATER
-            IsNull(nully.To<Int128  ?>());
-            IsNull(nully.To<UInt128 ?>());
+            // Integers
+            IsNull(nully.To<byte          ?>());
+            IsNull(nully.To<sbyte         ?>());
+            IsNull(nully.To<short         ?>());
+            IsNull(nully.To<ushort        ?>());
+            IsNull(nully.To<int           ?>());
+            IsNull(nully.To<uint          ?>());
+            IsNull(nully.To<long          ?>());
+            IsNull(nully.To<ulong         ?>());
+            IsNull(nully.To<nint          ?>());
+            IsNull(nully.To<nuint         ?>());
+            #if NET7_0_OR_GREATER         
+            IsNull(nully.To<Int128        ?>());
+            IsNull(nully.To<UInt128       ?>());
+            #endif                        
+
+            // Non-Integers
+            #if NET6_0_OR_GREATER         
+            IsNull(nully.To<Half          ?>());
             #endif
+            IsNull(nully.To<float         ?>());
+            IsNull(nully.To<double        ?>());
+            IsNull(nully.To<decimal       ?>());
+
+            // Date/Time
+            IsNull(nully.To<DateTime      ?>());
+            IsNull(nully.To<DateTimeOffset?>());
+            IsNull(nully.To<TimeSpan      ?>());
             #if NET6_0_OR_GREATER
-            IsNull(nully.To<Half    ?>());
+            IsNull(nully.To<DateOnly      ?>());
+            IsNull(nully.To<TimeOnly      ?>());
             #endif
-            IsNull(nully.To<float   ?>());
-            IsNull(nully.To<double  ?>());
-            IsNull(nully.To<decimal ?>());
-            IsNull(nully.To<bool    ?>());
-            IsNull(nully.To<Guid    ?>());
-            IsNull(nully.To<TestEnum?>());
-            IsNull(nully.To<DateTime?>());
-            IsNull(nully.To<TimeSpan?>());
+
+            // Other
+            IsNull(nully.To<bool          ?>());
+            IsNull(nully.To<Guid          ?>());
+            IsNull(nully.To<TestEnum      ?>());
         }
     }
+
+    // ReSharper disable RedundantTypeArgumentsOfMethod
 
     [TestMethod]
     public void Test_Conversion_TextToIntegerTypes_DecimalZeroes_Allowed()
@@ -826,6 +962,8 @@ public class ConverterTests
         AreEqual((TestEnum) 1, "1.0".To<TestEnum>());
     }
 
+    // ReSharper restore RedundantTypeArgumentsOfMethod
+
     [TestMethod]
     public void Test_Conversion_TextToIntegerTypes_Fractions_Exception()
     {
@@ -846,8 +984,10 @@ public class ConverterTests
         Throws(() => "1.1".To<TestEnum>());
     }
             
+    // ReSharper disable RedundantTypeArgumentsOfMethod
+
     [TestMethod]
-    public void Test_Conversion_TextToSimpleType_WhiteSpace_Tolerant() => WithEnUS(() =>
+    public void Test_Conversion_TextToSimpleType_WhiteSpace_Tolerated() => WithEnUS(() =>
     {
         // Integer
         AreEqual<byte    >(   4, " 0 4\n"  .To<byte   >());
@@ -879,29 +1019,34 @@ public class ConverterTests
 
         // Non-Integer
         #if NET6_0_OR_GREATER
-        AreEqual((Half   )(-113.45),    " - 11 3 . 45\n"   .To<Half    >());
-        AreEqual((Half?  )(-113.45),    " - 1 13 . 45\r"   .To<Half?   >());
+        AreEqual((Half   )(-113.45),    " - 11 3 . 45 \n"   .To<Half    >());
+        AreEqual((Half?  )(-113.45),    " - 1 13 . 45 \r"   .To<Half?   >());
         #endif
-        AreEqual<float   >(-123.45e-3f, " -123 .4 5e -3\t" .To<float   >());
-        AreEqual<float?  >(-123.45e-3f, " - 123.45 e -3\n" .To<float?  >());
-        AreEqual<double  >(-133.45e-4,  " -133 . 45e-4 \r" .To<double  >());
-        AreEqual<double? >(-133.45e-4,  " -133.45 e -4\t"  .To<double? >());
-        AreEqual<decimal >(-143.56e-7m, " -143 . 56 e -7\n".To<decimal >());
-        AreEqual<decimal?>(-143.56e-7m, " - 143.56e-7\r"   .To<decimal?>());
+        AreEqual<float   >(-123.45e-3f, " -123 .4 5e -3 \t" .To<float   >());
+        AreEqual<float?  >(-123.45e-3f, " - 123.45 e -3 \n" .To<float?  >());
+        AreEqual<double  >(-133.45e-4,  " -133 . 45e-4 \r"  .To<double  >());
+        AreEqual<double? >(-133.45e-4,  " -133.45 e -4 \t"  .To<double? >());
+        AreEqual<decimal >(-143.56e-7m, " -143 . 56 e -7 \n".To<decimal >());
+        AreEqual<decimal?>(-143.56e-7m, " - 143.56e-7 \r"   .To<decimal?>());
 
         // Date/Time
-        AssertDateTime(" 2026-12-26  19:16:45.6789012 \n".To<DateTime>());
-        AssertTimeSpan(" 19: 16: 45 .678 901 2 \r".To<TimeSpan>());
+        AssertDateTime      (" 2026-12-26  19:16:45.6789012 \n".To<DateTime      >());
+        AssertDateTimeOffset(" 2026-12-26  19:16:45.6789012 \n".To<DateTimeOffset>());
+        AssertTimeSpan      (" 19: 16: 45 .678 901 2 \r"       .To<TimeSpan      >());
+        #if NET6_0_OR_GREATER
+        AssertDateOnly      (" 2026 - 12 - 26   \r"            .To<DateOnly      >());
+        AssertTimeOnly      (" 19: 16: 45 .678 901 2 \r"       .To<TimeOnly      >());
+        #endif
 
         // Other Types
-        AreEqual(true,  " TRUE \t" .To<bool>());
-        AreEqual(false, " False \n".To<bool?>());
-        AreEqual(true,  "T R U E"  .To<bool>());
+        AreEqual(true,  " TRUE \t" .To<bool    >());
+        AreEqual(false, " False \n".To<bool?   >());
+        AreEqual(true,  "T R U E"  .To<bool    >());
         AreEqual(Enum1, " Enum1 \t".To<TestEnum>());
     });
 
+    // ReSharper restore RedundantTypeArgumentsOfMethod
 
-    // TODO: Additional date-timey types
     // TODO: Char and other texty types
     // TODO: More nullables and nulls
     // TODO: Empty string and white space input to non-null (exception).
