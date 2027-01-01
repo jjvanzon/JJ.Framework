@@ -90,7 +90,7 @@ public class ConverterTests
     public void Test_Conversion_ToInterface_NullyFilled()
     {
         CultureInfo? culture = _nlNL;
-        IFormatProvider? intf = culture.To<IFormatProvider>();
+        IFormatProvider intf = culture.To<IFormatProvider>();
         NotNull(intf);
         AreEqual(culture, intf);
     }
@@ -999,8 +999,6 @@ public class ConverterTests
 
     // Edge Cases
 
-    // TODO: Non-Generic Variants
-
     [TestMethod]
     public void Test_Conversion_TextToSimpleType_Nullies()
     {
@@ -1213,13 +1211,15 @@ public class ConverterTests
     // TODO: Char and other texty types
     // TODO: More nullables and nulls
     // TODO: Empty string and white space input to non-null (exception).
-    // TODO: Check all the NumberStyles explicitly.
-    // TODO: Narrowing and widening conversions
+
     // TODO: To Text.
+    // TODO: Narrowing and widening conversions
     // TODO: Between non-null types.
     // TODO: Between incompatible types.
     // TODO: Between compatible types, e.g. Enum 0 => something. int => enum
+
     // TODO: Using FormatProvider parameter
+    // TODO: Check all the NumberStyles explicitly.
     // TODO: Conversion to type if it has a constructor taking the input value (as text).
     // TODO: Go by "overview of conversions" and see how they're suppored.
 

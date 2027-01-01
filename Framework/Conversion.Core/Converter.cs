@@ -6,31 +6,49 @@ namespace JJ.Framework.Conversion.Core;
 /// <inheritdoc cref="_converter" />
 public static class Converter
 {
-    // TODO: <T1, T2> variant.
-    // TODO: Distinguish nullable and non-nullable variants somehow.
     // TODO: Struct variants somehow.
     // TODO: Prevent boxing / unboxing
     // TODO: Literally implement <T> variants instead of delegating to (slower) Type-based ones (even when 2 copies of logic are required).
-    // TODO: Allow explicit number styles parameters.
+    // TODO: <TSource, TDest> variant.
 
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
     public static TDest? To<TDest>(object? source)
         => (TDest?)To(source, typeof(TDest), GetCurrentCulture());
-
-    /// <inheritdoc cref="_to" />
-    [return: NotNullIfNotNull(nameof(source))]
-    public static object? To(object? source, Type destType)
-        => To(source, destType, GetCurrentCulture());
     
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
     public static TDest? To<TDest>(object? source, IFormatProvider formatProvider)
-        => (TDest?)To(source, typeof(TDest), formatProvider);
+        => (TDest?)To(source, typeof(TDest), formatProvider, Any);
     
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
+    public static TDest? To<TDest>(object? source, NumberStyles numberStyles)
+        => (TDest?)To(source, typeof(TDest), GetCurrentCulture(), numberStyles);
+    
+    /// <inheritdoc cref="_to" />
+    [return: NotNullIfNotNull(nameof(source))]
+    public static TDest? To<TDest>(object? source, IFormatProvider formatProvider, NumberStyles numberStyles)
+        => (TDest?)To(source, typeof(TDest), formatProvider, numberStyles);
+
+    /// <inheritdoc cref="_to" />
+    [return: NotNullIfNotNull(nameof(source))]
+    public static object? To(object? source, Type destType)
+        => To(source, destType, GetCurrentCulture(), Any);
+
+    /// <inheritdoc cref="_to" />
+    [return: NotNullIfNotNull(nameof(source))]
     public static object? To(object? source, Type destType, IFormatProvider formatProvider)
+        => To(source, destType, formatProvider, Any);
+
+    /// <inheritdoc cref="_to" />
+    [return: NotNullIfNotNull(nameof(source))]
+    public static object? To(object? source, Type destType, NumberStyles numberStyles)
+        => To(source, destType, GetCurrentCulture(), numberStyles);
+    
+    /// <inheritdoc cref="_to" />
+    [return: NotNullIfNotNull(nameof(source))]
+    public static object? To(object? source, Type destType, IFormatProvider formatProvider, NumberStyles numberStyles)
     {
         ThrowIfNull(destType);
 
@@ -59,7 +77,7 @@ public static class Converter
         throw new Exception($"Value could not be converted from {sourceType.FullName} to {destType.FullName}.");
     }
 
-    private static object? Parse(string input, Type type, IFormatProvider formatProvider)
+    private static object? Parse(string input, Type type, IFormatProvider formatProvider, NumberStyles numberStyles = Any)
     {
         ThrowIfNull(formatProvider);
 
@@ -87,36 +105,36 @@ public static class Converter
         input = RemoveWhiteSpace(input); 
 
         if (type == typeof(byte))
-            return byte.Parse(input, Any, formatProvider);
+            return byte.Parse(input, numberStyles, formatProvider);
 
         if (type == typeof(sbyte))
-            return sbyte.Parse(input, Any, formatProvider);
+            return sbyte.Parse(input, numberStyles, formatProvider);
 
         if (type == typeof(short))
-            return short.Parse(input, Any, formatProvider);
+            return short.Parse(input, numberStyles, formatProvider);
 
         if (type == typeof(ushort))
-            return ushort.Parse(input, Any, formatProvider);
+            return ushort.Parse(input, numberStyles, formatProvider);
 
         if (type == typeof(int))
-            return int.Parse(input, Any, formatProvider);
+            return int.Parse(input, numberStyles, formatProvider);
 
         if (type == typeof(uint))
-            return uint.Parse(input, Any, formatProvider);
+            return uint.Parse(input, numberStyles, formatProvider);
 
         if (type == typeof(long))
-            return long.Parse(input, Any, formatProvider);
+            return long.Parse(input, numberStyles, formatProvider);
 
         if (type == typeof(ulong))
-            return ulong.Parse(input, Any, formatProvider);
+            return ulong.Parse(input, numberStyles, formatProvider);
 
         #if NET7_0_OR_GREATER
 
         if (type == typeof(Int128))
-           return Int128.Parse(input, Any, formatProvider);
+           return Int128.Parse(input, numberStyles, formatProvider);
 
         if (type == typeof(UInt128))
-           return UInt128.Parse(input, Any, formatProvider);
+           return UInt128.Parse(input, numberStyles, formatProvider);
 
         #endif
 
@@ -128,7 +146,7 @@ public static class Converter
         #endif
 
         if (type == typeof(decimal))
-            return decimal.Parse(input, Any, formatProvider);
+            return decimal.Parse(input, numberStyles, formatProvider);
 
         if (type == typeof(TimeSpan))
             return TimeSpan.Parse(input, formatProvider);
@@ -148,13 +166,13 @@ public static class Converter
 
         if (type == typeof(IntPtr))
         {
-            long number = long.Parse(input, Any, formatProvider);
+            long number = long.Parse(input, numberStyles, formatProvider);
             return new IntPtr(number);
         }
 
         if (type == typeof(UIntPtr))
         {
-            ulong number = ulong.Parse(input, Any, formatProvider);
+            ulong number = ulong.Parse(input, numberStyles, formatProvider);
             return new UIntPtr(number);
         }
 
