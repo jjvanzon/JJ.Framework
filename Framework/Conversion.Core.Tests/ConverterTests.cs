@@ -861,8 +861,8 @@ public class ConverterTests
         AreEqual(45,   val.Second);
         AreEqual(678,  val.Millisecond);
         #if NET7_0_OR_GREATER
-        AreEqual(901,  val.Microseconds);
-        AreEqual(200,  val.Nanoseconds);
+        AreEqual(901,  val.Microsecond);
+        AreEqual(200,  val.Nanosecond);
         #endif
     }
 
