@@ -1,16 +1,10 @@
-﻿// ReSharper disable UseSymbolAlias
-#pragma warning disable IDE0002 // Static qualifier
+﻿#pragma warning disable IDE0002 // Use short static
 
 namespace JJ.Framework.Conversion.Core;
 
 /// <inheritdoc cref="_converter" />
 public static class Converter
 {
-    // TODO: Struct variants somehow.
-    // TODO: Prevent boxing / unboxing
-    // TODO: Literally implement <T> variants instead of delegating to (slower) Type-based ones (even when 2 copies of logic are required).
-    // TODO: <TSource, TDest> variant.
-
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
     public static TDest? To<TDest>(this object? source)
@@ -68,7 +62,7 @@ public static class Converter
 
         // Parse
         if (source is string str)
-            return Converter.Parse(str, destType, formatProvider)!;
+            return Converter.Parse(str, destType, formatProvider, numberStyles)!;
 
         // Use IConvertible
         if (source is IConvertible)
@@ -77,7 +71,7 @@ public static class Converter
         throw new Exception($"Value could not be converted from {sourceType.FullName} to {destType.FullName}.");
     }
 
-    private static object? Parse(string input, Type type, IFormatProvider formatProvider, NumberStyles numberStyles = Any)
+    private static object? Parse(string input, Type type, IFormatProvider formatProvider, NumberStyles numberStyles)
     {
         ThrowIfNull(formatProvider);
 
@@ -94,7 +88,7 @@ public static class Converter
             return ParseEnum(input, type, formatProvider);
 
         if (type == typeof(Guid))
-            return ParseGuid(input);
+            return ConverterUtil.ParseGuid(input);
 
         if (type == typeof(DateTime))
             return DateTime.Parse(input, formatProvider);
@@ -199,47 +193,5 @@ public static class Converter
             throw new Exception($"{type.Name} value {val} not valid.");
         }
         return val;
-    }
-
-    private static Guid ParseGuid(string input)
-    {
-        input = StripGuid(input);
-        
-        ThrowIf(IsNullOrWhiteSpace(input));
-
-        if (input.All(x => x == '0')) return Guid.Empty;
-
-        if (input.Length != 32)
-        {
-            throw new Exception("Guid with wrong amount of digits.");
-        }
-
-        return new Guid(input);
-    }
-
-    private static string StripGuid(string? input)
-    {
-        if (input == null) 
-            return "";
-
-        var outChars = new char[input.Length];
-
-        int j = 0;
-        for (int i = 0; i < input.Length; i++)
-        {
-            char chr = input[i];
-
-            if (chr == '-' ||
-                chr == '{' ||
-                chr == '}' ||
-                chr == '.' ||
-                char.IsWhiteSpace(chr))
-                continue;
-
-            outChars[j] = chr;
-            j++;
-        }
-
-        return new string(outChars, 0, j);
     }
 }

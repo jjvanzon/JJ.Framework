@@ -1208,6 +1208,15 @@ public class ConverterTests
 
     // ReSharper restore RedundantTypeArgumentsOfMethod
 
+    // TODO: Impl:
+
+    // TODO: Struct variants somehow.
+    // TODO: Prevent boxing / unboxing
+    // TODO: Literally implement <T> variants instead of delegating to (slower) Type-based ones (even when 2 copies of logic are required).
+    // TODO: <TSource, TDest> variant.
+
+    // TODO: Tests:
+
     // TODO: Char and other texty types
     // TODO: More nullables and nulls
     // TODO: Empty string and white space input to non-null (exception).
