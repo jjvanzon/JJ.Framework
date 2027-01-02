@@ -1,6 +1,11 @@
 ﻿// ReSharper disable VariableCanBeNotNullable
 // ReSharper disable ConvertToConstant.Local
 // ReSharper disable InlineTemporaryVariable
+// ReSharper disable UseSymbolAlias
+// ReSharper disable NotAccessedField.Local
+#pragma warning disable IDE0004 // Redundant cast
+#pragma warning disable CA2263 // Prefer generic overload
+#pragma warning disable CS0219 // Assigned but not used
 
 namespace JJ.Framework.Conversion.Core.Tests;
 
@@ -10,19 +15,36 @@ public class ConverterTests
     private static readonly CultureInfo _nlNL = GetCultureInfo("nl-NL");
     private static readonly CultureInfo _enUS = GetCultureInfo("en-US");
 
-    // Object
+    private static readonly IFormatProvider _myIFormattable = _nlNL;
+
+    private struct MyStruct
+    {
+        public int MyInt;
+        public string MyText;
+    }
+
+    private readonly MyStruct _myStruct = new() { MyInt = 1, MyText = "Hi" };
+
+    // Object/Composite
 
     [TestMethod]
-    public void Test_Conversion_ReferenceTypeToObject()
+    public void Test_Conversion_CompositeReferenceTypeToObject()
     {
-        CultureInfo culture = _nlNL;
-        object obj = culture.To<object>();
+        object obj = _nlNL.To<object>();
         NotNull(obj);
-        AreEqual(culture, obj);
+        AreEqual(_nlNL, obj);
     }
 
     [TestMethod]
-    public void Test_Conversion_ReferenceTypeToObject_NullyFilled()
+    public void Test_Conversion_CompositeReferenceTypeToObject_NonGeneric()
+    {
+        object obj = _nlNL.To(typeof(object));
+        NotNull(obj);
+        AreEqual(_nlNL, obj);
+    }
+
+    [TestMethod]
+    public void Test_Conversion_CompositeReferenceTypeToObject_NullyFilled()
     {
         CultureInfo? culture = _nlNL;
         object? obj = culture.To<object>();
@@ -31,7 +53,7 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Conversion_ReferenceTypeToObject_Null()
+    public void Test_Conversion_CompositeReferenceTypeToObject_Null()
     {
         CultureInfo? culture = null;
         object? obj = culture.To<object>();
@@ -39,13 +61,65 @@ public class ConverterTests
     }
 
     [TestMethod]
-    public void Test_Conversion_StructToObject()
+    public void Test_Conversion_CompositeStructToObject()
     {
+        object obj = _myStruct.To<object>();
+        AreEqual(_myStruct, obj);
+    }
+
+    [TestMethod]
+    public void Test_Conversion_CompositeStructToObject_NonGeneric()
+    {
+        object obj = _myStruct.To(typeof(object));
+        AreEqual(_myStruct, obj);
+    }
+
+    [TestMethod]
+    public void Test_Conversion_CompositeStructToObject_NullyFilled()
+    {
+        MyStruct? myStruct = _myStruct;
+        object? obj = myStruct.To<object>();
+        NotNull(obj);
+        AreEqual(_myStruct, obj);
+    }
+
+    [TestMethod]
+    public void Test_Conversion_CompositeStructToObject_Null()
+    {
+        MyStruct? myStruct = null;
+        object? obj = myStruct.To<object>();
+        IsNull(obj);
     }
 
     [TestMethod]
     public void Test_Conversion_InterfaceToObject()
     {
+        object obj = _myIFormattable.To<object>();
+        AreEqual(_myIFormattable, obj);
+    }
+
+    [TestMethod]
+    public void Test_Conversion_InterfaceToObject_NonGeneric()
+    {
+        object obj = _myIFormattable.To(typeof(object));
+        AreEqual(_myIFormattable, obj);
+    }
+
+    [TestMethod]
+    public void Test_Conversion_InterfaceToObject_NullyFilled()
+    {
+        IFormatProvider? myIFormattable = _myIFormattable;
+        object? obj = myIFormattable.To<object>();
+        NotNull(obj);
+        AreEqual(myIFormattable, obj);
+    }
+
+    [TestMethod]
+    public void Test_Conversion_InterfaceToObject_Null()
+    {
+        IFormatProvider? myIFormattable = null;
+        object? obj = myIFormattable.To<object>();
+        IsNull(obj);
     }
 
     [TestMethod]
@@ -73,6 +147,36 @@ public class ConverterTests
 
     [TestMethod]
     public void Test_Conversion_ToBaseClass()
+    {
+    }
+
+    [TestMethod]
+    public void Test_Conversion_ToBaseClass_NullyFilled()
+    {
+    }
+
+    [TestMethod]
+    public void Test_Conversion_ToBaseClass_Null()
+    {
+    }
+
+    [TestMethod]
+    public void Test_Conversion_ToDerivedClass()
+    {
+    }
+
+    [TestMethod]
+    public void Test_Conversion_ToDerivedClass_NullyFilled()
+    {
+    }
+
+    [TestMethod]
+    public void Test_Conversion_ToDerivedClass_Null()
+    {
+    }
+
+    [TestMethod]
+    public void Test_Conversion_ToDerivedClass__WrongType_Exception()
     {
     }
 
@@ -1095,7 +1199,7 @@ public class ConverterTests
     [TestMethod]
     public void Test_Conversion_TextToShort_NullToNotNull_Exception()
     {
-        string? nullText = null;
+        //string? nullText = null;
         // TODO: No clear Exception message.
         //short? num = nullText.To<short>();
     }
@@ -1206,30 +1310,6 @@ public class ConverterTests
     });
 
     // ReSharper restore RedundantTypeArgumentsOfMethod
-
-    // TODO: Impl:
-
-    // TODO: Struct variants somehow.
-    // TODO: Prevent boxing / unboxing
-    // TODO: Literally implement <T> variants instead of delegating to (slower) Type-based ones (even when 2 copies of logic are required).
-    // TODO: <TSource, TDest> variant.
-
-    // TODO: Tests:
-
-    // TODO: Char and other texty types
-    // TODO: More nullables and nulls
-    // TODO: Empty string and white space input to non-null (exception).
-
-    // TODO: To Text.
-    // TODO: Narrowing and widening conversions
-    // TODO: Between non-null types.
-    // TODO: Between incompatible types.
-    // TODO: Between compatible types, e.g. Enum 0 => something. int => enum
-
-    // TODO: Using FormatProvider parameter
-    // TODO: Check all the NumberStyles explicitly.
-    // TODO: Conversion to type if it has a constructor taking the input value (as text).
-    // TODO: Go by "overview of conversions" and see how they're suppored.
 
     // Helpers
 

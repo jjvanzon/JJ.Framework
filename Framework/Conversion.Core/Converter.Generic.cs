@@ -25,8 +25,6 @@ public static partial class Converter
     [return: NotNullIfNotNull(nameof(source))]
     public static TDest? To<TDest>(this object? source, IFormatProvider formatProvider, NumberStyles numberStyles)
     {
-        //ThrowIfNull(destType);
-
         // Convert null to null
         if (source == null) 
             return default; // TODO: Does not work between structs and reference types e.g. object? => short?
@@ -34,8 +32,6 @@ public static partial class Converter
         // Convert to object
         if (typeof(TDest) == typeof(object))
             return (TDest)source;
-
-        //Type sourceType = source.GetType();
 
         // Convert to base or interface
         if (source is TDest dest)
@@ -167,22 +163,24 @@ public static partial class Converter
         return (TDest)Convert.ChangeType(input, typeof(TDest), formatProvider);
     }
 
+    #pragma warning disable IDE0051 // Unused private member
     private static TDest ParseEnumGeneric<TDest>(string input, Type type, IFormatProvider formatProvider)
+    #pragma warning restore IDE0051
         where TDest: struct, Enum
     {
         #if !NET6_0_OR_GREATER
-        return (TDest)ParseEnum(input, type, formatProvider);
+            return (TDest)ParseEnum(input, type, formatProvider);
         #else
 
-        input = StripNumForEnum(input, formatProvider);
+            input = StripNumForEnum(input, formatProvider);
 
-        TDest val = Enum.Parse<TDest>(input, ignoreCase: true);
-        if (!Enum.IsDefined(val))
-        {
-            throw new Exception($"{type.Name} value {val} not valid.");
-        }
+            TDest val = Enum.Parse<TDest>(input, ignoreCase: true);
+            if (!Enum.IsDefined(val))
+            {
+                throw new Exception($"{type.Name} value {val} not valid.");
+            }
 
-        return val;
+            return val;
 
         #endif
     }
