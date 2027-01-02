@@ -8,8 +8,7 @@ namespace JJ.Framework.Conversion.Core.Tests;
 public class ConverterTests
 {
     private static readonly CultureInfo _nlNL = GetCultureInfo("nl-NL");
-    private static readonly CultureInfo _nlNL = CultureInfo.GetCultureInfo("nl-NL");
-    private static readonly CultureInfo _enUS = CultureInfo.GetCultureInfo("en-US");
+    private static readonly CultureInfo _enUS = GetCultureInfo("en-US");
 
     // Object
 
