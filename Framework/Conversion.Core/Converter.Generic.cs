@@ -1,6 +1,4 @@
 ﻿// ReSharper disable UseSymbolAlias
-
-
 #pragma warning disable IDE0002 // Use short static
 
 namespace JJ.Framework.Conversion.Core;
@@ -11,7 +9,7 @@ public static partial class Converter
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
     public static TDest? To<TDest>(this object? source)
-        => To<TDest?>(source, GetCurrentCulture());
+        => To<TDest?>(source, GetCurrentCulture(), Any);
     
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
@@ -45,7 +43,7 @@ public static partial class Converter
 
         // Parse
         if (source is string str)
-            return Converter.Parse<TDest>(str, formatProvider, numberStyles)!;
+            return Parse_WithNullable<TDest>(str, formatProvider, numberStyles)!;
 
         // Use IConvertible
         if (source is IConvertible)
@@ -54,19 +52,24 @@ public static partial class Converter
         throw new Exception($"Value could not be converted from {source.GetType().FullName} to {typeof(TDest).FullName}.");
     }
 
-    private static TDest? Parse<TDest>(string input, IFormatProvider formatProvider, NumberStyles numberStyles)
+    private static TDest? Parse_WithNullable<TDest>(string input, IFormatProvider formatProvider, NumberStyles numberStyles)
     {
-        ThrowIfNull(formatProvider);
-
-        Type? underlyingType = Nullable.GetUnderlyingType(typeof(TDest));
-        if (underlyingType != null)
+        Type? underlying = Nullable.GetUnderlyingType(typeof(TDest));
+        if (underlying != null)
         {
             if (IsNullOrWhiteSpace(input))
                 return default;
 
-            // Parse non-generic with box/unbox for nullable underlying types.
-            return (TDest?)Converter.Parse(input, underlyingType, formatProvider, numberStyles);
+            // Parse non-generic (with box/unbox for nullable underlying types)
+            return (TDest)Parse_NonNullable(input, underlying, formatProvider, numberStyles); 
         }
+
+        return Parse_NonNullable<TDest>(input, formatProvider, numberStyles);
+    }
+
+    private static TDest Parse_NonNullable<TDest>(string input, IFormatProvider formatProvider, NumberStyles numberStyles)
+    {
+        ThrowIfNull(formatProvider);
 
         if (typeof(TDest).IsEnum)
             return (TDest)ParseEnum(input, typeof(TDest), formatProvider);
@@ -144,11 +147,6 @@ public static partial class Converter
             return CastNoBox<TimeOnly, TDest>(TimeOnly.Parse(input, formatProvider));
 
         #endif
-
-        // TODO: Review this char-based code. System.Convert will box either way.
-        // You have to return the first char if it exists.
-        if (typeof(TDest) == typeof(char))
-            return CastNoBox<char, TDest>(Convert.ToChar(input, formatProvider));
 
         if (typeof(TDest) == typeof(bool))
             return CastNoBox<bool, TDest>(bool.Parse(input));

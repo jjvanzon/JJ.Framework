@@ -43,7 +43,7 @@ public static partial class Converter
 
         // Parse
         if (source is string str)
-            return Converter.Parse(str, destType, formatProvider, numberStyles)!;
+            return Parse_WithNullable(str, destType, formatProvider, numberStyles)!;
 
         // Use IConvertible
         if (source is IConvertible)
@@ -52,10 +52,8 @@ public static partial class Converter
         throw new Exception($"Value could not be converted from {sourceType.FullName} to {destType.FullName}.");
     }
 
-    private static object? Parse(string input, Type type, IFormatProvider formatProvider, NumberStyles numberStyles)
+    private static object? Parse_WithNullable(string input, Type type, IFormatProvider formatProvider, NumberStyles numberStyles)
     {
-        ThrowIfNull(formatProvider);
-
         Type? underlying = Nullable.GetUnderlyingType(type);
         if (underlying != null)
         {
@@ -64,6 +62,13 @@ public static partial class Converter
             
             type = underlying;
         }
+
+        return Parse_NonNullable(input, type, formatProvider, numberStyles);
+    }
+
+    private static object Parse_NonNullable(string input, Type type, IFormatProvider formatProvider, NumberStyles numberStyles)
+    {
+        ThrowIfNull(formatProvider);
 
         if (type.IsEnum)
             return ParseEnum(input, type, formatProvider);
