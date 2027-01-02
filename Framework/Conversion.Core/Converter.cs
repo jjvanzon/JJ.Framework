@@ -13,42 +13,42 @@ public static class Converter
 
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
-    public static TDest? To<TDest>(object? source)
+    public static TDest? To<TDest>(this object? source)
         => (TDest?)To(source, typeof(TDest), GetCurrentCulture());
     
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
-    public static TDest? To<TDest>(object? source, IFormatProvider formatProvider)
+    public static TDest? To<TDest>(this object? source, IFormatProvider formatProvider)
         => (TDest?)To(source, typeof(TDest), formatProvider, Any);
     
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
-    public static TDest? To<TDest>(object? source, NumberStyles numberStyles)
+    public static TDest? To<TDest>(this object? source, NumberStyles numberStyles)
         => (TDest?)To(source, typeof(TDest), GetCurrentCulture(), numberStyles);
     
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
-    public static TDest? To<TDest>(object? source, IFormatProvider formatProvider, NumberStyles numberStyles)
+    public static TDest? To<TDest>(this object? source, IFormatProvider formatProvider, NumberStyles numberStyles)
         => (TDest?)To(source, typeof(TDest), formatProvider, numberStyles);
 
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
-    public static object? To(object? source, Type destType)
+    public static object? To(this object? source, Type destType)
         => To(source, destType, GetCurrentCulture(), Any);
 
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
-    public static object? To(object? source, Type destType, IFormatProvider formatProvider)
+    public static object? To(this object? source, Type destType, IFormatProvider formatProvider)
         => To(source, destType, formatProvider, Any);
 
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
-    public static object? To(object? source, Type destType, NumberStyles numberStyles)
+    public static object? To(this object? source, Type destType, NumberStyles numberStyles)
         => To(source, destType, GetCurrentCulture(), numberStyles);
     
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
-    public static object? To(object? source, Type destType, IFormatProvider formatProvider, NumberStyles numberStyles)
+    public static object? To(this object? source, Type destType, IFormatProvider formatProvider, NumberStyles numberStyles)
     {
         ThrowIfNull(destType);
 

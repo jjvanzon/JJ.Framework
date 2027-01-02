@@ -1,4 +1,4 @@
-﻿namespace JJ.Framework.Conversion.Core;
+﻿namespace JJ.Framework.Conversion.Core.Obsolete;
 
 /// <inheritdoc cref="_converterextensions" />
 public static class ConverterExtensions
