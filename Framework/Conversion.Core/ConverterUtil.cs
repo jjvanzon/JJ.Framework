@@ -1,4 +1,6 @@
-﻿namespace JJ.Framework.Conversion.Core;
+﻿using System.Runtime.CompilerServices;
+
+namespace JJ.Framework.Conversion.Core;
 
 internal static class ConverterUtil
 {
@@ -42,6 +44,21 @@ internal static class ConverterUtil
         }
 
         return new string(outChars, 0, j);
+    }
+
+    public static TDest CastNoBox<TValue, TDest>(TValue value)
+        where TValue : struct
+    {
+        if (typeof(TDest) == typeof(TValue))
+            return Unsafe.As<TValue, TDest>(ref value);
+
+        if (Nullable.GetUnderlyingType(typeof(TDest)) == typeof(TValue))
+        {
+            TValue? nullable = value;
+            return Unsafe.As<TValue?, TDest>(ref nullable);
+        }
+
+        throw new InvalidOperationException($"Parsed value of type {typeof(TValue)} does not match destination type {typeof(TDest)}.");
     }
 
 }

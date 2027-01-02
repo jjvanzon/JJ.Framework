@@ -1,6 +1,5 @@
 ﻿// ReSharper disable UseSymbolAlias
 
-using System.Runtime.CompilerServices;
 
 #pragma warning disable IDE0002 // Use short static
 
@@ -172,6 +171,10 @@ public static partial class Converter
     private static TDest ParseEnumGeneric<TDest>(string input, Type type, IFormatProvider formatProvider)
         where TDest: struct, Enum
     {
+        #if !NET6_0_OR_GREATER
+        return (TDest)ParseEnum(input, type, formatProvider);
+        #else
+
         // Remove trailing zeroes and other number formatting not accepted by Enum.Parse
         try
         {
@@ -184,34 +187,14 @@ public static partial class Converter
             // Ignore
         }
 
-        #if NET6_0_OR_GREATER
-            TDest val = Enum.Parse<TDest>(input, ignoreCase: true);
-            bool isDefined = Enum.IsDefined(val);
-        #else
-            object val = Enum.Parse(type, input, ignoreCase: true);
-            bool isDefined = Enum.IsDefined(type, val);
-        #endif
-
-        if (!isDefined)
+        TDest val = Enum.Parse<TDest>(input, ignoreCase: true);
+        if (!Enum.IsDefined(val))
         {
             throw new Exception($"{type.Name} value {val} not valid.");
         }
 
-        return (TDest)val;
-    }
+        return val;
 
-    private static TDest CastNoBox<TValue, TDest>(TValue value)
-        where TValue : struct
-    {
-        if (typeof(TDest) == typeof(TValue))
-            return Unsafe.As<TValue, TDest>(ref value);
-
-        if (Nullable.GetUnderlyingType(typeof(TDest)) == typeof(TValue))
-        {
-            TValue? nullable = value;
-            return Unsafe.As<TValue?, TDest>(ref nullable);
-        }
-
-        throw new InvalidOperationException($"Parsed value of type {typeof(TValue)} does not match destination type {typeof(TDest)}.");
+        #endif
     }
 }
