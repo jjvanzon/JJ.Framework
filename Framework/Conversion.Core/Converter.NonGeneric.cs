@@ -162,17 +162,7 @@ public static partial class Converter
 
     private static object ParseEnum(string input, Type type, IFormatProvider formatProvider)
     {
-        // Remove trailing zeroes and other number formatting not accepted by Enum.Parse
-        try
-        {
-            // TODO: Don't try-catch. Use tolerant form yet to program
-            decimal underlyingVal = input.To<decimal>(formatProvider); // Decimal fits all possible underlying integral enum types.
-            input = underlyingVal.ToString("0.############################", formatProvider); // Removes number styles not accepted by Enum.Parse.
-        }
-        catch
-        {
-            // Ignore
-        }
+        input = StripNumForEnum(input, formatProvider);
 
         object val = Enum.Parse(type, input, ignoreCase: true);
         if (!Enum.IsDefined(type, val))

@@ -46,6 +46,25 @@ internal static class ConverterUtil
         return new string(outChars, 0, j);
     }
 
+    /// <summary>
+    /// Remove trailing zeroes and other number formatting not accepted by Enum.Parse.
+    /// </summary>
+    public static string StripNumForEnum(string input, IFormatProvider formatProvider)
+    {
+        try
+        {
+            // TODO: Don't try-catch. Use tolerant form yet to program
+            decimal underlyingVal = input.To<decimal>(formatProvider); // Decimal fits all possible underlying integral enum types.
+            input = underlyingVal.ToString("0.############################", formatProvider); // Removes number styles not accepted by Enum.Parse.
+        }
+        catch
+        {
+            // Ignore
+        }
+
+        return input;
+    }
+
     public static TDest CastNoBox<TValue, TDest>(TValue value)
         where TValue : struct
     {
@@ -60,5 +79,4 @@ internal static class ConverterUtil
 
         throw new InvalidOperationException($"Parsed value of type {typeof(TValue)} does not match destination type {typeof(TDest)}.");
     }
-
 }
