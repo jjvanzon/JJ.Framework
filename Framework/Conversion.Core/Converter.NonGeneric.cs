@@ -120,6 +120,12 @@ public static partial class Converter
 
         #endif
 
+        if (type == typeof(float))
+            return float.Parse(input, numberStyles, formatProvider);
+
+        if (type == typeof(double))
+            return double.Parse(input, numberStyles, formatProvider);
+
         if (type == typeof(decimal))
             return decimal.Parse(input, numberStyles, formatProvider);
 
