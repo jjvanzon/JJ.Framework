@@ -1,5 +1,6 @@
 ﻿global using System.Globalization;
 global using System.Diagnostics.CodeAnalysis;
+global using JJ.Framework.Exceptions.Core;
 global using JJ.Framework.Conversion.Core.docs;
 global using static System.String;
 global using static System.Globalization.NumberStyles;
