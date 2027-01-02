@@ -1,9 +1,10 @@
-﻿#pragma warning disable IDE0002 // Use short static
+﻿// ReSharper disable UseSymbolAlias
+#pragma warning disable IDE0002 // Use short static
 
 namespace JJ.Framework.Conversion.Core;
 
 /// <inheritdoc cref="_converter" />
-public static class Converter
+public static partial class Converter
 {
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
@@ -23,108 +24,88 @@ public static class Converter
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
     public static TDest? To<TDest>(this object? source, IFormatProvider formatProvider, NumberStyles numberStyles)
-        => (TDest?)To(source, typeof(TDest), formatProvider, numberStyles);
-
-    /// <inheritdoc cref="_to" />
-    [return: NotNullIfNotNull(nameof(source))]
-    public static object? To(this object? source, Type destType)
-        => To(source, destType, GetCurrentCulture(), Any);
-
-    /// <inheritdoc cref="_to" />
-    [return: NotNullIfNotNull(nameof(source))]
-    public static object? To(this object? source, Type destType, IFormatProvider formatProvider)
-        => To(source, destType, formatProvider, Any);
-
-    /// <inheritdoc cref="_to" />
-    [return: NotNullIfNotNull(nameof(source))]
-    public static object? To(this object? source, Type destType, NumberStyles numberStyles)
-        => To(source, destType, GetCurrentCulture(), numberStyles);
-    
-    /// <inheritdoc cref="_to" />
-    [return: NotNullIfNotNull(nameof(source))]
-    public static object? To(this object? source, Type destType, IFormatProvider formatProvider, NumberStyles numberStyles)
     {
-        ThrowIfNull(destType);
+        //ThrowIfNull(destType);
 
         // Convert null to null
         if (source == null) 
-            return null; // TODO: Does not work between structs and reference types e.g. object? => short?
+            return default; // TODO: Does not work between structs and reference types e.g. object? => short?
             
         // Convert to object
-        if (destType == typeof(object))
-            return source;
+        if (typeof(TDest) == typeof(object))
+            return (TDest)source;
 
-        Type sourceType = source.GetType();
+        //Type sourceType = source.GetType();
 
         // Convert to base or interface
-        if (destType.IsAssignableFrom(sourceType))
-            return source;
+        if (source is TDest dest)
+            return dest;
 
         // Parse
         if (source is string str)
-            return Converter.Parse(str, destType, formatProvider, numberStyles)!;
+            return Converter.Parse<TDest>(str, formatProvider, numberStyles)!;
 
         // Use IConvertible
         if (source is IConvertible)
-            return Convert.ChangeType(source, destType, formatProvider);
+            return (TDest)Convert.ChangeType(source, typeof(TDest), formatProvider);
 
-        throw new Exception($"Value could not be converted from {sourceType.FullName} to {destType.FullName}.");
+        throw new Exception($"Value could not be converted from {source.GetType().FullName} to {typeof(TDest).FullName}.");
     }
 
-    private static object? Parse(string input, Type type, IFormatProvider formatProvider, NumberStyles numberStyles)
+    private static TDest? Parse<TDest>(string input, IFormatProvider formatProvider, NumberStyles numberStyles)
     {
         ThrowIfNull(formatProvider);
 
-        Type? underlying = Nullable.GetUnderlyingType(type);
+        Type? underlying = Nullable.GetUnderlyingType(typeof(TDest));
         if (underlying != null)
         {
             if (IsNullOrWhiteSpace(input))
-                return null;
+                return default;
             
             type = underlying;
         }
 
-        if (type.IsEnum)
-            return ParseEnum(input, type, formatProvider);
+        if (typeof(TDest).IsEnum)
+            return ParseEnum<TDest>(input, formatProvider);
 
-        if (type == typeof(Guid))
-            return ConverterUtil.ParseGuid(input);
+        if (typeof(TDest) == typeof(Guid))
+            return (TDest)ConverterUtil.ParseGuid(input);
 
-        if (type == typeof(DateTime))
-            return DateTime.Parse(input, formatProvider);
+        if (typeof(TDest) == typeof(DateTime))
+            return (TDest)DateTime.Parse(input, formatProvider);
 
-        if (type == typeof(DateTimeOffset))
-            return DateTimeOffset.Parse(input, formatProvider);
+        if (typeof(TDest) == typeof(DateTimeOffset))
+            return (TDest)DateTimeOffset.Parse(input, formatProvider);
 
         input = RemoveWhiteSpace(input); 
 
-        if (type == typeof(byte))
+        if (typeof(TDest) == typeof(byte))
             return byte.Parse(input, numberStyles, formatProvider);
 
-        if (type == typeof(sbyte))
+        if (typeof(TDest) == typeof(sbyte))
             return sbyte.Parse(input, numberStyles, formatProvider);
 
-        if (type == typeof(short))
+        if (typeof(TDest) == typeof(short))
             return short.Parse(input, numberStyles, formatProvider);
 
-        if (type == typeof(ushort))
-            return ushort.Parse(input, numberStyles, formatProvider);
+        if (typeof(TDest) == typeof(ushort))
+            return (TDest)ushort.Parse(input, numberStyles, formatProvider);
 
-        if (type == typeof(int))
-            return int.Parse(input, numberStyles, formatProvider);
+        if (typeof(TDest) == typeof(int))
+            return (TDest)int.Parse(input, numberStyles, formatProvider);
 
-        if (type == typeof(uint))
-            return uint.Parse(input, numberStyles, formatProvider);
+        if (typeof(TDest) == typeof(uint))
+            return (TDest)uint.Parse(input, numberStyles, formatProvider);
 
-        if (type == typeof(long))
-            return long.Parse(input, numberStyles, formatProvider);
+        if (typeof(TDest) == typeof(long))
+            return (TDest)long.Parse(input, numberStyles, formatProvider);
 
-        if (type == typeof(ulong))
-            return ulong.Parse(input, numberStyles, formatProvider);
+        if (typeof(TDest) == typeof(ulong))
+            return (TDest)ulong.Parse(input, numberStyles, formatProvider);
 
         #if NET7_0_OR_GREATER
 
-        if (type == typeof(Int128))
+        if (typeof(TDest) == typeof(Int128))
            return Int128.Parse(input, numberStyles, formatProvider);
 
         if (type == typeof(UInt128))
@@ -134,46 +115,47 @@ public static class Converter
 
         #if NET5_0_OR_GREATER
 
-        if (type == typeof(Half))
+        if (typeof(TDest) == typeof(Half))
            return Half.Parse(input, formatProvider);
 
         #endif
 
-        if (type == typeof(decimal))
-            return decimal.Parse(input, numberStyles, formatProvider);
+        if (typeof(TDest) == typeof(decimal))
+            return (TDest)decimal.Parse(input, numberStyles, formatProvider);
 
-        if (type == typeof(TimeSpan))
-            return TimeSpan.Parse(input, formatProvider);
+        if (typeof(TDest) == typeof(TimeSpan))
+            return (TDest)TimeSpan.Parse(input, formatProvider);
 
         #if NET6_0_OR_GREATER
 
-        if (type == typeof(DateOnly))
+        if (typeof(TDest) == typeof(DateOnly))
             return DateOnly.Parse(input, formatProvider);
 
-        if (type == typeof(TimeOnly))
+        if (typeof(TDest) == typeof(TimeOnly))
             return TimeOnly.Parse(input,  formatProvider);
 
         #endif
 
-        if (type == typeof(bool))
+        if (typeof(TDest) == typeof(bool))
             return bool.Parse(input);
 
-        if (type == typeof(IntPtr))
+        if (typeof(TDest) == typeof(IntPtr))
         {
             long number = long.Parse(input, numberStyles, formatProvider);
-            return new IntPtr(number);
+            return (TDest)(new IntPtr(number));
         }
 
-        if (type == typeof(UIntPtr))
+        if (typeof(TDest) == typeof(UIntPtr))
         {
             ulong number = ulong.Parse(input, numberStyles, formatProvider);
-            return new UIntPtr(number);
+            return (TDest)(new UIntPtr(number));
         }
 
-        return Convert.ChangeType(input, type, formatProvider);
+        return (TDest)Convert.ChangeType(input, typeof(TDest), formatProvider);
     }
 
-    private static object ParseEnum(string input, Type type, IFormatProvider formatProvider)
+    private static TDest ParseEnum<TDest>(string input, Type type, IFormatProvider formatProvider)
+        where TDest: notnull
     {
         // Remove trailing zeroes and other number formatting not accepted by Enum.Parse
         try
@@ -187,11 +169,19 @@ public static class Converter
             // Ignore
         }
 
-        object val = Enum.Parse(type, input, ignoreCase: true);
-        if (!Enum.IsDefined(type, val))
+        #if NET6_0_OR_GREATER
+            TDest val = Enum.Parse<TDest>(input, ignoreCase: true);
+            bool isDefined = Enum.IsDefined<TDest>(val);
+        #else
+            object val = Enum.Parse(type, input, ignoreCase: true);
+            bool isDefined = Enum.IsDefined(type, val);
+        #endif
+
+        if (!isDefined)
         {
             throw new Exception($"{type.Name} value {val} not valid.");
         }
+
         return val;
     }
 }
