@@ -12,17 +12,17 @@ public static partial class Converter
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
     public static TDest? To<TDest>(this object? source)
-        => (TDest?)To(source, typeof(TDest), GetCurrentCulture());
+        => To<TDest?>(source, GetCurrentCulture());
     
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
     public static TDest? To<TDest>(this object? source, IFormatProvider formatProvider)
-        => (TDest?)To(source, typeof(TDest), formatProvider, Any);
+        => To<TDest?>(source, formatProvider, Any);
     
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
     public static TDest? To<TDest>(this object? source, NumberStyles numberStyles)
-        => (TDest?)To(source, typeof(TDest), GetCurrentCulture(), numberStyles);
+        => To<TDest>(source, GetCurrentCulture(), numberStyles);
     
     /// <inheritdoc cref="_to" />
     [return: NotNullIfNotNull(nameof(source))]
