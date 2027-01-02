@@ -1,4 +1,7 @@
 ﻿// ReSharper disable UseSymbolAlias
+
+using System.Runtime.CompilerServices;
+
 #pragma warning disable IDE0002 // Use short static
 
 namespace JJ.Framework.Conversion.Core;
@@ -56,106 +59,116 @@ public static partial class Converter
     {
         ThrowIfNull(formatProvider);
 
-        Type? underlying = Nullable.GetUnderlyingType(typeof(TDest));
+        Type type = typeof(TDest);
+        Type? underlying = Nullable.GetUnderlyingType(type);
         if (underlying != null)
         {
             if (IsNullOrWhiteSpace(input))
                 return default;
-            
+
             type = underlying;
         }
 
-        if (typeof(TDest).IsEnum)
-            return ParseEnum<TDest>(input, formatProvider);
+        if (type.IsEnum)
+            return (TDest)ParseEnum(input, type, formatProvider);
 
-        if (typeof(TDest) == typeof(Guid))
-            return (TDest)ConverterUtil.ParseGuid(input);
+        if (type == typeof(Guid))
+            return CastNoBox<Guid, TDest>(ConverterUtil.ParseGuid(input));
 
-        if (typeof(TDest) == typeof(DateTime))
-            return (TDest)DateTime.Parse(input, formatProvider);
+        if (type == typeof(DateTime))
+            return CastNoBox<DateTime, TDest>(DateTime.Parse(input, formatProvider));
 
-        if (typeof(TDest) == typeof(DateTimeOffset))
-            return (TDest)DateTimeOffset.Parse(input, formatProvider);
+        if (type == typeof(DateTimeOffset))
+            return CastNoBox<DateTimeOffset, TDest>(DateTimeOffset.Parse(input, formatProvider));
 
-        input = RemoveWhiteSpace(input); 
+        input = RemoveWhiteSpace(input);
 
-        if (typeof(TDest) == typeof(byte))
-            return byte.Parse(input, numberStyles, formatProvider);
+        if (type == typeof(byte))
+            return CastNoBox<byte, TDest>(byte.Parse(input, numberStyles, formatProvider));
 
-        if (typeof(TDest) == typeof(sbyte))
-            return sbyte.Parse(input, numberStyles, formatProvider);
+        if (type == typeof(sbyte))
+            return CastNoBox<sbyte, TDest>(sbyte.Parse(input, numberStyles, formatProvider));
 
-        if (typeof(TDest) == typeof(short))
-            return short.Parse(input, numberStyles, formatProvider);
+        if (type == typeof(short))
+            return CastNoBox<short, TDest>(short.Parse(input, numberStyles, formatProvider));
 
-        if (typeof(TDest) == typeof(ushort))
-            return (TDest)ushort.Parse(input, numberStyles, formatProvider);
+        if (type == typeof(ushort))
+            return CastNoBox<ushort, TDest>(ushort.Parse(input, numberStyles, formatProvider));
 
-        if (typeof(TDest) == typeof(int))
-            return (TDest)int.Parse(input, numberStyles, formatProvider);
+        if (type == typeof(int))
+            return CastNoBox<int, TDest>(int.Parse(input, numberStyles, formatProvider));
 
-        if (typeof(TDest) == typeof(uint))
-            return (TDest)uint.Parse(input, numberStyles, formatProvider);
+        if (type == typeof(uint))
+            return CastNoBox<uint, TDest>(uint.Parse(input, numberStyles, formatProvider));
 
-        if (typeof(TDest) == typeof(long))
-            return (TDest)long.Parse(input, numberStyles, formatProvider);
+        if (type == typeof(long))
+            return CastNoBox<long, TDest>(long.Parse(input, numberStyles, formatProvider));
 
-        if (typeof(TDest) == typeof(ulong))
-            return (TDest)ulong.Parse(input, numberStyles, formatProvider);
+        if (type == typeof(ulong))
+            return CastNoBox<ulong, TDest>(ulong.Parse(input, numberStyles, formatProvider));
 
         #if NET7_0_OR_GREATER
 
-        if (typeof(TDest) == typeof(Int128))
-           return Int128.Parse(input, numberStyles, formatProvider);
+        if (type == typeof(Int128))
+            return CastNoBox<Int128, TDest>(Int128.Parse(input, numberStyles, formatProvider));
 
         if (type == typeof(UInt128))
-           return UInt128.Parse(input, numberStyles, formatProvider);
+            return CastNoBox<UInt128, TDest>(UInt128.Parse(input, numberStyles, formatProvider));
 
         #endif
 
         #if NET5_0_OR_GREATER
 
-        if (typeof(TDest) == typeof(Half))
-           return Half.Parse(input, formatProvider);
+        if (type == typeof(Half))
+            return CastNoBox<Half, TDest>(Half.Parse(input, formatProvider));
 
         #endif
 
-        if (typeof(TDest) == typeof(decimal))
-            return (TDest)decimal.Parse(input, numberStyles, formatProvider);
+        if (type == typeof(float))
+            return CastNoBox<float, TDest>(Convert.ToSingle(input, formatProvider));
 
-        if (typeof(TDest) == typeof(TimeSpan))
-            return (TDest)TimeSpan.Parse(input, formatProvider);
+        if (type == typeof(double))
+            return CastNoBox<double, TDest>(Convert.ToDouble(input, formatProvider));
+
+        if (type == typeof(char))
+            return CastNoBox<char, TDest>(Convert.ToChar(input, formatProvider));
+
+        if (type == typeof(decimal))
+            return CastNoBox<decimal, TDest>(decimal.Parse(input, numberStyles, formatProvider));
+
+        if (type == typeof(TimeSpan))
+            return CastNoBox<TimeSpan, TDest>(TimeSpan.Parse(input, formatProvider));
 
         #if NET6_0_OR_GREATER
 
-        if (typeof(TDest) == typeof(DateOnly))
-            return DateOnly.Parse(input, formatProvider);
+        if (type == typeof(DateOnly))
+            return CastNoBox<DateOnly, TDest>(DateOnly.Parse(input, formatProvider));
 
-        if (typeof(TDest) == typeof(TimeOnly))
-            return TimeOnly.Parse(input,  formatProvider);
+        if (type == typeof(TimeOnly))
+            return CastNoBox<TimeOnly, TDest>(TimeOnly.Parse(input, formatProvider));
 
         #endif
 
-        if (typeof(TDest) == typeof(bool))
-            return bool.Parse(input);
+        if (type == typeof(bool))
+            return CastNoBox<bool, TDest>(bool.Parse(input));
 
-        if (typeof(TDest) == typeof(IntPtr))
+        if (type == typeof(IntPtr))
         {
             long number = long.Parse(input, numberStyles, formatProvider);
-            return (TDest)(new IntPtr(number));
+            return CastNoBox<IntPtr, TDest>(new IntPtr(number));
         }
 
-        if (typeof(TDest) == typeof(UIntPtr))
+        if (type == typeof(UIntPtr))
         {
             ulong number = ulong.Parse(input, numberStyles, formatProvider);
-            return (TDest)(new UIntPtr(number));
+            return CastNoBox<UIntPtr, TDest>(new UIntPtr(number));
         }
 
-        return (TDest)Convert.ChangeType(input, typeof(TDest), formatProvider);
+        return (TDest)Convert.ChangeType(input, type, formatProvider);
     }
 
-    private static TDest ParseEnum<TDest>(string input, Type type, IFormatProvider formatProvider)
-        where TDest: notnull
+    private static TDest ParseEnumGeneric<TDest>(string input, Type type, IFormatProvider formatProvider)
+        where TDest: struct, Enum
     {
         // Remove trailing zeroes and other number formatting not accepted by Enum.Parse
         try
@@ -171,7 +184,7 @@ public static partial class Converter
 
         #if NET6_0_OR_GREATER
             TDest val = Enum.Parse<TDest>(input, ignoreCase: true);
-            bool isDefined = Enum.IsDefined<TDest>(val);
+            bool isDefined = Enum.IsDefined(val);
         #else
             object val = Enum.Parse(type, input, ignoreCase: true);
             bool isDefined = Enum.IsDefined(type, val);
@@ -182,6 +195,21 @@ public static partial class Converter
             throw new Exception($"{type.Name} value {val} not valid.");
         }
 
-        return val;
+        return (TDest)val;
+    }
+
+    private static TDest CastNoBox<TValue, TDest>(TValue value)
+        where TValue : struct
+    {
+        if (typeof(TDest) == typeof(TValue))
+            return Unsafe.As<TValue, TDest>(ref value);
+
+        if (Nullable.GetUnderlyingType(typeof(TDest)) == typeof(TValue))
+        {
+            TValue? nullable = value;
+            return Unsafe.As<TValue?, TDest>(ref nullable);
+        }
+
+        throw new InvalidOperationException($"Parsed value of type {typeof(TValue)} does not match destination type {typeof(TDest)}.");
     }
 }
