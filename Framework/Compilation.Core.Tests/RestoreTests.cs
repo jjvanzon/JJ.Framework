@@ -1,8 +1,9 @@
-﻿#pragma warning disable IDE0002
+﻿// ReSharper disable HeuristicUnreachableCode
 // ReSharper disable ConvertToLambdaExpression
 // ReSharper disable InvertIf
 // ReSharper disable InlineTemporaryVariable
 // ReSharper disable ReplaceWithSingleCallToCount
+#pragma warning disable CS0162 // Unreachable code detected
 
 namespace JJ.Framework.Compilation.Core.Tests;
 

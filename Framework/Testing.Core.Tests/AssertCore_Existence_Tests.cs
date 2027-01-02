@@ -138,8 +138,6 @@ public class AssertCore_Existence_Tests
     [TestMethod]
     public void Test_AssertCore_NoNullRet()
     {
-        int nonNullInt = 1;
-
         NoNullRet(1);
         NoNullRet(1, "oops");
         NoNullRet(1, 1);

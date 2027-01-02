@@ -1,4 +1,6 @@
-﻿namespace JJ.Framework.Reflection.Core.Tests;
+﻿#pragma warning disable CS0414 // Field is assigned but its value is never used
+#pragma warning disable CS0169 // Field is never used
+namespace JJ.Framework.Reflection.Core.Tests;
 
 public abstract class ReflectorTestBase
 {

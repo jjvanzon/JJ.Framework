@@ -1,4 +1,7 @@
-﻿// ncrunch: no coverage start
+﻿#pragma warning disable IDE0060 // Unused parameter
+#pragma warning disable CS0649 // Never assigned, always default
+
+// ncrunch: no coverage start
 
 namespace JJ.Framework.Reflection.Legacy.Tests.CoreTestHelpers;
 

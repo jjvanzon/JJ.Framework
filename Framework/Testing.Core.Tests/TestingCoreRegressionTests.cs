@@ -1,4 +1,5 @@
-﻿namespace JJ.Framework.Testing.Core.Tests;
+﻿#pragma warning disable CS0162 // Unreachable code detected
+namespace JJ.Framework.Testing.Core.Tests;
 
 [TestClass]
 public class TestingCore_Case_FromTemplate_ChangesNullPropsToZeroes_Regression_Tests

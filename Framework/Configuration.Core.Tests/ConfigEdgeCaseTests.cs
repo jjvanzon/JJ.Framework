@@ -8,7 +8,6 @@ public class ConfigEdgeCaseTests
     [TestMethod]
     public void Test_CustomConfigManagerCore_Nullies()
     {
-        string? @null = null;
         Throws(() => GetSection   <MyConfig>(sectionName: ""  ), "no sectionName");
         Throws(() => TryGetSection<MyConfig>(sectionName: ""  ), "no sectionName");
         Throws(() => SetSection   <MyConfig>(textOrFile: null!), "no xml"        );

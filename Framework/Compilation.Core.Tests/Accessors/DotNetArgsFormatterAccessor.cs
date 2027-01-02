@@ -4,8 +4,6 @@ namespace JJ.Framework.Compilation.Core.Tests.Accessors;
 [Suppress("Trimmer", "IL3050", Justification = GenericMethod)]
 internal static class DotNetArgsFormatterAccessor
 {
-    private static readonly Type? _ = null;
-
     private static readonly AccessorCore _accessor = new("DotNetArgsFormatter");
 
     public static string? Descriptor(DotNetArgs? args) 

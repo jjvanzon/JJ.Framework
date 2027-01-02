@@ -7,7 +7,7 @@ namespace JJ.Framework.Conversion.Core.Tests;
 [TestClass]
 public class ConverterTests
 {
-    private const double DELTA = 0.0000001;
+    private static readonly CultureInfo _nlNL = GetCultureInfo("nl-NL");
     private static readonly CultureInfo _nlNL = CultureInfo.GetCultureInfo("nl-NL");
     private static readonly CultureInfo _enUS = CultureInfo.GetCultureInfo("en-US");
 

@@ -1,5 +1,7 @@
 ﻿// ReSharper disable UnusedParameter.Global
 // ReSharper disable FieldCanBeMadeReadOnly.Global
+#pragma warning disable CS0649 // Never assigned, always default
+#pragma warning disable IDE0060 // Unused parameter
 
 using System;
 using System.Collections.Generic;
